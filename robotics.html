@@ -664,7 +664,7 @@ await runloop.until(is_pressed)</pre>
                     <span class="phase-number">1</span>
                     <h3>Follow the Double Diamond</h3>
                     <p>This example creates a <code>LineFollow</code> object and follows the line in a loop:</p>
-                    <pre class="code-block"><code>robot = LineFollow(target_light=70, speed=normal_speed, kp=6.5)
+                    <pre class="code-block"><code>robot = LineFollow(target_light=70, speed=330, kp=6.5)
 for i in range(300):
     await robot.follow_line()
     sleep_ms(100)</code></pre>
@@ -690,19 +690,24 @@ for i in range(300):
                     <span class="phase-number">3</span>
                     <h3>Stop and Restart</h3>
                     <p>Closer than 10 cm, the program stops both motors. After the judge removes the stanchion, press the hub's left button to resume.</p>
-                    <pre class="code-block"><code>for i in range(300): # number of times to repeat the loop
-  if is_near(100): # is the stanchion within 10 cm
-    await robot.stop_motors()
-    while True:
-      await runloop.until(lambda: not is_near(100)) # wait until stanchion removed
-      await runloop.until(lambda: bool(
-        button.pressed(button.LEFT))) 
-      if not is_near(100):
-        break  # left button pressed and stanchion removed
+                    <pre class="code-block"><code>robot = LineFollow(target_light=79, speed=int(0.3 * 1100), kp=6.5)
+for i in range(600): # number of times to repeat the loop
+    if is_near(60): # is the stanchion within 10 cm of the wheels
+        await robot.stop_motors()
 
-    robot.speed = slow_speed if is_near(200) else normal_speed
+        while True:
+            await runloop.until(lambda: not is_near(100))
+            await runloop.until(lambda: bool(button.pressed(button.LEFT)))
+            runloop.sleep_ms(1000)
+            break
+        continue
+
+    if is_near(160): # is the stanchion within 20 cm of the wheels
+        robot.speed = int(0.2 * 1100)
+
     await robot.follow_line()
-    sleep_ms(100)</code></pre>
+    await runloop.sleep_ms(10) # pause briefly before checking the sensors again
+await robot.stop_motors()</code></pre>
                     <p><strong>Note:</strong> Left button push is only active after the stanchion is removed.</p>
                 </div>
                 <div class="phase-card">
