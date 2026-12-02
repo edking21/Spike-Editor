@@ -339,7 +339,7 @@
     <nav class="project-picker" aria-label="Robotics projects">
         <button class="project-button" type="button" data-project="sensors" aria-controls="sensors-project" aria-pressed="true">Sensors</button>
         <button class="project-button" type="button" data-project="maze" aria-controls="maze-project" aria-pressed="false">Maze</button>
-        <button class="project-button" type="button" data-project="project-3" aria-controls="project-3" aria-pressed="false">Project 3</button>
+        <button class="project-button" type="button" data-project="line-follower" aria-controls="line-follower-project" aria-pressed="false">Line Follower</button>
         <button class="project-button" type="button" data-project="project-4" aria-controls="project-4" aria-pressed="false">Project 4</button>
         <button class="project-button" type="button" data-project="project-5" aria-controls="project-5" aria-pressed="false">Project 5</button>
     </nav>
@@ -610,8 +610,101 @@ await runloop.until(is_pressed)</pre>
         </div>
     </section>
 
-    <section class="project-content" id="project-3" data-project-panel="project-3" hidden>
-        <div class="project-placeholder"><h2>Project 3</h2><p>This robotics project is a placeholder and will be added later.</p></div>
+    <section class="project-content" id="line-follower-project" data-project-panel="line-follower" hidden>
+        <div class="maze-content">
+            <div class="lesson-header">
+                <h1>Double Diamond Line Follower</h1>
+                <p>Follow the line, respond to stanchions, and return to the start.</p>
+            </div>
+
+            <div class="learning-objectives">
+                <h2>📚 Learning Objectives</h2>
+                <ul>
+                    <li>Use a color sensor and the supplied <code>LineFollow</code> class to follow a line.</li>
+                    <li>Use distance readings to change speed and stop near a stanchion.</li>
+                    <li>Restart the robot with the hub's left button after the stanchion is removed.</li>
+                    <li>Plan how to recognize the end of the course and stop near the starting position.</li>
+                </ul>
+            </div>
+
+            <div class="assembly-guide">
+                <h2>🔧 Hardware Requirements</h2>
+                <ul>
+                    <li>SPIKE hub with drive motors on ports C and D, a distance sensor on port B, and a color sensor on port F.</li>
+                    <li>A double diamond course made with blue painter's tape, with eight sides of 30 cm each.</li>
+                    <li>Two distance sensor stanchions, placed by the judge at the ends of course sides.</li>
+                </ul>
+            </div>
+
+            <h2>The Four Phases of Line Following</h2>
+            <div class="phases-container">
+                <div class="phase-card">
+                    <span class="phase-number">1</span>
+                    <h3>Follow the Double Diamond</h3>
+                    <p>This example creates a <code>LineFollow</code> object and follows the line in a loop:</p>
+                    <pre class="code-block"><code>robot = LineFollow(target_light=70, speed=normal_speed, kp=6.5)
+for i in range(300):
+    await robot.follow_line()
+    sleep_ms(100)</code></pre>
+                    <ul>
+                        <li><code>target_light</code>: The <strong>reflected-light reading</strong> the robot tries to maintain at the edge of the line.</li>
+                        <li><code>speed</code>: The base motor speed used while following the line.</li>
+                        <li><code>kp</code>: The <strong>proportional gain</strong>, or how strongly the robot steers for each point of light error.</li>
+                    </ul>
+                </div>
+                <div class="phase-card">
+                    <span class="phase-number">2</span>
+                    <h3>Slow Down Near a Stanchion</h3>
+                    <p>Set the normal speed to 30% and the slower speed to 20%. This excerpt shows how the loop slows the robot when a stanchion is closer than 20 cm:</p>
+                    <pre class="code-block"><code>normal_speed = int(0.3 * 1100)
+slow_speed = int(0.2 * 1100)
+
+for i in range(300):
+    robot.speed = slow_speed if is_near(200) else normal_speed
+    await robot.follow_line()</code></pre>
+                    <p><code>speed</code> is a parameter of the <code>LineFollow</code> class. After creating the robot, set its speed with <code>robot.speed</code>; the next <code>follow_line()</code> call uses that value.</p>
+                </div>
+                <div class="phase-card">
+                    <span class="phase-number">3</span>
+                    <h3>Stop and Restart</h3>
+                    <p>Closer than 10 cm, the program stops both motors. After the judge removes the stanchion, press the hub's left button to resume.</p>
+                    <pre class="code-block"><code>for i in range(300): # number of times to repeat the loop
+  if is_near(100): # is the stanchion within 10 cm
+    await robot.stop_motors()
+    while True:
+      await runloop.until(lambda: not is_near(100)) # is stanchion removed
+      await runloop.until(lambda: bool(button.pressed(button.LEFT)))
+      if not is_near(100):
+        break  # left button pressed and stanchion removed
+
+    robot.speed = slow_speed if is_near(200) else normal_speed
+    await robot.follow_line()
+    sleep_ms(100)</code></pre>
+                    <p><strong>Note:</strong> Left button push is only active after the stanchion is removed.</p>
+                </div>
+                <div class="phase-card">
+                    <span class="phase-number">4</span>
+                    <h3>Return to the Starting Position</h3>
+                    <p>Complete the entire layout and stop within 5 cm of the starting point. The robot may follow the inside or outside of the layout.</p>
+                    <p>The supplied program runs for 300 iterations. Move the robot to within 5 cm of the start position by guessing a smaller or larger number of iterations.</p>
+                </div>
+            </div>
+
+            <div class="teacher-tips">
+                <h2>👨‍🏫 Teacher Tips &amp; Vocabulary</h2>
+                <p><strong>Stanchion:</strong> An object placed beside the course for the distance sensor to detect.</p>
+                <p><strong>Threshold:</strong> A distance used to decide when to change the robot's behavior. The program uses millimeters: 200 mm is 20 cm and 100 mm is 10 cm.</p>
+                <p><strong>Test and calibrate:</strong> Practice following the tape and responding to a stanchion before attempting the whole course. Check both stanchion stops, the restart, the required speeds, and the final stopping distance.</p>
+                <p><strong>Safety:</strong> Supervise tests and be ready to stop the robot manually, especially while developing the finish behavior.</p>
+            </div>
+
+            <div class="code-download">
+                <h2>💾 Complete Python Code</h2>
+                <p>Download the supplied starting program. It needs the changes described above to meet the challenge requirements.</p>
+                <a href="./Robotics/Line%20Follower/pid_double_diamond.py" class="download-button" download>📥 Download pid_double_diamond.py</a>
+                <p><a href="./Robotics/Line%20Follower/requirements.md">View the challenge requirements</a></p>
+            </div>
+        </div>
     </section>
     <section class="project-content" id="project-4" data-project-panel="project-4" hidden>
         <div class="project-placeholder"><h2>Project 4</h2><p>This robotics project is a placeholder and will be added later.</p></div>

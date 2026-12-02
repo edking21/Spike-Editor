@@ -3,24 +3,24 @@
 # 🛻 main
 #########################################################################
 async def main():
+    
+    robot = LineFollow(target_light=79, speed=int(0.3 * 1100), kp=6.5)
 
-    normal_speed = int(0.2 * 1100)
-    slow_speed = int(0.1 * 1100)
-    robot = LineFollow(target_light=70, speed=normal_speed, kp=6.5)
+    for i in range(1000): # number of times to repeat the loop
 
-    for i in range(300): # number of times to repeat the loop
-        if is_near(100): # is the stanchion within 10 cm
+        if is_near(60): # is the stanchion within 10 cm of the wheels
             await robot.stop_motors()
             while True:
                 await runloop.until(lambda: not is_near(100))
                 await runloop.until(lambda: bool(button.pressed(button.LEFT)))
-                if not is_near(100):
-                    break
+                runloop.sleep_ms(1000)
+                break
 
-        robot.speed = slow_speed if is_near(200) else normal_speed
+        if is_near(160): # is the stanchion within 20 cm of the wheels
+            robot.speed = int(0.2 * 1100)
+
         await robot.follow_line()
-        sleep_ms(100)
-
+        sleep_ms(10) # pause briefly before checking the sensors again
 
 ##############################################################################
 ##############################################################################
@@ -50,7 +50,7 @@ def is_near(distance_threshold=200):# 200 milimeters (7.874 inches)
     distance = distance_sensor.distance(distance_port)
     if distance == -1:
         return False
-    return distance < distance_threshold
+    return distance <= distance_threshold
 
 
 ##############################################################################
@@ -93,11 +93,12 @@ class LineFollow:
         - kp is the gain in a PID controller.
         """
 
-    def __init__(self, target_light=60, speed=180, kp=6.8):
+    def __init__(self, target_light=60, speed=180, kp=6.8, distance=200):
         self.target_light = target_light
         self.speed = speed
         self.kp = kp
         self.iteration = 0
+       
 
     async def follow_line(self):
         """Execute one iteration of line following behavior.
@@ -145,30 +146,25 @@ class LineFollow:
                 await sleep_ms(100)
         """
 
-        light_intensity = color_sensor.reflection(port.F) # pyright: ignore[reportUndefinedVariable]
+        light_intensity = color_sensor.reflection(color_port) 
         steering_correction = self.kp * (self.target_light - light_intensity)
 
         left_speed = self.speed + steering_correction
         right_speed = self.speed - steering_correction
 
-        motor.run(port.C, -int(left_speed)) # pyright: ignore[reportUndefinedVariable]
-        motor.run(port.D, int(right_speed)) # pyright: ignore[reportUndefinedVariable]
+        motor.run(port.C, -int(left_speed), acceleration=600) 
+        motor.run(port.D, int(right_speed), acceleration=600) 
 
-        self.debug_print(self.iteration, self.target_light, self.speed, self.kp, light_intensity,
-                        steering_correction, left_speed, right_speed)
+        self.debug_print(self.speed, distance_sensor.distance(distance_port))
 
         self.iteration += 1
 
-    def debug_print(self, iteration, target_light, speed, kp, light_intensity, steering_correction, left_speed, right_speed):
-        """Debug printing utility"""
-        print("Iteration: {:3d} | Target_Light: {:3d} | Speed: {:3d} | KP: {:6.2f} | Steering_Correction: {:6.2f} | Left_Speed: {:6.2f} | Right_Speed: {:6.2f}".format(
-            iteration, target_light, speed, kp, light_intensity, steering_correction, left_speed, right_speed))
-
+    def debug_print(self, speed, dist):
+        print("Speed: {:3d} | Dist: {:3d}".format(speed, dist))
 
     async def stop_motors(self):
-        """Stop both motors"""
-        motor.stop(port.C) # pyright: ignore[reportUndefinedVariable]
-        motor.stop(port.D) # pyright: ignore[reportUndefinedVariable]
+        motor.stop(port.C) 
+        motor.stop(port.D) 
 
 runloop.run(main())
-sys.exit()
+
