@@ -581,10 +581,11 @@ await runloop.until(is_pressed)</pre>
 
         <div class="code-download">
             <h2>💾 Complete Python Code</h2>
-            <p>Open an example in Google Drive to download it:</p>
-            <a href="https://drive.google.com/file/d/1NItmNP5J4dN4-O8YW12Hzid9pnr4sawU/view" class="download-button">📥 Open sensor_three_touch_near.py</a>
-            <a href="https://drive.google.com/file/d/1sbFsZTHww2Abzk99T0_VXT2-rEN56lBP/view" class="download-button">📥 Open getting_started_sensors.py</a>
-            <a href="https://drive.google.com/file/d/1kc9F_mT7F9CuZiO3djVEpaDMux0TJFwv/view" class="download-button">📥 Open sensor_four_square.py</a>
+            <p>Copy an example program to your clipboard:</p>
+            <button type="button" class="download-button" data-copy-file="./Robotics/Sensors/sensor_three_touch_near.py">📋 Copy sensor_three_touch_near.py</button>
+            <button type="button" class="download-button" data-copy-file="./Robotics/Sensors/getting_started_sensors.py">📋 Copy getting_started_sensors.py</button>
+            <button type="button" class="download-button" data-copy-file="./Robotics/Sensors/sensor_four_square.py">📋 Copy sensor_four_square.py</button>
+            <p id="code-copy-status" role="status" aria-live="polite"></p>
         </div>
 
         <div style="background: #f0f8ff; padding: 20px; margin-top: 30px; border-radius: 5px; text-align: center;">
@@ -673,6 +674,10 @@ for i in range(300):
                         <li><code>speed</code>: The base motor speed used while following the line.</li>
                         <li><code>kp</code>: The <strong>proportional gain</strong>, or how strongly the robot steers for each point of light error.</li>
                     </ul>
+                    <button type="button" class="download-button" data-copy-file="./Robotics/Line%20Follower/follow_the_double_diamond.py">📋 Copy follow_the_double_diamond.py</button>
+                    <p role="status" aria-live="polite"></p>
+                    <button type="button" class="download-button" id="toggle-double-diamond" aria-controls="double-diamond-image" aria-expanded="false">Show double_diamond.png</button>
+                    <img id="double-diamond-image" src="./Robotics/Line%20Follower/double_diamond.png" alt="Double diamond course with 30 cm sides and stanchions at opposite ends" style="max-width: 100%; height: auto;" hidden>
                 </div>
                 <div class="phase-card">
                     <span class="phase-number">2</span>
@@ -685,30 +690,34 @@ for i in range(300):
     robot.speed = slow_speed if is_near(200) else normal_speed
     await robot.follow_line()</code></pre>
                     <p><code>speed</code> is a parameter of the <code>LineFollow</code> class. After creating the robot, set its speed with <code>robot.speed</code>; the next <code>follow_line()</code> call uses that value.</p>
+                    <button type="button" class="download-button" data-copy-file="./Robotics/Line%20Follower/slow_down_near_a_stanchion.py">📋 Copy slow_down_near_a_stanchion.py</button>
+                    <p role="status" aria-live="polite"></p>
                 </div>
                 <div class="phase-card">
                     <span class="phase-number">3</span>
                     <h3>Stop and Restart</h3>
                     <p>Closer than 10 cm, the program stops both motors. After the judge removes the stanchion, press the hub's left button to resume.</p>
-                    <pre class="code-block"><code>robot = LineFollow(target_light=79, speed=int(0.3 * 1100), kp=6.5)
-for i in range(600): # number of times to repeat the loop
-    if is_near(60): # is the stanchion within 10 cm of the wheels
+                    <pre class="code-block"><code>robot = LineFollow(target_light=49, speed=int(0.3 * 1100), kp=4.2)
+for i in range(300): # number of times to repeat the loop
+    if is_near(0): # is the stanchion within 10 cm of the wheels
         await robot.stop_motors()
 
         while True:
-            await runloop.until(lambda: not is_near(100))
+            await runloop.until(lambda: is_near(100))
             await runloop.until(lambda: bool(button.pressed(button.LEFT)))
             runloop.sleep_ms(1000)
             break
         continue
 
-    if is_near(160): # is the stanchion within 20 cm of the wheels
+    if is_near(0): # is the stanchion within 20 cm of the wheels
         robot.speed = int(0.2 * 1100)
 
     await robot.follow_line()
     await runloop.sleep_ms(10) # pause briefly before checking the sensors again
 await robot.stop_motors()</code></pre>
                     <p><strong>Note:</strong> Left button push is only active after the stanchion is removed.</p>
+                    <button type="button" class="download-button" data-copy-file="./Robotics/Line%20Follower/start_and_stop.py">📋 Copy start_and_stop.py</button>
+                    <p role="status" aria-live="polite"></p>
                 </div>
                 <div class="phase-card">
                     <span class="phase-number">4</span>
@@ -728,8 +737,9 @@ await robot.stop_motors()</code></pre>
 
             <div class="code-download">
                 <h2>💾 Complete Python Code</h2>
-                <p>Open the supplied starting program in Google Drive to download it. It needs the changes described above to meet the challenge requirements.</p>
-                <a href="https://drive.google.com/file/d/1yN0aAya94M--iu8A6iIVlDTxag9N8lKL/view" class="download-button">📥 Open pid_double_diamond.py</a>
+                <p>Copy the supplied starting program. It needs the changes described above to meet the challenge requirements.</p>
+                <button type="button" class="download-button" data-copy-file="./Robotics/Line%20Follower/pid_double_diamond.py">📋 Copy pid_double_diamond.py</button>
+                <p role="status" aria-live="polite"></p>
                 <p><a href="./Robotics/Line%20Follower/requirements.md">View the challenge requirements</a></p>
             </div>
         </div>
@@ -776,6 +786,65 @@ await robot.stop_motors()</code></pre>
                     panel.hidden = panel.dataset.projectPanel !== selectedProject;
                 });
             });
+        });
+
+        document.getElementById('toggle-double-diamond').addEventListener('click', event => {
+            const image = document.getElementById('double-diamond-image');
+            image.hidden = !image.hidden;
+            event.currentTarget.setAttribute('aria-expanded', String(!image.hidden));
+            event.currentTarget.textContent = `${image.hidden ? 'Show' : 'Hide'} double_diamond.png`;
+        });
+
+        function fallbackCopyText(text) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.setAttribute('readonly', '');
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+
+            try {
+                return document.execCommand('copy');
+            } catch {
+                return false;
+            } finally {
+                textarea.remove();
+            }
+        }
+
+        async function copySourceFile(button) {
+            const status = button.closest('.code-download, .phase-card').querySelector('[role="status"]');
+            const fileName = button.dataset.copyFile.split('/').pop();
+
+            try {
+                const response = await fetch(button.dataset.copyFile);
+                if (!response.ok) {
+                    throw new Error(`Could not load ${fileName}: HTTP ${response.status}`);
+                }
+
+                const source = await response.text();
+                if (navigator.clipboard?.writeText) {
+                    try {
+                        await navigator.clipboard.writeText(source);
+                    } catch {
+                        if (!fallbackCopyText(source)) {
+                            throw new Error('Clipboard access was denied.');
+                        }
+                    }
+                } else if (!fallbackCopyText(source)) {
+                    throw new Error('Clipboard access is unavailable.');
+                }
+
+                status.textContent = `Copied ${fileName} to the clipboard.`;
+            } catch (error) {
+                console.error('Unable to copy source file:', error);
+                status.textContent = `Could not copy ${fileName}. Please try again or check clipboard permissions.`;
+            }
+        }
+
+        document.querySelectorAll('[data-copy-file]').forEach(button => {
+            button.addEventListener('click', () => copySourceFile(button));
         });
     </script>
 </body>
