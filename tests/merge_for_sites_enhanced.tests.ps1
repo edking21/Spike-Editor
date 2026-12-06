@@ -25,6 +25,8 @@ try {
     $trainingOutput = Join-Path $testDirectory 'training.html'
     $challengesOutput = Join-Path $testDirectory 'challenges.html'
     $roboticsOutput = Join-Path $testDirectory 'robotics.html'
+    $pythonDestination = Join-Path $testDirectory 'python'
+    New-Item -ItemType Directory -Path $pythonDestination | Out-Null
     Set-Content -LiteralPath $roboticsOutput -Value 'stale generated output' -Encoding UTF8
     (Get-Item -LiteralPath $roboticsOutput).LastWriteTime = (Get-Date).AddDays(1)
 
@@ -32,7 +34,8 @@ try {
         -IndexOutputFile $indexOutput `
         -TrainingCampOutputFile $trainingOutput `
         -ChallengesLibraryOutputFile $challengesOutput `
-        -SensorsPythonOutputFile $roboticsOutput
+        -SensorsPythonOutputFile $roboticsOutput `
+        -RoboticsPythonDestination $pythonDestination
 
     $output = Get-Content -LiteralPath $roboticsOutput -Raw -Encoding UTF8
     $clipboardContent = Get-Content -LiteralPath (Join-Path $testDirectory 'clipboard.html') -Raw -Encoding UTF8
@@ -51,8 +54,8 @@ try {
     Assert-Contains $clipboardContent 'data:image/png;base64,'
     $mazeImage = [Convert]::ToBase64String([System.IO.File]::ReadAllBytes((Join-Path $projectRoot 'images\maze_runner_4.png')))
     Assert-Contains $clipboardContent "data:image/png;base64,$mazeImage"
-    Assert-Contains $clipboardContent 'href="https://edking21.github.io/Spike-Editor/Python/maze_runner_async.py"'
-    Assert-Contains $clipboardContent 'href="https://edking21.github.io/Spike-Editor/Python/maze_runner_5.py"'
+    Assert-Contains $clipboardContent 'href="https://drive.google.com/file/d/16HE-nq8R79b2enuRpKlmqbJ9Yvk6-9nw/view"'
+    Assert-Contains $clipboardContent 'href="https://drive.google.com/file/d/12mSsC4zQpRsy7pxYQf7TFzSWgGIr1Yl6/view"'
     Assert-Contains $clipboardContent '// Shared script (from scripts/spike-shared.js)'
     Assert-Contains $clipboardContent '// Utility functions (from utils.js)'
     Assert-Contains (Get-Content -LiteralPath $trainingOutput -Raw -Encoding UTF8) 'class="left-column"'

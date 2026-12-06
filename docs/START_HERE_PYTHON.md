@@ -28,7 +28,7 @@ You now have a comprehensive, ready-to-teach middle school robotics curriculum f
 **Step 4:** Teach!
 - Project [robotics.html](../robotics.html) on your screen
 - Have students follow hardware setup
-- Load [sensor_three_touch_near.py](../Python/sensor_three_touch_near.py) on their robots
+- Load [sensor_three_touch_near.py](../Robotics/Sensors/sensor_three_touch_near.py) on their robots
 - Distribute [SENSORS_STUDENT_WORKSHEET.md](./SENSORS_STUDENT_WORKSHEET.md)
 
 ---
@@ -46,7 +46,7 @@ You now have a comprehensive, ready-to-teach middle school robotics curriculum f
 - Ask teacher to verify connections
 
 **Step 3:** Load the Python Code
-- Get [sensor_three_touch_near.py](../Python/sensor_three_touch_near.py)
+- Get [sensor_three_touch_near.py](../Robotics/Sensors/sensor_three_touch_near.py)
 - Load it on your SPIKE robot via Python environment
 - Run it!
 
@@ -75,7 +75,7 @@ Read files in this order:
 - **[../robotics.html](../robotics.html)** - Interactive lesson page to project in class
 
 ### 🐍 Working Code
-- **[../Python/sensor_three_touch_near.py](../Python/sensor_three_touch_near.py)** - Complete, working example
+- **[../Robotics/Sensors/sensor_three_touch_near.py](../Robotics/Sensors/sensor_three_touch_near.py)** - Complete, working example
 
 ### 📖 Documentation (6 files)
 1. **[SENSORS_QUICK_START.md](./SENSORS_QUICK_START.md)** - 5-min teacher overview
@@ -192,7 +192,7 @@ Sensors Python Project
 │   └── robotics.html (Project this in class!)
 │
 ├── 🐍 Working Code
-│   └── Python/sensor_three_touch_near.py (Load on robot)
+│   └── Robotics/Sensors/sensor_three_touch_near.py (Load on robot)
 │
 ├── 📖 Teacher Materials
 │   ├── SENSORS_QUICK_START.md (Read first - 5 min)
@@ -224,7 +224,7 @@ Sensors Python Project
 
 1. Review [SENSORS_QUICK_START.md](./SENSORS_QUICK_START.md) again
 2. Download and print [SENSORS_STUDENT_WORKSHEET.md](./SENSORS_STUDENT_WORKSHEET.md)
-3. Test [../Python/sensor_three_touch_near.py](../Python/sensor_three_touch_near.py) on one robot
+3. Test [../Robotics/Sensors/sensor_three_touch_near.py](../Robotics/Sensors/sensor_three_touch_near.py) on one robot
 4. Prepare demo area
 
 ### **IN CLASS**
@@ -293,7 +293,7 @@ A: Yes - see Challenge Levels in the worksheet and extensions in teacher guide
 - [ ] I have access to SPIKE robots with sensors
 - [ ] I've read SENSORS_QUICK_START.md
 - [ ] I've reviewed robotics.html
-- [ ] I can access Python/sensor_three_touch_near.py
+- [ ] I can access Robotics/Sensors/sensor_three_touch_near.py
 - [ ] I can print or share SENSORS_STUDENT_WORKSHEET.md
 - [ ] I have a lesson time scheduled
 - [ ] I'm ready to teach!
@@ -327,4 +327,4 @@ It will take 5 minutes and get you ready to teach amazing robots! 🤖
 
 **Want to see the full lesson?** Open [robotics.html](../robotics.html)
 
-**Need the code?** Download [Python/sensor_three_touch_near.py](./Python/sensor_three_touch_near.py)
+**Need the code?** Download [Robotics/Sensors/sensor_three_touch_near.py](../Robotics/Sensors/sensor_three_touch_near.py)

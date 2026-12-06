@@ -21,9 +21,9 @@ spike-editor/
 │   ├── README.md
 │   └── robotics.html             (interactive lesson page)
 │
-├── Python/                            # 🐍 Code Examples
+├── Robotics/Sensors/                  # 🐍 Sensor Examples
 │   ├── sensor_three_touch_near.py     (working robot code)
-│   └── [other Python files...]
+│   └── sensor_four_square.py
 │
 └── [other existing folders...]
 ```
@@ -79,14 +79,14 @@ spike-editor/
 2. **Quick Overview:** `docs/SENSORS_QUICK_START.md` (5 min)
 3. **Show Students:** `robotics.html`
 4. **Give Worksheet:** `docs/SENSORS_STUDENT_WORKSHEET.md`
-5. **Load Code:** `Python/sensor_three_touch_near.py`
+5. **Load Code:** `Robotics/Sensors/sensor_three_touch_near.py`
 
 ### For Students
 
 1. **Activities:** `docs/SENSORS_STUDENT_WORKSHEET.md`
 2. **Code Help:** `docs/SENSORS_CHEAT_SHEET.md`
 3. **Lesson:** `robotics.html`
-4. **Example Code:** `Python/sensor_three_touch_near.py`
+4. **Example Code:** `Robotics/Sensors/sensor_three_touch_near.py`
 
 ### For Project Management
 
@@ -122,13 +122,13 @@ Open: docs/START_HERE_PYTHON.md
 ```
 Read:   docs/SENSORS_QUICK_START.md
 View:   robotics.html
-Get:    Python/sensor_three_touch_near.py
+Get:    Robotics/Sensors/sensor_three_touch_near.py
 ```
 
 ### During Class (45 minutes)
 ```
 Project:   robotics.html
-Load:      Python/sensor_three_touch_near.py
+Load:      Robotics/Sensors/sensor_three_touch_near.py
 Assign:    docs/SENSORS_STUDENT_WORKSHEET.md
 ```
 
@@ -143,7 +143,7 @@ Assign:    docs/SENSORS_STUDENT_WORKSHEET.md
 → Open `robotics.html`
 
 **Finding Code Examples:**
-→ Go to `Python/` folder
+→ Go to `Robotics/Sensors/` folder
 → Use `sensor_three_touch_near.py`
 
 **Need Help?**

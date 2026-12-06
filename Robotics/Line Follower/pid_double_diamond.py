@@ -23,9 +23,7 @@ async def main():
         await robot.follow_line()
         sleep_ms(10) # pause briefly before checking the sensors again
 
-    # the loop count is used up: stop the motors and end the program
     await robot.stop_motors()
-    sys.exit()
 ##############################################################################
 ##############################################################################
 ##############################################################################

@@ -10,7 +10,7 @@ The Sensors Python curriculum consists of:
 - **Interactive Lesson**: `robotics.html` - Interactive 4-phase lesson with hardware setup
 - **Student Worksheet**: `docs/SENSORS_STUDENT_WORKSHEET.md` - 75+ hands-on activities
 - **Cheat Sheet**: `docs/SENSORS_CHEAT_SHEET.md` - Code reference and snippets
-- **Python Code**: `Python/sensor_three_touch_near.py` - Working 4-phase program
+- **Python Code**: `Robotics/Sensors/sensor_three_touch_near.py` - Working 4-phase program
 
 ---
 

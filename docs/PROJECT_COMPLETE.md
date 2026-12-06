@@ -17,7 +17,7 @@ A complete, professional, ready-to-teach middle school robotics curriculum has b
   - Mobile responsive
 
 ### Working Example Code
-- **Python/sensor_three_touch_near.py** - Complete working program
+- **Robotics/Sensors/sensor_three_touch_near.py** - Complete working program
   - All 4 phases implemented
   - Well-commented for learning
   - Ready to run on SPIKE robot
@@ -136,7 +136,7 @@ is pressed           detects object       pressed again        Sensor stops it
 ### Before Teaching (20 minutes)
 1. Read **SENSORS_QUICK_START.md**
 2. Review **robotics.html**
-3. Check **Python/sensor_three_touch_near.py**
+3. Check **Robotics/Sensors/sensor_three_touch_near.py**
 4. Gather materials
 
 ### During Class (45 minutes)
@@ -165,7 +165,7 @@ START HERE → START_HERE_PYTHON.md
               └─ Students → SENSORS_STUDENT_WORKSHEET.md
                           └─ SENSORS_CHEAT_SHEET.md (code reference)
 
-Code → Python/sensor_three_touch_near.py (load on robot)
+Code → Robotics/Sensors/sensor_three_touch_near.py (load on robot)
 
 Reference → SENSORS_INDEX.md (complete resource map)
 ```
@@ -309,7 +309,7 @@ By the end, students will be able to:
 - [ ] Read START_HERE_PYTHON.md
 - [ ] Review SENSORS_QUICK_START.md
 - [ ] Check robotics.html
-- [ ] Download Python/sensor_three_touch_near.py
+- [ ] Download Robotics/Sensors/sensor_three_touch_near.py
 - [ ] Test code on one robot
 - [ ] Print SENSORS_STUDENT_WORKSHEET.md
 - [ ] Gather all hardware

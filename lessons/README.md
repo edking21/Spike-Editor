@@ -56,7 +56,7 @@ For complete curriculum guides, see the `docs/` folder:
 ## 💾 Working Code
 
 Load this Python code on your SPIKE robot:
-- [../Python/sensor_three_touch_near.py](../Python/sensor_three_touch_near.py)
+- [../Robotics/Sensors/sensor_three_touch_near.py](../Robotics/Sensors/sensor_three_touch_near.py)
 
 ## 🎯 The 4 Phases
 

@@ -10,6 +10,7 @@ param(
     [string]$TrainingCampOutputFile = "training_camp_for_copy_to_sites.html",
     [string]$ChallengesLibraryOutputFile = "challenges_library_for_copy_to_sites.html",
     [string]$SensorsPythonOutputFile = "sensor_python_for_copy_to_sites.html",
+    [string]$RoboticsPythonDestination = "H:\My Drive\Robotics\2026-27\Spike Editor Python",
     [switch]$SkipSensorsPython = $false
 )
 
@@ -21,6 +22,8 @@ param(
     Now includes support for Sensors Python lesson alongside existing modules.
 .PARAMETER SkipSensorsPython
     If set, skips processing the Sensors Python file (for backward compatibility)
+.PARAMETER RoboticsPythonDestination
+    Destination for Robotics Python files copied when option 4 is selected.
 .EXAMPLE
     .\merge_for_sites_enhanced.ps1
     .\merge_for_sites_enhanced.ps1 -SkipSensorsPython
@@ -140,6 +143,31 @@ function New-OutputDirectories {
             Write-Host "  📁 Created output directory: $parentDir" -ForegroundColor DarkYellow
         }
     }
+}
+
+function Copy-RoboticsPythonFiles {
+    param(
+        [string]$SourceDirectory,
+        [string]$DestinationDirectory
+    )
+
+    if (-not (Test-Path -LiteralPath $SourceDirectory -PathType Container)) {
+        throw "Robotics source directory not found: $SourceDirectory"
+    }
+    if (-not (Test-Path -LiteralPath $DestinationDirectory -PathType Container)) {
+        throw "Robotics Python destination directory not found: $DestinationDirectory"
+    }
+
+    $files = @(Get-ChildItem -LiteralPath $SourceDirectory -Recurse -File -Filter '*.py' -ErrorAction Stop)
+    $duplicates = @($files | Group-Object -Property Name | Where-Object Count -GT 1)
+    if ($duplicates.Count -gt 0) {
+        throw "Cannot copy Robotics Python files with duplicate names: $($duplicates.Name -join ', ')"
+    }
+
+    foreach ($file in $files) {
+        Copy-Item -LiteralPath $file.FullName -Destination (Join-Path $DestinationDirectory $file.Name) -Force -ErrorAction Stop
+    }
+    Write-Host "  ✓ Copied $($files.Count) Robotics Python file(s) to $DestinationDirectory" -ForegroundColor Green
 }
 
 function Inline-SharedCssInOutput {
@@ -350,6 +378,7 @@ try {
     if (-not $SkipSensorsPython) {
         $roboticsContent = Get-Content $SensorsPythonOutputFile -Raw -Encoding UTF8
         $roboticsContent = $roboticsContent.Replace('href="./Python/', 'href="https://edking21.github.io/Spike-Editor/Python/')
+        $roboticsContent = $roboticsContent.Replace('href="./Robotics/Sensors/', 'href="https://edking21.github.io/Spike-Editor/Robotics/Sensors/')
         $roboticsContent | Set-Content $SensorsPythonOutputFile -Encoding UTF8
     }
     
@@ -360,7 +389,7 @@ try {
         Write-Host "  2. Training Camp" -ForegroundColor Cyan
         Write-Host "  3. Challenges Library" -ForegroundColor Cyan
         if (-not $SkipSensorsPython) {
-            Write-Host "  4. Robotics projects" -ForegroundColor Cyan
+            Write-Host "  4. Robotics projects (also copy Robotics Python files)" -ForegroundColor Cyan
             Write-Host "  5. Skip" -ForegroundColor Cyan
             $maxChoice = '5'
         } else {
@@ -403,9 +432,15 @@ try {
         Write-Host "  ℹ️  Skipping user interaction (headless mode detected)" -ForegroundColor Gray
     }
     
-    # Restore original files (remove temp inlined content)
-    Write-Host "`n♻️  Restoring original files..." -ForegroundColor Yellow
-    Restore-OriginalOutputFiles -OriginalFiles $originalOutputContent
+    try {
+        if (-not $SkipSensorsPython -and $clipboardChoice -eq '4') {
+            Copy-RoboticsPythonFiles -SourceDirectory (Join-Path $ProjectRoot 'Robotics') -DestinationDirectory $RoboticsPythonDestination
+        }
+    } finally {
+        # Restore original files (remove temp inlined content)
+        Write-Host "`n♻️  Restoring original files..." -ForegroundColor Yellow
+        Restore-OriginalOutputFiles -OriginalFiles $originalOutputContent
+    }
     
     Write-Host "`n🎉 Deployment preparation complete!" -ForegroundColor Green
     Write-Host "`n✅ Your HTML is ready in the clipboard!" -ForegroundColor Green

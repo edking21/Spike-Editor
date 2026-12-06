@@ -18,7 +18,7 @@ Welcome! This guide helps you find everything related to the Sensors Python curr
 **Time: Start with the worksheet**
 1. Get: [`docs/SENSORS_STUDENT_WORKSHEET.md`](./docs/SENSORS_STUDENT_WORKSHEET.md)
 2. Help: [`docs/SENSORS_CHEAT_SHEET.md`](./docs/SENSORS_CHEAT_SHEET.md)
-3. Code: [`Python/sensor_three_touch_near.py`](./Python/sensor_three_touch_near.py)
+3. Code: [`Robotics/Sensors/sensor_three_touch_near.py`](../Robotics/Sensors/sensor_three_touch_near.py)
 
 ### 📊 I'm Managing This Project
 **Time: Check completion**
@@ -64,7 +64,7 @@ Working robot code.
 |------|---------|
 | **sensor_three_touch_near.py** | Complete 4-phase program |
 
-👉 **Load on robot:** `Python/sensor_three_touch_near.py`
+👉 **Load on robot:** `Robotics/Sensors/sensor_three_touch_near.py`
 
 ---
 
@@ -127,7 +127,7 @@ Robot bounces → Force Sensor stops it
 → Read `README.md` for instructions
 
 ### Finding Code
-→ Go to `Python/` folder
+→ Go to `Robotics/Sensors/` folder
 → Load `sensor_three_touch_near.py`
 
 ### Project Information
@@ -199,7 +199,7 @@ Robot bounces → Force Sensor stops it
 Before teaching:
 - [ ] Read `docs/START_HERE_PYTHON.md`
 - [ ] Review `robotics.html`
-- [ ] Test `Python/sensor_three_touch_near.py` on one robot
+- [ ] Test `Robotics/Sensors/sensor_three_touch_near.py` on one robot
 - [ ] Print/prepare `docs/SENSORS_STUDENT_WORKSHEET.md`
 - [ ] Gather all hardware
 - [ ] Plan your lesson timing
@@ -241,8 +241,9 @@ spike-editor/
 │   ├── robotics.html
 │   └── README.md
 │
-├── Python/                        # 🐍 Code (1 file)
-│   └── sensor_three_touch_near.py
+├── Robotics/Sensors/              # 🐍 Sensor code
+│   ├── sensor_three_touch_near.py
+│   └── sensor_four_square.py
 │
 └── SENSORS_CURRICULUM.md          # 📋 This file
 ```
@@ -300,7 +301,7 @@ After completing this curriculum, students will:
    → `docs/SENSORS_QUICK_START.md`
 
 4. **What code do I use?**
-   → `Python/sensor_three_touch_near.py`
+   → `Robotics/Sensors/sensor_three_touch_near.py`
 
 5. **Where's the full curriculum?**
    → `docs/SENSORS_PYTHON_README.md`

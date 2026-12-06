@@ -19,7 +19,7 @@ A comprehensive middle school robotics curriculum has been created to teach LEGO
 - Direct links to Python example files
 
 ### 2. Complete Python Example Code
-**File:** `Python/sensor_three_touch_near.py`
+**File:** `Robotics/Sensors/sensor_three_touch_near.py`
 - Fully working 4-phase program
 - Well-commented for student learning
 - Ready to load on SPIKE robot
@@ -97,7 +97,7 @@ spike-editor/
 ├── SENSORS_QUICK_START.md                     (Teacher quick start)
 ├── SENSORS_PYTHON_README.md                   (Full curriculum)
 ├── SENSORS_STUDENT_WORKSHEET.md               (Student activities)
-└── Python/
+└── Robotics/Sensors/
     └── sensor_three_touch_near.py             (Working example code)
 ```
 
@@ -115,7 +115,7 @@ spike-editor/
 2. **During Class:**
    - Project `robotics.html` on screen
    - Have students follow along with setup
-   - Load `Python/sensor_three_touch_near.py` on robots
+   - Load `Robotics/Sensors/sensor_three_touch_near.py` on robots
    - Run one phase at a time
    - Have students complete `SENSORS_STUDENT_WORKSHEET.md`
 
@@ -187,7 +187,7 @@ spike-editor/
 - **Tables:** 2
 - **Checklists:** 3
 
-### Python/sensor_three_touch_near.py
+### Robotics/Sensors/sensor_three_touch_near.py
 - **Length:** ~5,000 characters
 - **Lines:** ~150
 - **Comments:** Extensive
@@ -326,7 +326,7 @@ spike-editor/
 
 1. ✅ Read `SENSORS_QUICK_START.md`
 2. ✅ Review `robotics.html`
-3. ✅ Download `Python/sensor_three_touch_near.py`
+3. ✅ Download `Robotics/Sensors/sensor_three_touch_near.py`
 4. ✅ Test on one robot
 5. ✅ Print/share `SENSORS_STUDENT_WORKSHEET.md`
 6. ✅ Plan your lesson timing

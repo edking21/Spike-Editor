@@ -16,7 +16,7 @@ This document explains the entire deployment pipeline from GitHub to Google Site
 │  • robotics.html (lesson page)                     │
 │  • styles/spike-shared.css (styling)                            │
 │  • scripts/spike-shared.js (interaction)                        │
-│  • Python/sensor_three_touch_near.py (code)                     │
+│  • Robotics/Sensors/sensor_three_touch_near.py (code)                     │
 │  • docs/* (curriculum guides)                                   │
 └─────────────────────────────────────────────────────────────────┘
                               ↓
@@ -82,7 +82,7 @@ This document explains the entire deployment pipeline from GitHub to Google Site
    • robotics.html
    • docs/SENSORS_PYTHON_README.md
    • docs/SENSORS_QUICK_START.md
-   • Python/sensor_three_touch_near.py
+   • Robotics/Sensors/sensor_three_touch_near.py
 
 2. Test locally
    • Open in browser: file:///...robotics.html
@@ -173,7 +173,7 @@ robotics.html (lesson page)
     ├─ Includes: styles/spike-shared.css
     ├─ Includes: scripts/spike-shared.js
     ├─ Links back to: index.html (Home)
-    └─ References: Python/sensor_three_touch_near.py
+    └─ References: Robotics/Sensors/sensor_three_touch_near.py
 
 docs/
     ├─ SENSORS_PYTHON_README.md (full curriculum)
@@ -184,7 +184,7 @@ docs/
     ├─ QUICK_DEPLOY.md (quick deployment guide)
     └─ MENU_INTEGRATION_GUIDE.md (menu changes)
 
-Python/
+Robotics/Sensors/
     └─ sensor_three_touch_near.py (working example code)
 ```
 
@@ -254,7 +254,7 @@ Excludes:
 ### Student Accessing Code
 ```
 1. From Sensors Python lesson page
-2. Click link to: Python/sensor_three_touch_near.py
+2. Click link to: Robotics/Sensors/sensor_three_touch_near.py
 3. Download .py file
 4. Open in text editor
 5. Copy code to SPIKE Editor

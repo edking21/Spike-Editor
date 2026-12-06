@@ -39,7 +39,7 @@ This is a comprehensive curriculum for teaching LEGO Education SPIKE sensor prog
    - Reflection questions
    - Challenge levels
 
-2. **[../Python/sensor_three_touch_near.py](../Python/sensor_three_touch_near.py)** - Working example code
+2. **[../Robotics/Sensors/sensor_three_touch_near.py](../Robotics/Sensors/sensor_three_touch_near.py)** - Working example code
    - Complete 4-phase program
    - Well-commented Python code
    - Ready to run on SPIKE robot
@@ -74,7 +74,7 @@ This is a comprehensive curriculum for teaching LEGO Education SPIKE sensor prog
 1. Read [SENSORS_QUICK_START.md](./SENSORS_QUICK_START.md)
 2. Have students build hardware per instructions
 3. Show [../robotics.html](../robotics.html) on projector
-4. Load [../Python/sensor_three_touch_near.py](../Python/sensor_three_touch_near.py) on robots
+4. Load [../Robotics/Sensors/sensor_three_touch_near.py](../Robotics/Sensors/sensor_three_touch_near.py) on robots
 5. Run each phase one by one
 6. Students complete [SENSORS_STUDENT_WORKSHEET.md](./SENSORS_STUDENT_WORKSHEET.md)
 
@@ -197,7 +197,7 @@ Students will be able to:
 - **Show students on a screen** → [../robotics.html](../robotics.html)
 - **Get detailed curriculum** → [SENSORS_PYTHON_README.md](./SENSORS_PYTHON_README.md)
 - **Give students to work on** → [SENSORS_STUDENT_WORKSHEET.md](./SENSORS_STUDENT_WORKSHEET.md)
-- **Load working example code** → [../Python/sensor_three_touch_near.py](../Python/sensor_three_touch_near.py)
+- **Load working example code** → [../Robotics/Sensors/sensor_three_touch_near.py](../Robotics/Sensors/sensor_three_touch_near.py)
 - **Troubleshoot a problem** → See "Troubleshooting" in SENSORS_QUICK_START.md
 - **Find extension activities** → See "Extension Ideas" in SENSORS_QUICK_START.md
 
@@ -221,7 +221,7 @@ Students will be able to:
 
 - [ ] Read SENSORS_QUICK_START.md
 - [ ] Review robotics.html
-- [ ] Download Python/sensor_three_touch_near.py
+- [ ] Download Robotics/Sensors/sensor_three_touch_near.py
 - [ ] Gather hardware (sensors, motors, hub)
 - [ ] Test one robot with example code
 - [ ] Print or share SENSORS_STUDENT_WORKSHEET.md with students

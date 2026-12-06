@@ -28,7 +28,7 @@ Complete middle school robotics curriculum for LEGO Education SPIKE sensor progr
 **For Teachers:**
 1. Read [SENSORS_QUICK_START.md](./SENSORS_QUICK_START.md) (5 min)
 2. Review [../robotics.html](../robotics.html)
-3. Download [../Python/sensor_three_touch_near.py](../Python/sensor_three_touch_near.py)
+3. Download [../Robotics/Sensors/sensor_three_touch_near.py](../Robotics/Sensors/sensor_three_touch_near.py)
 
 **For Students:**
 1. Get [SENSORS_STUDENT_WORKSHEET.md](./SENSORS_STUDENT_WORKSHEET.md)
@@ -58,7 +58,7 @@ Other related files:
 ../lessons/
 └── robotics.html (interactive lesson)
 
-../Python/
+../Robotics/Sensors/
 └── sensor_three_touch_near.py (working code)
 ```
 
