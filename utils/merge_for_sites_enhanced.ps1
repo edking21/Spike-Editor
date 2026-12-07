@@ -244,7 +244,8 @@ function Inline-SharedJsInOutput {
 function Inline-FigureImagesInOutput {
     param(
         [string]$OutputFile,
-        [string]$ImagesDirectory
+        [string]$ImagesDirectory,
+        [string]$UrlPrefix = './images/'
     )
 
     $content = Get-Content $OutputFile -Raw -Encoding UTF8
@@ -252,8 +253,10 @@ function Inline-FigureImagesInOutput {
     $imageCount = 0
 
     foreach ($imageFile in Get-ChildItem -LiteralPath $ImagesDirectory -File -Recurse -ErrorAction Stop | Where-Object Extension -Match '^\.(jpe?g|png)$') {
-        $relativePath = './images/' + $imageFile.FullName.Substring($ImagesDirectory.Length).TrimStart('\', '/').Replace('\', '/')
-        if (-not $updated.Contains("'$relativePath'") -and -not $updated.Contains('"' + $relativePath + '"')) {
+        $relativePath = $UrlPrefix + $imageFile.FullName.Substring($ImagesDirectory.Length).TrimStart('\', '/').Replace('\', '/')
+        $encodedPath = $relativePath.Replace(' ', '%20')
+        if (-not $updated.Contains("'$relativePath'") -and -not $updated.Contains('"' + $relativePath + '"') -and
+            -not $updated.Contains("'$encodedPath'") -and -not $updated.Contains('"' + $encodedPath + '"')) {
             continue
         }
 
@@ -262,6 +265,8 @@ function Inline-FigureImagesInOutput {
         $dataUri = "data:${mediaType};base64,$base64"
         $updated = $updated.Replace("'$relativePath'", "'$dataUri'")
         $updated = $updated.Replace('"' + $relativePath + '"', '"' + $dataUri + '"')
+        $updated = $updated.Replace("'$encodedPath'", "'$dataUri'")
+        $updated = $updated.Replace('"' + $encodedPath + '"', '"' + $dataUri + '"')
         $imageCount++
     }
 
@@ -280,6 +285,29 @@ function Restore-OriginalOutputFiles {
         $OriginalFiles[$filePath] | Set-Content $filePath -Encoding UTF8
         Write-Host "  ↺ Restored: $(Split-Path $filePath -Leaf)" -ForegroundColor DarkGreen
     }
+}
+
+function Inline-RoboticsCopyFiles {
+    param(
+        [string]$OutputFile,
+        [string]$RoboticsDirectory
+    )
+
+    $content = Get-Content -LiteralPath $OutputFile -Raw -Encoding UTF8
+    foreach ($file in Get-ChildItem -LiteralPath $RoboticsDirectory -File -Recurse -Filter '*.py') {
+        $relativePath = './Robotics/' + $file.FullName.Substring($RoboticsDirectory.Length).TrimStart('\', '/').Replace('\', '/')
+        $encodedPath = $relativePath.Replace(' ', '%20')
+        $base64 = [Convert]::ToBase64String([System.IO.File]::ReadAllBytes($file.FullName))
+        foreach ($path in @($relativePath, $encodedPath) | Select-Object -Unique) {
+            $attribute = 'data-copy-file="' + $path + '"'
+            $content = $content.Replace($attribute, $attribute + ' data-copy-source="' + $base64 + '"')
+        }
+    }
+
+    if ($content -match 'data-copy-file="[^"]+"(?!\s+data-copy-source=)') {
+        throw 'A Robotics copy button references a Python file that could not be inlined.'
+    }
+    $content | Set-Content -LiteralPath $OutputFile -Encoding UTF8
 }
 
 # Check if required files exist
@@ -376,6 +404,13 @@ try {
     }
 
     if (-not $SkipSensorsPython) {
+        Inline-FigureImagesInOutput -OutputFile $SensorsPythonOutputFile -ImagesDirectory (Join-Path $ProjectRoot 'Robotics\Line Follower') -UrlPrefix './Robotics/Line Follower/'
+        try {
+            Inline-RoboticsCopyFiles -OutputFile $SensorsPythonOutputFile -RoboticsDirectory (Join-Path $ProjectRoot 'Robotics')
+        } catch {
+            Restore-OriginalOutputFiles -OriginalFiles $originalOutputContent
+            throw
+        }
         $roboticsContent = Get-Content $SensorsPythonOutputFile -Raw -Encoding UTF8
         $roboticsContent = $roboticsContent.Replace('href="./Python/', 'href="https://edking21.github.io/Spike-Editor/Python/')
         $roboticsContent = $roboticsContent.Replace('href="./Robotics/Sensors/', 'href="https://edking21.github.io/Spike-Editor/Robotics/Sensors/')

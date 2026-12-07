@@ -724,6 +724,8 @@ await robot.stop_motors()</code></pre>
                     <h3>Return to the Starting Position</h3>
                     <p>Complete the entire layout and stop within 5 cm of the starting point. The robot may follow the inside or outside of the layout.</p>
                     <p>The supplied program runs for 300 iterations. Move the robot to within 5 cm of the start position by guessing a smaller or larger number of iterations.</p>
+                    <button type="button" class="download-button" data-copy-file="./Robotics/Line%20Follower/pid_double_diamond.py">📋 Copy pid_double_diamond.py</button>
+                    <p role="status" aria-live="polite"></p>
                 </div>
             </div>
 
@@ -818,12 +820,18 @@ await robot.stop_motors()</code></pre>
             const fileName = button.dataset.copyFile.split('/').pop();
 
             try {
-                const response = await fetch(button.dataset.copyFile);
-                if (!response.ok) {
-                    throw new Error(`Could not load ${fileName}: HTTP ${response.status}`);
+                let source;
+                if (button.dataset.copySource) {
+                    const bytes = Uint8Array.from(atob(button.dataset.copySource), character => character.charCodeAt(0));
+                    source = new TextDecoder().decode(bytes);
+                } else {
+                    const response = await fetch(button.dataset.copyFile);
+                    if (!response.ok) {
+                        throw new Error(`Could not load ${fileName}: HTTP ${response.status}`);
+                    }
+                    source = await response.text();
                 }
 
-                const source = await response.text();
                 if (navigator.clipboard?.writeText) {
                     try {
                         await navigator.clipboard.writeText(source);

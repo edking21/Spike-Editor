@@ -40,7 +40,7 @@ try {
     $output = Get-Content -LiteralPath $roboticsOutput -Raw -Encoding UTF8
     $clipboardContent = Get-Content -LiteralPath (Join-Path $testDirectory 'clipboard.html') -Raw -Encoding UTF8
     foreach ($content in @($output, $clipboardContent)) {
-        foreach ($label in @('Sensors', 'Maze', 'Project 3', 'Project 4', 'Project 5')) {
+        foreach ($label in @('Sensors', 'Maze', 'Line Follower', 'Project 4', 'Project 5')) {
             Assert-Contains $content ">$label</button>"
         }
         Assert-Contains $content 'id="sensors-project"'
@@ -54,6 +54,17 @@ try {
     Assert-Contains $clipboardContent 'data:image/png;base64,'
     $mazeImage = [Convert]::ToBase64String([System.IO.File]::ReadAllBytes((Join-Path $projectRoot 'images\maze_runner_4.png')))
     Assert-Contains $clipboardContent "data:image/png;base64,$mazeImage"
+    $diamondImage = [Convert]::ToBase64String([System.IO.File]::ReadAllBytes((Join-Path $projectRoot 'Robotics\Line Follower\double_diamond.png')))
+    Assert-Contains $clipboardContent "src=`"data:image/png;base64,$diamondImage`""
+    Assert-Contains $output 'src="./Robotics/Line%20Follower/double_diamond.png"'
+    $diamondCode = [Convert]::ToBase64String([System.IO.File]::ReadAllBytes((Join-Path $projectRoot 'Robotics\Line Follower\pid_double_diamond.py')))
+    $copyButton = "data-copy-file=`"./Robotics/Line%20Follower/pid_double_diamond.py`" data-copy-source=`"$diamondCode`""
+    if ([regex]::Matches($clipboardContent, [regex]::Escape($copyButton)).Count -ne 2) {
+        throw 'Both double diamond copy buttons must include the Python source in the Google Sites embed.'
+    }
+    if ($output.Contains('data-copy-source=')) {
+        throw 'Python source should only be inlined in the clipboard embed.'
+    }
     Assert-Contains $clipboardContent 'href="https://drive.google.com/file/d/16HE-nq8R79b2enuRpKlmqbJ9Yvk6-9nw/view"'
     Assert-Contains $clipboardContent 'href="https://drive.google.com/file/d/12mSsC4zQpRsy7pxYQf7TFzSWgGIr1Yl6/view"'
     Assert-Contains $clipboardContent '// Shared script (from scripts/spike-shared.js)'

@@ -69,7 +69,7 @@ cd C:\Users\eddyk\source\repos\spike-editor\utils
 2. **Robotics Page:**
    - Choose **4. Robotics projects** when the script asks which page to copy.
    - In the Google Sites Robotics page, replace the existing HTML embed with the clipboard contents, then publish the site.
-   - The script inlines the styles, scripts, and referenced images for the clipboard copy. The saved `sensor_python_for_copy_to_sites.html` file is restored afterward and is not the fully inlined embed.
+   - The script inlines the styles, scripts, referenced images, and Python files used by copy buttons for the clipboard copy. The saved `sensor_python_for_copy_to_sites.html` file is restored afterward and is not the fully inlined embed.
 
 3. **Training Camp & Challenges:**
    - Repeat same process with their respective files
