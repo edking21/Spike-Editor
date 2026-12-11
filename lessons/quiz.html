@@ -200,7 +200,7 @@
     </div>
     <div class="slide-stage">
         <div class="slide-canvas">
-            <img id="slide-image" class="slide-image" src="./images/quiz-slides/slide-01.png" alt="Quiz title slide">
+            <img id="slide-image" class="slide-image" src="../images/quiz-slides/slide-01.png" alt="Quiz title slide">
             <div id="answer-targets" class="answer-targets"></div>
         </div>
     </div>
@@ -231,7 +231,7 @@ const actionButton = document.getElementById('quiz-action');
 const closeButton = document.getElementById('quiz-close');
 
 function slidePath(pageNumber) {
-    return `./images/quiz-slides/slide-${String(pageNumber).padStart(2, '0')}.png`;
+    return `../images/quiz-slides/slide-${String(pageNumber).padStart(2, '0')}.png`;
 }
 
 function setSlide(pageNumber, description) {
@@ -321,7 +321,7 @@ function closeQuiz() {
         return;
     }
 
-    window.location.href = './challenges_library.html';
+    window.location.href = '../challenges_library.html';
 }
 
 actionButton.addEventListener('click', handleAction);

@@ -521,9 +521,16 @@
                         return;
                     }
                     if (snippet?.id === 'challenge9') {
+                        const isLocal = global.location.protocol === 'file:' ||
+                            ['localhost', '127.0.0.1', '[::1]'].includes(global.location.hostname);
+                        const quizUrl = new URL(
+                            isLocal ? './lessons/quiz.html' : 'https://edking21.github.io/Spike-Editor/lessons/quiz.html',
+                            global.location.href
+                        );
+                        const quizOrigin = quizUrl.protocol === 'file:' ? 'null' : quizUrl.origin;
                         const quizFrame = document.createElement('iframe');
                         quizFrame.className = 'sensor-quiz-frame';
-                        quizFrame.src = 'https://edking21.github.io/Spike-Editor/quiz.html';
+                        quizFrame.src = quizUrl.href;
                         quizFrame.title = 'SPIKE Prime Quiz';
                         const closeButton = document.createElement('button');
                         closeButton.className = 'sensor-quiz-close';
@@ -543,7 +550,7 @@
                         handleQuizClose = event => {
                             if (
                                 event.source !== quizFrame.contentWindow ||
-                                event.origin !== 'https://edking21.github.io' ||
+                                event.origin !== quizOrigin ||
                                 event.data?.type !== 'spike-editor-close-quiz'
                             ) return;
 
@@ -836,7 +843,7 @@ async def line_follower_bang_bang():
             motor_pair.stop(motor_pair.PAIR_1)
             sleep_ms(2000)     # sleep 2000 milliseconds (2 seconds)
 
-        if is_blue():          # if on the line turn right
+        if is_color():          # if on the line turn right
             motor_pair.move(motor_pair.PAIR_1, -steering, velocity=speed)
             sleep_ms(sleep_milliseconds)
 
