@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>We Made It!</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #eef5ff;
+      padding: 40px 15px;
+    }
+    h1 {
+      font-size: 3rem;
+      color: #153b72;
+    }
+    button {
+      font-size: 2rem;
+      padding: 24px 36px;
+      background: #146b38;
+      color: white;
+      border: 0;
+      border-radius: 14px;
+      cursor: pointer;
+    }
+    p { font-size: 1.3rem; }
+    #status { color: #9d2020; }
+  </style>
+</head>
+<body>
+  <h1>We Made It!</h1>
+
+  <button id="play">▶ Play We Made It!</button>
+
+  <p>Or press the <strong>W</strong> key.</p>
+
+  <p id="status" role="status"></p>
+
+  <audio id="sound"
+         src="we_made_it.mp3"
+         preload="auto"></audio>
+
+  <script>
+    const sound = document.getElementById('sound');
+    const status = document.getElementById('status');
+
+    function playSound() {
+      sound.currentTime = 0;
+
+      sound.play().then(() => {
+        status.textContent = '';
+      }).catch(() => {
+        status.textContent =
+          'Could not play the recording. Check that we_made_it.mp3 is in the same folder as this page.';
+      });
+    }
+
+    document.getElementById('play')
+      .addEventListener('click', playSound);
+
+    document.addEventListener('keydown', event => {
+      if (event.key.toLowerCase() === 'w' &&
+          !event.repeat &&
+          !event.ctrlKey &&
+          !event.altKey &&
+          !event.metaKey) {
+        playSound();
+      }
+    });
+  </script>
+</body>
+</html>

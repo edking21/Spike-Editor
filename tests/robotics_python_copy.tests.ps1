@@ -23,6 +23,7 @@ try {
         ChallengesLibraryOutputFile = (Join-Path $testDirectory 'challenges.html')
         SensorsPythonOutputFile = (Join-Path $testDirectory 'robotics.html')
         RoboticsPythonDestination = $destination
+        StudentAudioDestination = (Join-Path $testDirectory 'student-audio')
     }
 
     $global:spikePythonCopyTestClipboard = Join-Path $testDirectory 'clipboard.html'

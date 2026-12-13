@@ -11,6 +11,7 @@ param(
     [string]$ChallengesLibraryOutputFile = "challenges_library_for_copy_to_sites.html",
     [string]$SensorsPythonOutputFile = "sensor_python_for_copy_to_sites.html",
     [string]$RoboticsPythonDestination = "H:\My Drive\Robotics\2026-27\Spike Editor Python",
+    [string]$StudentAudioDestination = "H:\My Drive\Robot Assets",
     [switch]$SkipSensorsPython = $false
 )
 
@@ -24,6 +25,8 @@ param(
     If set, skips processing the Sensors Python file (for backward compatibility)
 .PARAMETER RoboticsPythonDestination
     Destination for Robotics Python files copied when option 4 is selected.
+.PARAMETER StudentAudioDestination
+    Destination for the student-facing We Made It HTML page and MP3 audio file.
 .EXAMPLE
     .\merge_for_sites_enhanced.ps1
     .\merge_for_sites_enhanced.ps1 -SkipSensorsPython
@@ -168,6 +171,31 @@ function Copy-RoboticsPythonFiles {
         Copy-Item -LiteralPath $file.FullName -Destination (Join-Path $DestinationDirectory $file.Name) -Force -ErrorAction Stop
     }
     Write-Host "  ✓ Copied $($files.Count) Robotics Python file(s) to $DestinationDirectory" -ForegroundColor Green
+}
+
+function Copy-StudentAudioFiles {
+    param(
+        [string]$SourceDirectory,
+        [string]$DestinationDirectory
+    )
+
+    $files = @('we_made_it.html', 'we_made_it.mp3')
+    foreach ($fileName in $files) {
+        $sourceFile = Join-Path $SourceDirectory $fileName
+        if (-not (Test-Path -LiteralPath $sourceFile -PathType Leaf)) {
+            throw "Student audio source file not found: $sourceFile"
+        }
+    }
+
+    if (-not (Test-Path -LiteralPath $DestinationDirectory -PathType Container)) {
+        New-Item -Path $DestinationDirectory -ItemType Directory -Force -ErrorAction Stop | Out-Null
+    }
+
+    foreach ($fileName in $files) {
+        $sourceFile = Join-Path $SourceDirectory $fileName
+        Copy-Item -LiteralPath $sourceFile -Destination (Join-Path $DestinationDirectory $fileName) -Force -ErrorAction Stop
+    }
+    Write-Host "  ✓ Copied student audio page and MP3 to $DestinationDirectory" -ForegroundColor Green
 }
 
 function Inline-SharedCssInOutput {
@@ -417,6 +445,8 @@ try {
         $roboticsContent | Set-Content $SensorsPythonOutputFile -Encoding UTF8
     }
     
+    Copy-StudentAudioFiles -SourceDirectory $PSScriptRoot -DestinationDirectory $StudentAudioDestination
+
     try {
         # Step 4: Copy to clipboard (fully automated)
         Write-Host "`n📋 Select file to copy to clipboard:" -ForegroundColor Yellow

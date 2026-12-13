@@ -26,6 +26,7 @@ try {
     $challengesOutput = Join-Path $testDirectory 'challenges.html'
     $roboticsOutput = Join-Path $testDirectory 'robotics.html'
     $pythonDestination = Join-Path $testDirectory 'python'
+    $studentAudioDestination = Join-Path $testDirectory 'student-audio'
     New-Item -ItemType Directory -Path $pythonDestination | Out-Null
     Set-Content -LiteralPath $roboticsOutput -Value 'stale generated output' -Encoding UTF8
     (Get-Item -LiteralPath $roboticsOutput).LastWriteTime = (Get-Date).AddDays(1)
@@ -35,8 +36,17 @@ try {
         -TrainingCampOutputFile $trainingOutput `
         -ChallengesLibraryOutputFile $challengesOutput `
         -SensorsPythonOutputFile $roboticsOutput `
-        -RoboticsPythonDestination $pythonDestination
+        -RoboticsPythonDestination $pythonDestination `
+        -StudentAudioDestination $studentAudioDestination
 
+    foreach ($fileName in @('we_made_it.html', 'we_made_it.mp3')) {
+        $source = Join-Path $projectRoot "utils\$fileName"
+        $copy = Join-Path $studentAudioDestination $fileName
+        if (-not (Test-Path -LiteralPath $copy) -or
+            (Get-FileHash -LiteralPath $source).Hash -ne (Get-FileHash -LiteralPath $copy).Hash) {
+            throw "Student audio deployment did not copy $fileName."
+        }
+    }
     $output = Get-Content -LiteralPath $roboticsOutput -Raw -Encoding UTF8
     $clipboardContent = Get-Content -LiteralPath (Join-Path $testDirectory 'clipboard.html') -Raw -Encoding UTF8
     foreach ($content in @($output, $clipboardContent)) {
