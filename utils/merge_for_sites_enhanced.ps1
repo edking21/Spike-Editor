@@ -11,6 +11,7 @@ param(
     [string]$ChallengesLibraryOutputFile = "challenges_library_for_copy_to_sites.html",
     [string]$SensorsPythonOutputFile = "sensor_python_for_copy_to_sites.html",
     [string]$RoboticsPythonDestination = "H:\My Drive\Robotics\2026-27\Spike Editor Python",
+    [string]$StudentVideoDestination = "H:\My Drive\Robotics\2026-27\Videos",
     [string]$StudentAudioDestination = "H:\My Drive\Robot Assets",
     [switch]$SkipSensorsPython = $false
 )
@@ -25,6 +26,8 @@ param(
     If set, skips processing the Sensors Python file (for backward compatibility)
 .PARAMETER RoboticsPythonDestination
     Destination for Robotics Python files copied when option 4 is selected.
+.PARAMETER StudentVideoDestination
+    Destination for the voice recording video copied when option 4 is selected.
 .PARAMETER StudentAudioDestination
     Destination for the student-facing We Made It HTML page and MP3 audio file.
 .EXAMPLE
@@ -454,7 +457,7 @@ try {
         Write-Host "  2. Training Camp" -ForegroundColor Cyan
         Write-Host "  3. Challenges Library" -ForegroundColor Cyan
         if (-not $SkipSensorsPython) {
-            Write-Host "  4. Robotics projects (also copy Robotics Python files)" -ForegroundColor Cyan
+            Write-Host "  4. Robotics projects (also copy Robotics Python files and voice recording video)" -ForegroundColor Cyan
             Write-Host "  5. Skip" -ForegroundColor Cyan
             $maxChoice = '5'
         } else {
@@ -500,6 +503,15 @@ try {
     try {
         if (-not $SkipSensorsPython -and $clipboardChoice -eq '4') {
             Copy-RoboticsPythonFiles -SourceDirectory (Join-Path $ProjectRoot 'Robotics') -DestinationDirectory $RoboticsPythonDestination
+            $videoSource = Join-Path $ProjectRoot 'Robotics\Maze\voice_recording.mp4'
+            if (-not (Test-Path -LiteralPath $videoSource -PathType Leaf)) {
+                throw "Student video source file not found: $videoSource"
+            }
+            if (-not (Test-Path -LiteralPath $StudentVideoDestination -PathType Container)) {
+                New-Item -Path $StudentVideoDestination -ItemType Directory -Force -ErrorAction Stop | Out-Null
+            }
+            Copy-Item -LiteralPath $videoSource -Destination (Join-Path $StudentVideoDestination 'voice_recording.mp4') -Force -ErrorAction Stop
+            Write-Host "  ✓ Copied voice recording video to $StudentVideoDestination" -ForegroundColor Green
         }
     } finally {
         # Restore original files (remove temp inlined content)

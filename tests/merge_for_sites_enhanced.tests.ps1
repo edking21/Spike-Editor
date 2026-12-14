@@ -1,5 +1,5 @@
 $ErrorActionPreference = 'Stop'
-$projectRoot = Split-Path -Path $PSScriptRoot -Parent
+$sourceRoot = Split-Path -Path $PSScriptRoot -Parent
 $testDirectory = Join-Path ([System.IO.Path]::GetTempPath()) ("spike-merge-test-" + [guid]::NewGuid().ToString())
 New-Item -ItemType Directory -Path $testDirectory | Out-Null
 
@@ -21,11 +21,25 @@ function Assert-Contains {
 }
 
 try {
+    $projectRoot = Join-Path $testDirectory 'project'
+    New-Item -ItemType Directory -Path $projectRoot | Out-Null
+    foreach ($path in @('index.html', 'training_camp.html', 'challenges_library.html', 'robotics.html', 'styles', 'scripts', 'images', 'Robotics')) {
+        Copy-Item -LiteralPath (Join-Path $sourceRoot $path) -Destination $projectRoot -Recurse
+    }
+    $utilsDirectory = Join-Path $projectRoot 'utils'
+    New-Item -ItemType Directory -Path $utilsDirectory | Out-Null
+    foreach ($fileName in @('merge_for_sites_enhanced.ps1', 'utils.js', 'we_made_it.html', 'we_made_it.mp3')) {
+        Copy-Item -LiteralPath (Join-Path $sourceRoot "utils\$fileName") -Destination $utilsDirectory
+    }
+    $videoSource = Join-Path $projectRoot 'Robotics\Maze\voice_recording.mp4'
+    Set-Content -LiteralPath $videoSource -Value 'first video version'
+
     $indexOutput = Join-Path $testDirectory 'index.html'
     $trainingOutput = Join-Path $testDirectory 'training.html'
     $challengesOutput = Join-Path $testDirectory 'challenges.html'
     $roboticsOutput = Join-Path $testDirectory 'robotics.html'
     $pythonDestination = Join-Path $testDirectory 'python'
+    $studentVideoDestination = Join-Path $testDirectory 'student-video'
     $studentAudioDestination = Join-Path $testDirectory 'student-audio'
     New-Item -ItemType Directory -Path $pythonDestination | Out-Null
     Set-Content -LiteralPath $roboticsOutput -Value 'stale generated output' -Encoding UTF8
@@ -37,8 +51,14 @@ try {
         -ChallengesLibraryOutputFile $challengesOutput `
         -SensorsPythonOutputFile $roboticsOutput `
         -RoboticsPythonDestination $pythonDestination `
+        -StudentVideoDestination $studentVideoDestination `
         -StudentAudioDestination $studentAudioDestination
 
+    $videoCopy = Join-Path $studentVideoDestination 'voice_recording.mp4'
+    if (-not (Test-Path -LiteralPath $videoCopy) -or
+        (Get-FileHash -LiteralPath $videoSource).Hash -ne (Get-FileHash -LiteralPath $videoCopy).Hash) {
+        throw 'Student video deployment did not copy the video.'
+    }
     foreach ($fileName in @('we_made_it.html', 'we_made_it.mp3')) {
         $source = Join-Path $projectRoot "utils\$fileName"
         $copy = Join-Path $studentAudioDestination $fileName
@@ -81,6 +101,19 @@ try {
     Assert-Contains $clipboardContent '// Utility functions (from utils.js)'
     Assert-Contains (Get-Content -LiteralPath $trainingOutput -Raw -Encoding UTF8) 'class="left-column"'
     Assert-Contains (Get-Content -LiteralPath $challengesOutput -Raw -Encoding UTF8) 'class="left-column"'
+
+    Set-Content -LiteralPath $videoSource -Value 'updated video version'
+    & (Join-Path $projectRoot 'utils\merge_for_sites_enhanced.ps1') `
+        -IndexOutputFile $indexOutput `
+        -TrainingCampOutputFile $trainingOutput `
+        -ChallengesLibraryOutputFile $challengesOutput `
+        -SensorsPythonOutputFile $roboticsOutput `
+        -RoboticsPythonDestination $pythonDestination `
+        -StudentVideoDestination $studentVideoDestination `
+        -StudentAudioDestination $studentAudioDestination
+    if ((Get-FileHash -LiteralPath $videoSource).Hash -ne (Get-FileHash -LiteralPath $videoCopy).Hash) {
+        throw 'Student video deployment did not replace the previous video.'
+    }
     Write-Host 'Enhanced merge regression test passed.'
 } finally {
     Remove-Item -LiteralPath $testDirectory -Recurse -Force

@@ -178,6 +178,65 @@
             display: inline-block;
         }
         
+        .voice-help {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .voice-help-button {
+            position: relative;
+            display: inline-block;
+            max-width: 320px;
+            width: 100%;
+            padding: 0;
+            border: 3px solid #4169E1;
+            border-radius: 10px;
+            overflow: hidden;
+            background: #4169E1;
+            color: white;
+            text-decoration: none;
+            font-size: 1.1em;
+            font-weight: bold;
+        }
+
+        .voice-help-button img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        .voice-help-play {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 80px;
+            height: 80px;
+            margin: -52px 0 0 -40px;
+            border-radius: 50%;
+            background: rgba(220, 20, 60, 0.9);
+        }
+
+        .voice-help-play::after {
+            content: "";
+            position: absolute;
+            top: 22px;
+            left: 31px;
+            border-style: solid;
+            border-width: 18px 0 18px 30px;
+            border-color: transparent transparent transparent white;
+        }
+
+        .voice-help-label {
+            display: block;
+            padding: 12px;
+        }
+
+        .voice-help-button:hover,
+        .voice-help-button:focus-visible {
+            background: #2f54c4;
+            border-color: #2f54c4;
+        }
+
         .code-comparison {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -752,6 +811,14 @@ await robot.stop_motors()</code></pre>
     <section class="project-content" id="project-5" data-project-panel="project-5" hidden>
         <div class="project-placeholder"><h2>Project 5</h2><p>This robotics project is a placeholder and will be added later.</p></div>
     </section>
+
+    <div class="voice-help">
+        <a class="voice-help-button" href="https://drive.google.com/drive/my-drive/robotics/2026-27/videos" target="_blank" rel="noopener" aria-label="Record Your Voice: play the help video">
+            <img src="./images/voice_recording_poster.jpg" alt="Chromebook launcher showing the Voice Recorder app">
+            <span class="voice-help-play" aria-hidden="true"></span>
+            <span class="voice-help-label">Record Your Voice</span>
+        </a>
+    </div>
 
     <script src="./utils/utils.js"></script>
     <script src="./scripts/spike-shared.js"></script>
