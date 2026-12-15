@@ -756,16 +756,15 @@ for i in range(300):
                     <span class="phase-number">3</span>
                     <h3>Stop and Restart</h3>
                     <p>Closer than 10 cm, the program stops both motors. After the judge removes the stanchion, press the hub's left button to resume.</p>
-                    <pre class="code-block"><code>robot = LineFollow(target_light=49, speed=int(0.3 * 1100), kp=4.2)
-for i in range(300): # number of times to repeat the loop
-    if is_near(0): # is the stanchion within 10 cm of the wheels
+                    <pre class="code-block"><code>robot = LineFollow(target_light=49, speed=int(0.3 * 1100), kp=4.2) # fix this
+    if is_near(0): # is the stanchion within 10 cm of the wheels fix this
         await robot.stop_motors()
 
         while True:
-            await runloop.until(lambda: is_near(100))
+            await runloop.until(lambda: is_near(0))  # fix this
             await runloop.until(lambda: bool(button.pressed(button.LEFT)))
             runloop.sleep_ms(1000)
-            break
+            continue # fix this
         continue
 
     if is_near(0): # is the stanchion within 20 cm of the wheels

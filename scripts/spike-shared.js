@@ -193,7 +193,8 @@
             32: { label: 'More Hay Bale', className: 'green-circle', bubbleLabel: 'Green Hay Bale bubble' },
             33: { label: 'More Sensors', className: 'orange-circle', bubbleLabel: 'Orange Sensors bubble' },
             34: { label: 'Figures ', className: 'purple-circle', bubbleLabel: 'Purple Figures bubble' },
-            35: { label: 'More Maze', className: 'orange-circle', bubbleLabel: 'Orange Maze bubble' }
+            35: { label: 'More Maze', className: 'orange-circle', bubbleLabel: 'Orange Maze bubble' },
+            36: { label: 'More Follower', className: 'orange-circle', bubbleLabel: 'Orange Follower bubble' }
         },
         getEmojiButton(groupId, overrides = {}) {
             const base = this.emojiByGroupId[groupId] || {};
@@ -418,7 +419,8 @@
                 { key: 'hay', label: 'Hay Bale', match: ['hay', 'hay bale'] },
                 { key: 'round', label: 'Round the Garage', match: ['round', 'round the'] },
                 { key: 'robot', label: 'Robot Shuffle', match: ['robot', 'robot shuffle'] },
-                { key: 'figure', label: 'Figures', match: ['figure', 'figures'] }
+                { key: 'figure', label: 'Figures', match: ['figure', 'figures'] },
+                { key: 'follower', label: 'Follower', match: ['follower', 'line follower'] }
             ];
 
             function resolveSection(snippet) {
@@ -453,6 +455,7 @@
                 if (idCompact.startsWith('morehaybale')) return sectionRules.find(r => r.key === 'morehaybale');
                 if (idCompact.startsWith('moresensors')) return sectionRules.find(r => r.key === 'moresensors');
                 if (idCompact.startsWith('gettingstarted')) return sectionRules.find(r => r.key === 'gettingstarted');
+                if (idCompact.startsWith('morefollower')) return sectionRules.find(r => r.key === 'morefollower');
 
                 // fallback text match
                 return sectionRules.find(rule =>
@@ -1591,7 +1594,7 @@ await motor_pair.move_for_degrees(motor_pair.PAIR_1, 10 * 360, 180)`
                     buttonText: 'Training Camp LineFollower Getting Started',
                     emoji: '🧿',
                     color: '#CC0000',
-                    textPython: buildGettingStartedLineFollower('LineFollower')
+                    textPython: buildGettingStartedPython('LineFollower')
                 }
             ]
         },
@@ -1933,7 +1936,7 @@ except SystemExit:
                 },
             ]
         },
-        35: {   // linefollower
+        36: {   // linefollower
             colorClass: 'challenge-color',
             snippets: [
                 {
@@ -1955,7 +1958,7 @@ except SystemExit:
     #   normal_speed = int(0.3 * 1100)
     #   slow_speed = int(0.2 * 1100)
     #   robot = LineFollow(target_light=70, speed=normal_speed, kp=6.5)
-    #
+    
     # 2. Two "distance sensor stanchions" will be placed at the end of one
     # of the 30 cm sides on the layout by the judge. When the robot turns
     # the corner, entering a 30 cm side, and comes within 20 cm of a
@@ -1964,20 +1967,35 @@ except SystemExit:
     # the stanchion, the robot will stop. The judge will then remove the
     # stanchion and the student can then restart the robot to continue on
     # its path.
-    # Codeing Hint:
-    #   for i in range(300): # number of times to repeat the loop
-    #       if is_near(100): # is the stanchion within 10 cm
-    #           await robot.stop_motors()
-    #           while True:
-    #               await runloop.until(lambda: not is_near(100))
-    #               await runloop.until(lambda: bool(button.pressed(button.LEFT)))
-    #               if not is_near(100):
-    #                   break
-    #
-    #           robot.speed = slow_speed if is_near(200) else normal_speed
-    #           await robot.follow_line()
-    #           sleep_ms(100)
-    #
+        # TODO: Repeat the following loop until the robot returns to its starting position.
+        # for ctr in range(300): # number of times to repeat the loop
+
+        # TODO: Set this millimeter threshold so the robot stops when the
+        #       stanchion is within 10 cm of the wheels.
+        # if is_near(0):
+        #    await robot.stop_motors()
+        #    while True:
+                # TODO: Fix this condition so the button is checked only after
+                #       the stanchion is no longer within 10 cm.
+                # await runloop.until(lambda: is_near(0))
+                # await runloop.until(lambda: bool(button.pressed(button.LEFT)))
+                # runloop.sleep_ms(1000)
+                # TODO: Fix this loop control so a left-button press exits
+                #       this wait loop and lets the robot resume line following.
+                # hint: continue will not stop the loop
+                # continue
+            #continue
+
+        # TODO: Set this millimeter threshold so the robot changes speed when
+        #       the stanchion is within 20 cm, then choose a speed lower than its
+        # starting speed. hint: 0 is wrong.
+        # if is_near(0):
+        #   robot.speed = int(0.2 * 1100)
+
+        # Follow the line using the current speed and proportional gain.
+        # await robot.follow_line()
+        # await runloop.sleep_ms(10) # pause briefly before checking the sensors again
+
     # 3. The robot can start at any point on the layout, but must stop
     # within 5 cm of its starting point after following the entire layout.
 

@@ -15,17 +15,17 @@ async def main():
     for ctr in range(300): # number of times to repeat the loop
 
         # TODO: Set this millimeter threshold so the robot stops when the
-        # stanchion is within 10 cm of the wheels.
+        #       stanchion is within 10 cm of the wheels.
         if is_near(0):
             await robot.stop_motors()
             while True:
                 # TODO: Fix this condition so the button is checked only after
-                # the stanchion is no longer within 10 cm.
-                await runloop.until(lambda: is_near(100))
+                #       the stanchion is no longer within 10 cm.
+                await runloop.until(lambda: is_near(0))
                 await runloop.until(lambda: bool(button.pressed(button.LEFT)))
                 runloop.sleep_ms(1000)
                 # TODO: Fix this loop control so a left-button press exits
-                # this wait loop and lets the robot resume line following.
+                #       this wait loop and lets the robot resume line following.
                 # hint: continue will not stop the loop
                 continue
             continue
