@@ -10,7 +10,7 @@ SPEED = int(0.2 * 1100)
 motor_pair.pair(motor_pair.PAIR_1, port.C, port.D)
 
 
-def is_color(expected_color):
+def is_color(expected_color=color.BLUE):
     return color_sensor.color(COLOR_PORT) == expected_color
 
 

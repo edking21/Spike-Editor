@@ -12,8 +12,8 @@ MM_PER_INCH = 25.4
 ########################################################################
 # 🛑 is_color_red - Function to check if the color sensor sees red
 ########################################################################
-def is_color_red():
-    return color_sensor.color(port.F) == color.RED
+def is_color(expected_color=color.BLUE):
+    return color_sensor.color(color.COLOR_PORT) == color.RED
 
 ########################################################################
 # 🎯 is_pressed - Function to check if pressed

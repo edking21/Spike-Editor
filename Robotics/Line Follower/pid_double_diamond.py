@@ -4,7 +4,7 @@
 #########################################################################
 async def main():
 
-    # TODO: Set the target light, speed, and PID gain for the robot
+    # TODO: Set the target light, speed, and  for the robot
     #       Each robot is different, so these values may need to be adjusted accordingly.
     #       target_light is the desired light intensity for line following.
     #       speed is how fast the robot moves.
@@ -36,7 +36,7 @@ async def main():
         if is_near(0):
             robot.speed = int(0.2 * 1100)
 
-        # Follow the line using the current speed and PID gain.
+        # Follow the line using the current speed and .
         await robot.follow_line()
         await runloop.sleep_ms(10) # pause briefly before checking the sensors again
 

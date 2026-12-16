@@ -4,7 +4,7 @@
 #########################################################################
 async def main():
 
-    # TODO: Set the target light, speed, and PID gain for the robot
+    # TODO: Set the target light, speed, and  for the robot
     #       Each robot is different, so these values may need to be adjusted accordingly.
     #       target_light is the desired light intensity for line following.
     #       speed is how fast the robot moves.

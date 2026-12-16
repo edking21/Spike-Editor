@@ -812,6 +812,27 @@ def is_color(expected_color=color.BLUE):
         - repeat until needs a True/False result
     """
     return color_sensor.color(color_port) == expected_color
+
+
+########################################################################
+# 🛑 is the color sensor seeing blue
+########################################################################
+def is_blue():
+    """
+    Teacher tip:
+        wait until the color is blue
+            await runloop.until(is_blue) # pass the function itself
+
+        repeat until the color is blue
+            while not is_blue(): # call the function to get True/False
+
+    Why:
+        - wait until needs a function
+        - repeat until needs a True/False result
+    """
+    return color_sensor.color(color_port) == color.BLUE
+
+
 ########################################################################
 # 🛑 is the force sensor pressed
 ########################################################################
@@ -861,7 +882,7 @@ run(main())
 sys.exit()
 `;
     }
-    function buildGettingStartedLineFollower(title) {
+    function buildGettingStartedLineFollowerDONOTUSE(title) {
         return `# ${title}
 #########################################################################
 # 🛻 main
@@ -1374,8 +1395,9 @@ async def main():
                     emoji: '',
                     color: '#DAA520',
                     textPython: `
-    # repeat until "repeat the block until function is true"
-    while not ( # <replace this comment with your sensor> 
+    # repeat until "repeat the block while the condition is false"
+    while not ( 
+        # <your condition sensor below this line> 
 `
                 },
             ]
@@ -1397,7 +1419,7 @@ async def main():
                     buttonText: 'is blue (condition)',
                     emoji: '🧿',
                     color: '#87CEEB',
-                    textPython: `        is_blue) # color sensor detects blue condition
+                    textPython: `        is_blue)
            `
                 },
                 {
@@ -1405,7 +1427,7 @@ async def main():
                     buttonText: 'is pressed (condition)',
                     emoji: '🧿',
                     color: '#87CEEB',
-                    textPython: `        is_pressed) # force sensor pressed condition
+                    textPython: `        is_pressed)
            `
                 },
                 {
@@ -1413,7 +1435,7 @@ async def main():
                     buttonText: 'is near (condition)',
                     emoji: '🧿',
                     color: '#87CEEB',
-                    textPython: `is_near) # is closer than 7.8 inches condition
+                    textPython: `        is_near) 
             `
                 },
                 {
@@ -1429,8 +1451,9 @@ async def main():
                     buttonText: 'is blue (function)',
                     emoji: '🧿',
                     color: '#87CEEB',
-                    textPython: `is_blue():
-        # your repeat block here
+                    textPython: `        is_blue()):
+            pass  # remove this line when adding your blocks
+            # your repeat block here
 `
                 },
                 {
@@ -1438,16 +1461,18 @@ async def main():
                     buttonText: 'is pressed (function)',
                     emoji: '🧿',
                     color: '#87CEEB',
-                    textPython: `is_pressed():
-        # your repeat block here`
+                    textPython: `        is_pressed()):
+            pass  # remove this line when adding your blocks
+            # your repeat block here`
                 },
                 {
                     id: 'sensor6',
                     buttonText: 'is near (function)',
                     emoji: '🧿',
                     color: '#87CEEB',
-                    textPython: `is_near()):
-        pass # indent your motion blocks here
+                    textPython: `        is_near()):
+            pass  # remove this line when adding your motion blocks
+            # your motion blocks here
         `
                 },
                 {
