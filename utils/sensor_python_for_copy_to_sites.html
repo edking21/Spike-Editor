@@ -105,6 +105,20 @@
             line-height: 1.6;
             color: #333;
         }
+
+        .flowchart-card {
+            grid-column: 1 / -1;
+            justify-self: center;
+            width: 100%;
+            max-width: 900px;
+            min-width: 0;
+            box-sizing: border-box;
+        }
+
+        .flowchart-card .mermaid {
+            max-width: 100%;
+            overflow-x: auto;
+        }
         
         .code-block {
             background: #f5f5f5;
@@ -273,7 +287,7 @@
         
         @media (max-width: 1024px) {
             .phases-container {
-                grid-template-columns: 1fr;
+                grid-template-columns: minmax(0, 1fr);
             }
         }
         
@@ -668,6 +682,13 @@ await runloop.until(is_pressed)</pre>
             </div>
             <p><a class="download-button" href="https://drive.google.com/file/d/12mSsC4zQpRsy7pxYQf7TFzSWgGIr1Yl6/view">Open the Maze IF/ELIF example in Google Drive</a></p>
         </div>
+        <div class="voice-help">
+            <a class="voice-help-button" href="https://drive.google.com/file/d/1cGTw95ApoNJiJ5pdzFFpCZN6N9mENvWg/view" target="_blank" rel="noopener" aria-label="Record Your Voice: play the help video">
+                <img src="./images/voice_recording_poster.jpg" alt="Chromebook launcher showing the Voice Recorder app">
+                <span class="voice-help-play" aria-hidden="true"></span>
+                <span class="voice-help-label">Record  Your Voice</span>
+            </a>
+        </div>
     </section>
 
     <section class="project-content" id="line-follower-project" data-project-panel="line-follower" hidden>
@@ -696,7 +717,7 @@ await runloop.until(is_pressed)</pre>
                 </ul>
             </div>
 
-            <h2>The Four Phases of Line Following</h2>
+            <h2>Line-Following Phases and Flowchart</h2>
             <div class="phases-container">
                 <div class="phase-card">
                     <span class="phase-number">1</span>
@@ -763,6 +784,30 @@ await robot.stop_motors()</code></pre>
                     <button type="button" class="download-button" data-copy-file="./Robotics/Line%20Follower/pid_double_diamond.py">📋 Copy pid_double_diamond.py</button>
                     <p role="status" aria-live="polite"></p>
                 </div>
+                <div class="phase-card flowchart-card">
+                    <span class="phase-number">5</span>
+                    <h3>See the Stop-and-Go Flow</h3>
+                    <p>Follow the choices the program makes, from setting up the robot to stopping when a stanchion is near.</p>
+                    <pre class="mermaid">
+flowchart TD
+    accTitle: Stop-and-go flowchart
+    accDescr: The robot is set up and repeats its checks. If a stanchion is near, it stops, checks the distance and left button, then waits one second. The current continue repeats the wait loop.
+    A([Start]) --> B["TODO: Set up the robot<br/>light 49, speed 330, kp 4.2"]
+    B --> C["TODO: trial and error<br/>Repeat 300 times"]
+    C --> D{"Is the stanchion near?<br/>TODO: is_near(0)"}
+    D -- No --> E["Keep following the line"]
+    D -- Yes --> F["Stop the motors"]
+    F --> G["Check the distance again<br/>TODO: is_near(0)"]
+    G --> H["Wait for the left button"]
+    H --> I["Wait 1 second"]
+    I --> J["Continue repeats the wait<br/>TODO: stop the wait loop"]
+    J --> G
+    classDef todo fill:#fff1f2,stroke:#dc2626,color:#b91c1c,font-style:italic,stroke-width:2px
+    class B,C,D,G,J todo
+                    </pre>
+                    <p><strong>Fix the red TODOs:</strong> Set the correct distance in each <code>is_near(0)</code> check. The wait check should let the program continue only after the stanchion is gone.</p>
+                    <p><strong>Watch out:</strong> The <code>while True</code> loop keeps repeating, so the robot stays stopped. The <code>continue</code> sends the program back to the wait instead of line following.</p>
+                </div>
             </div>
 
             <div class="teacher-tips">
@@ -788,17 +833,16 @@ await robot.stop_motors()</code></pre>
     <section class="project-content" id="project-5" data-project-panel="project-5" hidden>
         <div class="project-placeholder"><h2>Project 5</h2><p>This robotics project is a placeholder and will be added later.</p></div>
     </section>
-
-    <div class="voice-help">
-        <a class="voice-help-button" href="https://drive.google.com/file/d/1cGTw95ApoNJiJ5pdzFFpCZN6N9mENvWg/view" target="_blank" rel="noopener" aria-label="Record Your Voice: play the help video">
-            <img src="./images/voice_recording_poster.jpg" alt="Chromebook launcher showing the Voice Recorder app">
-            <span class="voice-help-play" aria-hidden="true"></span>
-            <span class="voice-help-label">Record  Your Voice</span>
-        </a>
-    </div>
     <script src="./utils/utils.js"></script>
 <script src="./scripts/spike-shared.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
     <script>
+        if (window.mermaid) {
+            mermaid.initialize({ startOnLoad: false, securityLevel: 'strict' });
+        } else {
+            console.error('Mermaid did not load. The flowchart source remains available in the card.');
+        }
+
         function closeMobileMenu() {
             const sidebar = document.querySelector('.mobile-sidebar');
             const overlay = document.querySelector('.mobile-overlay');
@@ -830,6 +874,11 @@ await robot.stop_motors()</code></pre>
                 document.querySelectorAll('[data-project-panel]').forEach(panel => {
                     panel.hidden = panel.dataset.projectPanel !== selectedProject;
                 });
+                if (selectedProject === 'line-follower' && window.mermaid) {
+                    mermaid.run({
+                        nodes: document.querySelectorAll('#line-follower-project .mermaid')
+                    }).catch(error => console.error('Unable to render the stop-and-go flowchart:', error));
+                }
             });
         });
 
