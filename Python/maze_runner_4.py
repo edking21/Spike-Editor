@@ -15,9 +15,9 @@ async def main():
         current_color = color_sensor.color(COLOR_PORT)
 
         if current_color == color.BLUE:
-            motor_pair.move(motor_pair.PAIR_1, 0, velocity=SPEED)
+            await motor_pair.move_for_degrees(motor_pair.PAIR_1, 180, 100)
         elif current_color == color.GREEN:
-            motor_pair.move(motor_pair.PAIR_1, 0, velocity=-SPEED)
+            await motor_pair.move_for_degrees(motor_pair.PAIR_1, 180, -100)
         elif current_color == color.BLACK:
             motor_pair.stop(motor_pair.PAIR_1)
             break

@@ -11,12 +11,12 @@ async def main():
 async def when_color_is_blue():
     while True:
         await runloop.until(lambda: color_sensor.color(color_port) == color.BLUE)
-        motor_pair.move(motor_pair.PAIR_1, 0, velocity=int(0.2 * 1100))
+        await motor_pair.move_for_degrees(motor_pair.PAIR_1, 180,100)
 
 async def when_color_is_green():
     while True:
         await runloop.until(lambda: color_sensor.color(color_port) == color.GREEN)
-        motor_pair.move(motor_pair.PAIR_1, 0, velocity=-int(0.2 * 1100))
+        await motor_pair.move_for_degrees(motor_pair.PAIR_1, -180,100)
 
 async def when_color_is_black():
     while True:

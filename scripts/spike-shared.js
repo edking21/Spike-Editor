@@ -1230,7 +1230,7 @@ sys.exit()
                     color: '#8A2BE2',
                     textPython: `
     # Heart
-    light_matrix.show_image(light_matrix.IMAGE_Heart)
+    light_matrix.show_image(light_matrix.IMAGE_HEART)
     sleep_ms(2000)
 `
                 }
@@ -1395,9 +1395,9 @@ async def main():
                     emoji: '',
                     color: '#DAA520',
                     textPython: `
-    # repeat until "repeat the block while the condition is false"
+    # repeat until "repeat the block while the function is false"
     while not ( 
-        # <your condition sensor below this line> 
+        # <your function sensor below this line> 
 `
                 },
             ]
@@ -1452,8 +1452,8 @@ async def main():
                     emoji: '🧿',
                     color: '#87CEEB',
                     textPython: `        is_blue()):
-            pass  # remove this line when adding your blocks
-            # your repeat block here
+            pass  # remove this line after adding movement block
+            # your movement block here
 `
                 },
                 {
@@ -1462,8 +1462,8 @@ async def main():
                     emoji: '🧿',
                     color: '#87CEEB',
                     textPython: `        is_pressed()):
-            pass  # remove this line when adding your blocks
-            # your repeat block here`
+            pass  # remove this line after adding movement block
+            # your movement block here`
                 },
                 {
                     id: 'sensor6',
@@ -1471,8 +1471,8 @@ async def main():
                     emoji: '🧿',
                     color: '#87CEEB',
                     textPython: `        is_near()):
-            pass  # remove this line when adding your motion blocks
-            # your motion blocks here
+            pass  # remove this line after adding movement block
+            # your movement block here
         `
                 },
                 {
