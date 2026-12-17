@@ -63,12 +63,14 @@ function main() {
     const sharedJsPath = path.join(repoRoot, 'scripts', 'spike-shared.js');
     const indexPath = path.join(repoRoot, 'index.html');
     const trainingPath = path.join(repoRoot, 'training_camp.html');
+    const trainingCopyToSitesPath = path.join(repoRoot, 'utils', 'training_camp_for_copy_to_sites.html');
     const classLibraryPath = path.join(repoRoot, 'challenges_library.html');
     const copyToSitesPath = path.join(repoRoot, 'utils', 'index_for_copy_to_sites.html');
 
     const sharedJs = fs.readFileSync(sharedJsPath, 'utf8');
     const indexHtml = fs.readFileSync(indexPath, 'utf8');
     const trainingHtml = fs.readFileSync(trainingPath, 'utf8');
+    const trainingCopyToSitesHtml = fs.readFileSync(trainingCopyToSitesPath, 'utf8');
     const classLibraryHtml = fs.readFileSync(classLibraryPath, 'utf8');
     const copyToSitesHtml = fs.readFileSync(copyToSitesPath, 'utf8');
 
@@ -96,6 +98,57 @@ function main() {
         bootstrapResult.snippetData[12]?.snippets?.length === 5,
         'Getting Started must contain five snippets'
     );
+    assert(
+        bootstrapResult.colorUtils.getEmojiButton(37).label === 'Condition Sensors',
+        'The new Condition Sensors category must be available'
+    );
+    assert(
+        bootstrapResult.colorUtils.getEmojiButton(7).label === 'Function Sensors',
+        'The existing Sensors category must remain the Function Sensors category'
+    );
+    assert(
+        bootstrapResult.snippetData[37]?.snippets?.map(snippet => snippet.buttonText).join('|') ===
+            'is blue (condition)|is pressed (condition)|is near (condition)|is near (condition) lambda',
+        'Condition Sensors must contain the condition snippets'
+    );
+    assert(
+        bootstrapResult.snippetData[37]?.snippets?.every(snippet => snippet.section === 'Condition Sensors'),
+        'Condition Sensors buttons must render under the Condition Sensors heading'
+    );
+    assert(
+        bootstrapResult.snippetData[7]?.snippets?.some(snippet => snippet.buttonText === 'is blue (function)'),
+        'Function Sensors must retain the existing function snippets'
+    );
+    assert(
+        bootstrapResult.snippetData[7]?.snippets?.every(snippet => snippet.section === 'Function Sensors'),
+        'Function Sensors buttons must render under the Function Sensors heading'
+    );
+    assert(
+        /mainEmojiGroupOrder\s*=\s*\[1,\s*2,\s*3,\s*4,\s*5,\s*6,\s*37,\s*7/.test(indexHtml),
+        'Condition Sensors must appear immediately before Function Sensors'
+    );
+    for (const [label, html] of [
+        ['Training Camp', trainingHtml],
+        ['Training Camp copy-to-sites', trainingCopyToSitesHtml]
+    ]) {
+        const camp4Start = html.indexOf('camp4: {    // sensors');
+        const camp5Start = html.indexOf('camp5: {    // maze runner', camp4Start);
+        const camp4Config = camp4Start >= 0 && camp5Start >= 0
+            ? html.slice(camp4Start, camp5Start)
+            : '';
+        assert(
+            camp4Config.includes("37: ['sensor1', 'sensor2', 'sensor3', 'sensor3a']"),
+            `${label} must show condition snippets in Condition Sensors`
+        );
+        assert(
+            camp4Config.includes("7: ['sensor4', 'sensor5', 'sensor6']"),
+            `${label} must retain the function snippets in Function Sensors`
+        );
+        assert(
+            /getEmojiButtons\(\[CAMP4_COMBINED_ID,\s*3,\s*6,\s*37,\s*7,\s*33,\s*12\]/.test(html),
+            `${label} must include Condition Sensors before Function Sensors`
+        );
+    }
     assert(typeof windowObj.toggleMobileMenu === 'function', 'toggleMobileMenu was not bound');
     assert(typeof windowObj.closeMobileMenu === 'function', 'closeMobileMenu was not bound');
     assert(typeof windowObj.searchCurrentPage === 'function', 'searchCurrentPage was not bound');
@@ -129,12 +182,24 @@ function main() {
         snippetData: bootstrapResult.snippetData,
         colorUtils: bootstrapResult.colorUtils
     });
-    const getRefreshSnippets = new Function(
+    const getIndexApi = new Function(
         'window',
         'document',
-        `${indexInlineScript}\nreturn refreshSnippets;`
+        `${indexInlineScript}\nreturn { refreshSnippets, mainEmojiGroupOrder };`
     );
-    getRefreshSnippets(windowObj, windowObj.document)(12);
+    const indexApi = getIndexApi(windowObj, windowObj.document);
+    assert(
+        indexApi.mainEmojiGroupOrder.includes(37),
+        'Condition Sensors must be rendered in the left-column category list'
+    );
+    indexApi.refreshSnippets(37);
+    assert(
+        displayedSnippets.map(snippet => snippet.buttonText).join('|') ===
+            'is blue (condition)|is pressed (condition)|is near (condition)|is near (condition) lambda',
+        'Selecting Condition Sensors must render its condition buttons'
+    );
+    displayedSnippets.length = 0;
+    indexApi.refreshSnippets(12);
     assert(displayedSnippets.length === 5, 'Selecting Getting Started must render five buttons');
     assert(
         displayedSnippets[4]?.buttonText === 'Getting Started Home',

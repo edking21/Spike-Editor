@@ -182,7 +182,7 @@
             4: { label: 'Sound', className: 'light-purple-circle', bubbleLabel: 'Light Purple Sound bubble' },
             5: { label: 'Events', className: 'yellow-circle', bubbleLabel: 'Yellow Events bubble' },
             6: { label: 'Control', className: 'dark-yellow-circle', bubbleLabel: 'Dark Yellow Control bubble' },
-            7: { label: 'Sensors', className: 'light-blue-circle', bubbleLabel: 'Light Blue Sensors bubble' },
+            7: { label: 'Function Sensors', className: 'light-blue-circle', bubbleLabel: 'Light Blue Function Sensors bubble' },
             8: { label: 'Operators', className: 'green-circle', bubbleLabel: 'Green Operators bubble' },
             9: { label: 'Variables', className: 'orange-circle', bubbleLabel: 'Orange Variables bubble' },
             10: { label: 'More Motors', className: 'blue-circle', bubbleLabel: 'Blue More Motors bubble' },
@@ -194,7 +194,8 @@
             33: { label: 'More Sensors', className: 'orange-circle', bubbleLabel: 'Orange Sensors bubble' },
             34: { label: 'Figures ', className: 'purple-circle', bubbleLabel: 'Purple Figures bubble' },
             35: { label: 'More Maze', className: 'orange-circle', bubbleLabel: 'Orange Maze bubble' },
-            36: { label: 'More Follower', className: 'orange-circle', bubbleLabel: 'Orange Follower bubble' }
+            36: { label: 'More Follower', className: 'orange-circle', bubbleLabel: 'Orange Follower bubble' },
+            37: { label: 'Condition Sensors', className: 'light-blue-circle', bubbleLabel: 'Light Blue Condition Sensors bubble' }
         },
         getEmojiButton(groupId, overrides = {}) {
             const base = this.emojiByGroupId[groupId] || {};
@@ -410,6 +411,8 @@
                 { key: 'sound', label: 'Sound', match: ['sound', 'beep', 'audio'] },
                 { key: 'events', label: 'Events', match: ['ev', 'event', 'events', 'when'] },
                 { key: 'control', label: 'Control', match: ['ctrl', 'control', 'repeat', 'forever'] },
+                { key: 'condition-sensors', label: 'Condition Sensors', match: ['condition sensor', 'condition sensors'] },
+                { key: 'function-sensors', label: 'Function Sensors', match: ['function sensor', 'function sensors'] },
                 { key: 'sensors', label: 'Sensors', match: ['sensor', 'fn', 'distance', 'color'] },
                 { key: 'operators', label: 'Operators', match: ['op', 'operator', 'operators'] },
                 { key: 'variables', label: 'Variables', match: ['var', 'variable', 'variables'] },
@@ -1096,9 +1099,7 @@ sys.exit()
                     buttonText: 'move forward for 10 cm at 20% speed',
                     emoji: ICON_MOVEMENT,
                     color: '#FF69B4',
-                    textPython: `    
-    # move forward for 10 cm at 20% speed
-    await motor_pair.move_for_degrees(motor_pair.PAIR_1, 10 * CM_TO_DEGREES,
+                    textPython: `await motor_pair.move_for_degrees(motor_pair.PAIR_1, 10 * CM_TO_DEGREES,
         0, velocity=int(.2 * 1100))
 `
                 },
@@ -1402,20 +1403,12 @@ async def main():
                 },
             ]
         },
-        7: {   // sensors 
+        37: {   // condition sensors
             colorClass: 'sensors-color',
             snippets: [
                 {
-                    id: 'sensor0',
-                    buttonText: 'is color (color.BLUE)',
-                    emoji: '🧿',
-                    color: '#87CEEB',
-                    textPython: `is_color(color.BLUE):
-            pass
-           `
-                },
-                {
                     id: 'sensor1',
+                    section: 'Condition Sensors',
                     buttonText: 'is blue (condition)',
                     emoji: '🧿',
                     color: '#87CEEB',
@@ -1424,6 +1417,7 @@ async def main():
                 },
                 {
                     id: 'sensor2',
+                    section: 'Condition Sensors',
                     buttonText: 'is pressed (condition)',
                     emoji: '🧿',
                     color: '#87CEEB',
@@ -1432,6 +1426,7 @@ async def main():
                 },
                 {
                     id: 'sensor3',
+                    section: 'Condition Sensors',
                     buttonText: 'is near (condition)',
                     emoji: '🧿',
                     color: '#87CEEB',
@@ -1440,14 +1435,31 @@ async def main():
                 },
                 {
                     id: 'sensor3a',
+                    section: 'Condition Sensors',
                     buttonText: 'is near (condition) lambda',
                     emoji: '🧿',
                     color: '#87CEEB',
                     textPython: `        lambda: (is_near(10 * INCHES_TO_MILLIMETERS))) # is closer than 10 inches
             `
+                }
+            ]
+        },
+        7: {   // function sensors
+            colorClass: 'sensors-color',
+            snippets: [
+                {
+                    id: 'sensor0',
+                    section: 'Function Sensors',
+                    buttonText: 'is color (color.BLUE)',
+                    emoji: '🧿',
+                    color: '#87CEEB',
+                    textPython: `is_color(color.BLUE):
+            pass
+           `
                 },
                 {
                     id: 'sensor4',
+                    section: 'Function Sensors',
                     buttonText: 'is blue (function)',
                     emoji: '🧿',
                     color: '#87CEEB',
@@ -1458,6 +1470,7 @@ async def main():
                 },
                 {
                     id: 'sensor5',
+                    section: 'Function Sensors',
                     buttonText: 'is pressed (function)',
                     emoji: '🧿',
                     color: '#87CEEB',
@@ -1467,6 +1480,7 @@ async def main():
                 },
                 {
                     id: 'sensor6',
+                    section: 'Function Sensors',
                     buttonText: 'is near (function)',
                     emoji: '🧿',
                     color: '#87CEEB',
@@ -1477,6 +1491,7 @@ async def main():
                 },
                 {
                     id: 'sensor7',
+                    section: 'Function Sensors',
                     buttonText: 'relative position reset',
                     emoji: '🧿',
                     color: '#87CEEB',
@@ -1486,6 +1501,7 @@ motor.reset_relative_position(port.A, 0)`
                 },
                 {
                     id: 'sensor8',
+                    section: 'Function Sensors',
                     buttonText: 'relative position (function)',
                     emoji: '🧿',
                     color: '#87CEEB',
