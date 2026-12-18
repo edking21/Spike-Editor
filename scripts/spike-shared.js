@@ -1191,7 +1191,7 @@ async def main():
                     buttonText: 'is blue (condition)',
                     emoji: '🧿',
                     color: '#87CEEB',
-                    textPython: `           is_blue)
+                    textPython: `       is_blue)
 `
                 },
                 {
@@ -1200,7 +1200,7 @@ async def main():
                     buttonText: 'is pressed (condition)',
                     emoji: '🧿',
                     color: '#87CEEB',
-                    textPython: `           is_pressed)
+                    textPython: `       is_pressed)
 `
                 },
                 {
@@ -1209,7 +1209,7 @@ async def main():
                     buttonText: 'is near (condition)',
                     emoji: '🧿',
                     color: '#87CEEB',
-                    textPython: `           is_near) 
+                    textPython: `       is_near) 
 `
                 },
                 {
@@ -1218,7 +1218,7 @@ async def main():
                     buttonText: 'is near (condition) lambda',
                     emoji: '🧿',
                     color: '#87CEEB',
-                    textPython: `           lambda: (is_near(10 * INCHES_TO_MILLIMETERS))) # is closer than 10 inches
+                    textPython: `       lambda: (is_near(10 * INCHES_TO_MILLIMETERS))) # is closer than 10 inches
 `
                 }
             ]
