@@ -24,4 +24,3 @@ async def when_color_is_black():
         sys.exit()
 
 runloop.run(main())
-sys.exit()
