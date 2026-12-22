@@ -36,26 +36,49 @@ try {
         throw 'Option 4 did not replace the destination file with the Robotics source.'
     }
     $clipboard = Get-Content -LiteralPath $global:spikePythonCopyTestClipboard -Raw -Encoding UTF8
-    $sensorLinks = @{
-        'sensor_three_touch_near.py' = '1NItmNP5J4dN4-O8YW12Hzid9pnr4sawU'
-        'sensor_four_square.py' = '1kc9F_mT7F9CuZiO3djVEpaDMux0TJFwv'
-    }
-    foreach ($name in $sensorLinks.Keys) {
+    $sensorFiles = @(
+        'sensor_three_touch_near.py',
+        'getting_started_sensors.py',
+        'sensor_four_square.py'
+    )
+    foreach ($name in $sensorFiles) {
         $sensorSource = Join-Path $projectRoot "Robotics\Sensors\$name"
         $sensorCopy = Join-Path $destination $name
         if (-not (Test-Path -LiteralPath $sensorCopy) -or
             (Get-FileHash -LiteralPath $sensorSource).Hash -ne (Get-FileHash -LiteralPath $sensorCopy).Hash) {
             throw "Option 4 did not copy $name."
         }
-        if (-not $clipboard.Contains("href=`"https://drive.google.com/file/d/$($sensorLinks[$name])/view`"")) {
-            throw "Clipboard output has an incorrect link for $name."
+        $copyButton = [regex]::Escape("data-copy-file=`"./Robotics/Sensors/$name`"") +
+            '\s+data-copy-source="[^"]+"'
+        if (-not [regex]::IsMatch($clipboard, $copyButton)) {
+            throw "Clipboard output does not include the embedded source for $name."
         }
     }
-    foreach ($id in @('1sbFsZTHww2Abzk99T0_VXT2-rEN56lBP', '16HE-nq8R79b2enuRpKlmqbJ9Yvk6-9nw',
-                       '12mSsC4zQpRsy7pxYQf7TFzSWgGIr1Yl6', '1yN0aAya94M--iu8A6iIVlDTxag9N8lKL')) {
+    foreach ($id in @('16HE-nq8R79b2enuRpKlmqbJ9Yvk6-9nw',
+                       '12mSsC4zQpRsy7pxYQf7TFzSWgGIr1Yl6')) {
         if (-not $clipboard.Contains("href=`"https://drive.google.com/file/d/$id/view`"")) {
             throw "Clipboard output is missing Drive file $id."
         }
+    }
+    $requirementFiles = @(
+        './Robotics/Line%20Follower/requirements.md',
+        './Robotics/Sensors/requirements.md'
+    )
+    foreach ($requirementsFile in $requirementFiles) {
+        $requirementsButton = [regex]::Escape("data-markdown-file=`"$requirementsFile`"") +
+            '\s+data-markdown-source="[^"]+"\s+data-view-label="[^"]+"\s+data-hide-label="[^"]+"'
+        if (-not [regex]::IsMatch($clipboard, $requirementsButton) -or
+            -not $clipboard.Contains('aria-controls="sensor-requirements"')) {
+            throw "Clipboard output does not include the embedded requirements toggle for $requirementsFile."
+        }
+    }
+    if (-not $clipboard.Contains('id="sensor-requirements"') -or
+        -not $clipboard.Contains("button.textContent = button.dataset.hideLabel;")) {
+        throw 'Clipboard output does not provide the reusable inline requirements toggle.'
+    }
+    if (-not $clipboard.Contains("'https://edking21.github.io/Spike-Editor/'") -or
+        -not $clipboard.Contains("const copiedWithFallback = window.self !== window.top && fallbackCopyText(source);")) {
+        throw 'Clipboard output does not include the embedded-page clipboard fallbacks.'
     }
 
     Set-Content -LiteralPath $copiedFile -Value 'unchanged'

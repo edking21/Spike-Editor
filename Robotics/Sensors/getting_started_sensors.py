@@ -1,4 +1,4 @@
-# <challenge name here>
+# getting_started_sensors.py 
 
 import runloop, time, sys, motor_pair, motor, force_sensor
 import color, color_sensor, distance_sensor
@@ -12,8 +12,8 @@ MM_PER_INCH = 25.4
 ########################################################################
 # 🛑 is_color_red - Function to check if the color sensor sees red
 ########################################################################
-def is_color(expected_color=color.BLUE):
-    return color_sensor.color(color.COLOR_PORT) == color.RED
+def is_color(expected_color=color.RED):
+    return color_sensor.color(port.B) == color.RED
 
 ########################################################################
 # 🎯 is_pressed - Function to check if pressed

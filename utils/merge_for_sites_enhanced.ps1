@@ -341,6 +341,29 @@ function Inline-RoboticsCopyFiles {
     $content | Set-Content -LiteralPath $OutputFile -Encoding UTF8
 }
 
+function Inline-RoboticsMarkdownFiles {
+    param(
+        [string]$OutputFile,
+        [string]$RoboticsDirectory
+    )
+
+    $content = Get-Content -LiteralPath $OutputFile -Raw -Encoding UTF8
+    foreach ($file in Get-ChildItem -LiteralPath $RoboticsDirectory -File -Recurse -Filter '*.md') {
+        $relativePath = './Robotics/' + $file.FullName.Substring($RoboticsDirectory.Length).TrimStart('\', '/').Replace('\', '/')
+        $encodedPath = $relativePath.Replace(' ', '%20')
+        $base64 = [Convert]::ToBase64String([System.IO.File]::ReadAllBytes($file.FullName))
+        foreach ($path in @($relativePath, $encodedPath) | Select-Object -Unique) {
+            $attribute = 'data-markdown-file="' + $path + '"'
+            $content = $content.Replace($attribute, $attribute + ' data-markdown-source="' + $base64 + '"')
+        }
+    }
+
+    if ($content -match 'data-markdown-file="[^"]+"(?!\s+data-markdown-source=)') {
+        throw 'A Robotics requirements button references a Markdown file that could not be inlined.'
+    }
+    $content | Set-Content -LiteralPath $OutputFile -Encoding UTF8
+}
+
 # Check if required files exist
 $filesToCheck = @($IndexFile, $TrainingCampFile, $ChallengesLibraryFile, $StylesFile, $ScriptsFile, $UtilsFile)
 if (-not $SkipSensorsPython) {
@@ -438,13 +461,14 @@ try {
         Inline-FigureImagesInOutput -OutputFile $SensorsPythonOutputFile -ImagesDirectory (Join-Path $ProjectRoot 'Robotics\Line Follower') -UrlPrefix './Robotics/Line Follower/'
         try {
             Inline-RoboticsCopyFiles -OutputFile $SensorsPythonOutputFile -RoboticsDirectory (Join-Path $ProjectRoot 'Robotics')
+            Inline-RoboticsMarkdownFiles -OutputFile $SensorsPythonOutputFile -RoboticsDirectory (Join-Path $ProjectRoot 'Robotics')
         } catch {
             Restore-OriginalOutputFiles -OriginalFiles $originalOutputContent
             throw
         }
         $roboticsContent = Get-Content $SensorsPythonOutputFile -Raw -Encoding UTF8
         $roboticsContent = $roboticsContent.Replace('href="./Python/', 'href="https://edking21.github.io/Spike-Editor/Python/')
-        $roboticsContent = $roboticsContent.Replace('href="./Robotics/Sensors/', 'href="https://edking21.github.io/Spike-Editor/Robotics/Sensors/')
+        $roboticsContent = $roboticsContent.Replace('href="./Robotics/', 'href="https://edking21.github.io/Spike-Editor/Robotics/')
         $roboticsContent | Set-Content $SensorsPythonOutputFile -Encoding UTF8
     }
     

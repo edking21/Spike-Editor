@@ -24,11 +24,9 @@ async def main():
                 await runloop.until(lambda: is_near(100))
                 await runloop.until(lambda: bool(button.pressed(button.LEFT)))
                 runloop.sleep_ms(1000)
-                # TODO: Fix this loop control so a left-button press exits
-                # this wait loop and lets the robot resume line following.
-                # hint: continue will not stop the loop
-                continue
-            continue
+                # TODO: Fix this loop control so a left-button press exits the loop
+                continue # hint: continue will not stop the loop
+            continue # hint: dimmed means we never reach this line until the above line is fixed
 
         # TODO: Set this millimeter threshold so the robot changes speed when
         # the stanchion is within 20 cm, then choose a speed lower than its
@@ -36,7 +34,7 @@ async def main():
         if is_near(0):
             robot.speed = int(0.2 * 1100)
 
-        # Follow the line using the current speed and .
+        # Follow the line using the current target, speed and kp
         await robot.follow_line()
         await runloop.sleep_ms(10) # pause briefly before checking the sensors again
 

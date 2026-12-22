@@ -1,4 +1,4 @@
-# follow_the_double_diamond.py - Line Follower using PID for Double Diamond pattern
+# follow_the_double_diamond.py 
 #########################################################################
 # 🛻 main
 #########################################################################

@@ -1,4 +1,4 @@
-# slow_down_near_a_stanchion.py - Line Follower slows down near a stanchion
+# slow_down_near_a_stanchion.py 
 #########################################################################
 # 🛻 main
 #########################################################################

@@ -213,6 +213,28 @@
             font-weight: bold;
         }
 
+        .requirements-panel {
+            margin-top: 16px;
+            padding: 18px 20px;
+            border: 2px solid #87CEEB;
+            border-radius: 8px;
+            background: #f0f8ff;
+            text-align: left;
+        }
+
+        .requirements-panel ol {
+            padding-left: 24px;
+        }
+
+        .requirements-panel li {
+            margin-bottom: 12px;
+        }
+
+        .requirements-panel li::marker {
+            color: #DAA520;
+            font-weight: bold;
+        }
+
         .voice-help-button img {
             display: block;
             width: 100%;
@@ -637,13 +659,10 @@ await runloop.until(is_pressed)</pre>
             <button type="button" class="download-button" data-copy-file="./Robotics/Sensors/getting_started_sensors.py">📋 Copy getting_started_sensors.py</button>
             <button type="button" class="download-button" data-copy-file="./Robotics/Sensors/sensor_four_square.py">📋 Copy sensor_four_square.py</button>
             <p id="code-copy-status" role="status" aria-live="polite"></p>
+            <button type="button" class="download-button" id="toggle-sensor-requirements" data-markdown-file="./Robotics/Sensors/requirements.md" data-view-label="View sensors requirements" data-hide-label="Hide sensors requirements" aria-controls="sensor-requirements" aria-expanded="false">View sensors requirements</button>
+            <div id="sensor-requirements" class="requirements-panel" role="region" aria-label="Sensors requirements" hidden></div>
         </div>
 
-        <div style="background: #f0f8ff; padding: 20px; margin-top: 30px; border-radius: 5px; text-align: center;">
-            <h3 style="color: #4169E1;">🎓 Ready to Learn More?</h3>
-            <p>Check out our <a href="./training_camp.html">Training Camp</a> for more sensor programming lessons!</p>
-            <p>Or explore our <a href="./challenges_library.html">Challenge Library</a> for robotics competitions and projects.</p>
-        </div>
     </div>
     </section>
 
@@ -823,7 +842,8 @@ flowchart TD
                 <p>Copy the supplied starting program. It needs the changes described above to meet the challenge requirements.</p>
                 <button type="button" class="download-button" data-copy-file="./Robotics/Line%20Follower/pid_double_diamond.py">📋 Copy pid_double_diamond.py</button>
                 <p role="status" aria-live="polite"></p>
-                <p><a href="./Robotics/Line%20Follower/requirements.md">View the challenge requirements</a></p>
+                <button type="button" class="download-button" id="toggle-challenge-requirements" data-markdown-file="./Robotics/Line%20Follower/requirements.md" data-view-label="View the challenge requirements" data-hide-label="Hide challenge requirements" aria-controls="challenge-requirements" aria-expanded="false">View the challenge requirements</button>
+                <div id="challenge-requirements" class="requirements-panel" role="region" aria-label="Challenge requirements" hidden></div>
             </div>
         </div>
     </section>
@@ -889,14 +909,105 @@ flowchart TD
             event.currentTarget.textContent = `${image.hidden ? 'Show' : 'Hide'} double_diamond.png`;
         });
 
+        function appendMarkdownInline(parent, text) {
+            text.split('**').forEach((part, index) => {
+                if (index % 2 === 1) {
+                    const strong = document.createElement('strong');
+                    strong.textContent = part;
+                    parent.appendChild(strong);
+                } else {
+                    parent.appendChild(document.createTextNode(part));
+                }
+            });
+        }
+
+        function renderSimpleMarkdown(markdown) {
+            const fragment = document.createDocumentFragment();
+            let list = null;
+
+            markdown.split(/\r?\n/).forEach(line => {
+                const trimmed = line.trim();
+                const listItem = trimmed.match(/^\d+\.\s+(.*)$/);
+
+                if (listItem) {
+                    if (!list) {
+                        list = document.createElement('ol');
+                        fragment.appendChild(list);
+                    }
+                    const item = document.createElement('li');
+                    appendMarkdownInline(item, listItem[1]);
+                    list.appendChild(item);
+                } else if (trimmed) {
+                    list = null;
+                    const paragraph = document.createElement('p');
+                    appendMarkdownInline(paragraph, trimmed);
+                    fragment.appendChild(paragraph);
+                }
+            });
+
+            return fragment;
+        }
+
+        async function loadMarkdown(button) {
+            if (button.dataset.markdownSource) {
+                const bytes = Uint8Array.from(atob(button.dataset.markdownSource), character => character.charCodeAt(0));
+                return new TextDecoder().decode(bytes);
+            }
+
+            const markdownUrl = new URL(
+                button.dataset.markdownFile.replace('./', ''),
+                'https://edking21.github.io/Spike-Editor/'
+            );
+            const response = await fetch(markdownUrl);
+            if (!response.ok) {
+                throw new Error(`Could not load challenge requirements: HTTP ${response.status}`);
+            }
+            return response.text();
+        }
+
+        document.querySelectorAll('[data-markdown-file]').forEach(button => {
+            button.addEventListener('click', async () => {
+                const panel = document.getElementById(button.getAttribute('aria-controls'));
+
+                if (!panel.hidden) {
+                    panel.hidden = true;
+                    button.setAttribute('aria-expanded', 'false');
+                    button.textContent = button.dataset.viewLabel;
+                    return;
+                }
+
+                try {
+                    if (!panel.dataset.loaded) {
+                        const markdown = await loadMarkdown(button);
+                        panel.replaceChildren(renderSimpleMarkdown(markdown));
+                        panel.dataset.loaded = 'true';
+                    }
+                    panel.hidden = false;
+                    button.setAttribute('aria-expanded', 'true');
+                    button.textContent = button.dataset.hideLabel;
+                } catch (error) {
+                    console.error('Unable to show challenge requirements:', error);
+                    panel.textContent = 'Could not load the challenge requirements. Please try again.';
+                    delete panel.dataset.loaded;
+                    panel.hidden = false;
+                }
+            });
+        });
+
         function fallbackCopyText(text) {
             const textarea = document.createElement('textarea');
             textarea.value = text;
             textarea.setAttribute('readonly', '');
             textarea.style.position = 'fixed';
+            textarea.style.left = '0';
+            textarea.style.top = '0';
+            textarea.style.width = '2em';
+            textarea.style.height = '2em';
             textarea.style.opacity = '0';
             document.body.appendChild(textarea);
+            textarea.focus({ preventScroll: true });
             textarea.select();
+            textarea.setSelectionRange(0, textarea.value.length);
 
             try {
                 return document.execCommand('copy');
@@ -917,11 +1028,21 @@ flowchart TD
                     const bytes = Uint8Array.from(atob(button.dataset.copySource), character => character.charCodeAt(0));
                     source = new TextDecoder().decode(bytes);
                 } else {
-                    const response = await fetch(button.dataset.copyFile);
+                    const sourceUrl = new URL(
+                        button.dataset.copyFile.replace('./', ''),
+                        'https://edking21.github.io/Spike-Editor/'
+                    );
+                    const response = await fetch(sourceUrl);
                     if (!response.ok) {
                         throw new Error(`Could not load ${fileName}: HTTP ${response.status}`);
                     }
                     source = await response.text();
+                }
+
+                const copiedWithFallback = window.self !== window.top && fallbackCopyText(source);
+                if (copiedWithFallback) {
+                    status.textContent = `Copied ${fileName} to the clipboard.`;
+                    return;
                 }
 
                 if (navigator.clipboard?.writeText) {
