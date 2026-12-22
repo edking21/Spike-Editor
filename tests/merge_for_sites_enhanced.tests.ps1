@@ -102,6 +102,20 @@ try {
     Assert-Contains (Get-Content -LiteralPath $trainingOutput -Raw -Encoding UTF8) 'class="left-column"'
     Assert-Contains (Get-Content -LiteralPath $challengesOutput -Raw -Encoding UTF8) 'class="left-column"'
 
+    $skippedDriveDestination = Join-Path $testDirectory 'skipped-drive-files'
+    & (Join-Path $projectRoot 'utils\merge_for_sites_enhanced.ps1') `
+        -IndexOutputFile $indexOutput `
+        -TrainingCampOutputFile $trainingOutput `
+        -ChallengesLibraryOutputFile $challengesOutput `
+        -SensorsPythonOutputFile $roboticsOutput `
+        -RoboticsPythonDestination $skippedDriveDestination `
+        -StudentVideoDestination $skippedDriveDestination `
+        -StudentAudioDestination $skippedDriveDestination `
+        -SkipDriveCopies
+    if (Test-Path -LiteralPath $skippedDriveDestination) {
+        throw 'SkipDriveCopies unexpectedly wrote files to a Drive destination.'
+    }
+
     Set-Content -LiteralPath $videoSource -Value 'updated video version'
     & (Join-Path $projectRoot 'utils\merge_for_sites_enhanced.ps1') `
         -IndexOutputFile $indexOutput `

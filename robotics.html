@@ -224,6 +224,7 @@
 
         .requirements-panel ol {
             padding-left: 24px;
+            list-style: decimal;
         }
 
         .requirements-panel li {
@@ -464,10 +465,11 @@
     <section class="project-content" id="sensors-project" data-project-panel="sensors">
     <div class="sensor-blocks-container">
         <div class="lesson-header">
-            <h1>🤖 SPIKE Robotics</h1>
+            <h1>🤖 Sensors Challenge</h1>
             <p>Sensors with Word Blocks and Python</p>
             <p>Learn to Program All Three SPIKE Sensors</p>
-            <p>Move Until Touch • Near • Touch • Repeat</p>
+            <p>Wait Until Touch • Near • Color</p>
+            <p>Repeat Until Touch • Near • Color</p>
         </div>
 
         <div class="learning-objectives">
@@ -730,6 +732,8 @@ await runloop.until(is_pressed)</pre>
                 <span class="voice-help-label">Record  Your Voice</span>
             </a>
         </div>
+        <button type="button" class="download-button" id="toggle-maze-requirements" style="display: block; margin: 0 auto;" data-markdown-file="./Robotics/Maze/requirements.md" data-view-label="View maze requirements" data-hide-label="Hide maze requirements" aria-controls="maze-requirements" aria-expanded="false">View maze requirements</button>
+        <div id="maze-requirements" class="requirements-panel" role="region" aria-label="Maze requirements" hidden></div>
     </section>
 
     <section class="project-content" id="line-follower-project" data-project-panel="line-follower" hidden>
@@ -944,13 +948,14 @@ flowchart TD
             });
         }
 
-        function renderSimpleMarkdown(markdown) {
+        function renderSimpleMarkdown(markdown, markdownFile) {
             const fragment = document.createDocumentFragment();
             let list = null;
 
             markdown.split(/\r?\n/).forEach(line => {
                 const trimmed = line.trim();
-                const listItem = trimmed.match(/^\d+\.\s+(.*)$/);
+                const listItem = trimmed.match(/^(\d+)\.\s+(.*)$/);
+                const image = trimmed.match(/^!\[([^\]]*)\]\(([^)]+)\)$/);
 
                 if (listItem) {
                     if (!list) {
@@ -958,8 +963,21 @@ flowchart TD
                         fragment.appendChild(list);
                     }
                     const item = document.createElement('li');
-                    appendMarkdownInline(item, listItem[1]);
+                    item.value = Number(listItem[1]);
+                    appendMarkdownInline(item, listItem[2]);
                     list.appendChild(item);
+                } else if (image) {
+                    list = null;
+                    const picture = document.createElement('img');
+                    picture.src = new URL(image[2], new URL(
+                        markdownFile.replace('./', ''),
+                        'https://edking21.github.io/Spike-Editor/'
+                    )).href;
+                    picture.alt = image[1];
+                    picture.loading = 'lazy';
+                    picture.style.maxWidth = '100%';
+                    picture.style.height = 'auto';
+                    fragment.appendChild(picture);
                 } else if (trimmed) {
                     list = null;
                     const paragraph = document.createElement('p');
@@ -1002,7 +1020,7 @@ flowchart TD
                 try {
                     if (!panel.dataset.loaded) {
                         const markdown = await loadMarkdown(button);
-                        panel.replaceChildren(renderSimpleMarkdown(markdown));
+                        panel.replaceChildren(renderSimpleMarkdown(markdown, button.dataset.markdownFile));
                         panel.dataset.loaded = 'true';
                     }
                     panel.hidden = false;

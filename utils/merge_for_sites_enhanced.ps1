@@ -13,7 +13,8 @@ param(
     [string]$RoboticsPythonDestination = "H:\My Drive\Robotics\2026-27\Spike Editor Python",
     [string]$StudentVideoDestination = "H:\My Drive\Robotics\2026-27\Videos",
     [string]$StudentAudioDestination = "H:\My Drive\Robot Assets",
-    [switch]$SkipSensorsPython = $false
+    [switch]$SkipSensorsPython = $false,
+    [switch]$SkipDriveCopies = $false
 )
 
 <#
@@ -30,6 +31,8 @@ param(
     Destination for the voice recording video copied when option 4 is selected.
 .PARAMETER StudentAudioDestination
     Destination for the student-facing We Made It HTML page and MP3 audio file.
+.PARAMETER SkipDriveCopies
+    Generates the HTML and clipboard content without copying files into Google Drive-backed folders.
 .EXAMPLE
     .\merge_for_sites_enhanced.ps1
     .\merge_for_sites_enhanced.ps1 -SkipSensorsPython
@@ -472,7 +475,11 @@ try {
         $roboticsContent | Set-Content $SensorsPythonOutputFile -Encoding UTF8
     }
     
-    Copy-StudentAudioFiles -SourceDirectory $PSScriptRoot -DestinationDirectory $StudentAudioDestination
+    if (-not $SkipDriveCopies) {
+        Copy-StudentAudioFiles -SourceDirectory $PSScriptRoot -DestinationDirectory $StudentAudioDestination
+    } else {
+        Write-Host "  ℹ️  Skipped Google Drive file copies." -ForegroundColor DarkYellow
+    }
 
     try {
         # Step 4: Copy to clipboard (fully automated)
@@ -525,7 +532,7 @@ try {
     }
     
     try {
-        if (-not $SkipSensorsPython -and $clipboardChoice -eq '4') {
+        if (-not $SkipDriveCopies -and -not $SkipSensorsPython -and $clipboardChoice -eq '4') {
             Copy-RoboticsPythonFiles -SourceDirectory (Join-Path $ProjectRoot 'Robotics') -DestinationDirectory $RoboticsPythonDestination
             $videoSource = Join-Path $ProjectRoot 'Robotics\Maze\voice_recording.mp4'
             if (-not (Test-Path -LiteralPath $videoSource -PathType Leaf)) {

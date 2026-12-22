@@ -62,7 +62,8 @@ try {
     }
     $requirementFiles = @(
         './Robotics/Line%20Follower/requirements.md',
-        './Robotics/Sensors/requirements.md'
+        './Robotics/Sensors/requirements.md',
+        './Robotics/Maze/requirements.md'
     )
     foreach ($requirementsFile in $requirementFiles) {
         $requirementsButton = [regex]::Escape("data-markdown-file=`"$requirementsFile`"") +
@@ -73,7 +74,9 @@ try {
         }
     }
     if (-not $clipboard.Contains('id="sensor-requirements"') -or
-        -not $clipboard.Contains("button.textContent = button.dataset.hideLabel;")) {
+        -not $clipboard.Contains('id="maze-requirements"') -or
+        -not $clipboard.Contains("button.textContent = button.dataset.hideLabel;") -or
+        -not $clipboard.Contains('item.value = Number(listItem[1]);')) {
         throw 'Clipboard output does not provide the reusable inline requirements toggle.'
     }
     if (-not $clipboard.Contains("'https://edking21.github.io/Spike-Editor/'") -or
