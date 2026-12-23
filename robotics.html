@@ -458,7 +458,7 @@
         <button class="project-button" type="button" data-project="sensors" aria-controls="sensors-project" aria-pressed="true">Sensors</button>
         <button class="project-button" type="button" data-project="maze" aria-controls="maze-project" aria-pressed="false">Maze</button>
         <button class="project-button" type="button" data-project="line-follower" aria-controls="line-follower-project" aria-pressed="false">Line Follower</button>
-        <button class="project-button" type="button" data-project="project-4" aria-controls="project-4" aria-pressed="false">Project 4</button>
+        <button class="project-button" type="button" data-project="line-counter" aria-controls="line-counter-project" aria-pressed="false">Line Counter</button>
         <button class="project-button" type="button" data-project="project-5" aria-controls="project-5" aria-pressed="false">Project 5</button>
     </nav>
 
@@ -875,8 +875,94 @@ flowchart TD
             </div>
         </div>
     </section>
-    <section class="project-content" id="project-4" data-project-panel="project-4" hidden>
-        <div class="project-placeholder"><h2>Project 4</h2><p>This robotics project is a placeholder and will be added later.</p></div>
+    <section class="project-content" id="line-counter-project" data-project-panel="line-counter" hidden>
+        <div class="maze-content">
+            <div class="lesson-header">
+                <h1>Line Counter Challenge</h1>
+                <p>Follow a circular course, count colored lines, and display the results.</p>
+            </div>
+
+            <div class="learning-objectives">
+                <h2>📚 Learning Objectives</h2>
+                <p>By the end of this lesson, students will be able to:</p>
+                <ul>
+                    <li>Calibrate motor steering and speed to drive a circular path without the Color Sensor.</li>
+                    <li>Use the Color Sensor to distinguish blue, green, and yellow lines.</li>
+                    <li>Store and update three counters in variables while the robot is moving.</li>
+                    <li>Use the Distance Sensor to stop the Driving Base when a hand is waved within 15 cm.</li>
+                    <li>Display the color name and count on the Hub light matrix.</li>
+                </ul>
+            </div>
+
+            <div class="assembly-guide">
+                <h2>🔧 Hardware Requirements</h2>
+                <ul>
+                    <li>SPIKE Driving Base with drive motors connected to ports C and D.</li>
+                    <li>Distance Sensor connected to port B and Color Sensor connected to port F.</li>
+                    <li>A circular course with a 75 cm diameter.</li>
+                    <li>Blue, green, and yellow lines that are 20 cm wide, with at least 10 cm between neighboring lines.</li>
+                    <li>Position each colored line 5 cm inside and 15 cm outside the circular path.</li>
+                </ul>
+            </div>
+
+            <h2>Line Counter Challenge: Four Scaffold Rounds</h2>
+            <div class="phases-container">
+                <div class="phase-card">
+                    <span class="phase-number">1</span>
+                    <h3>Observe the Counting Problem</h3>
+                    <p>Run the program with <code>LINE_CLEAR_DELAY_MS = 0</code>. Keep the robot over one color strip and watch the count.</p>
+                    <p>Because the sensor repeatedly detects the same strip, the counter can increase many times. The program needs to wait until the robot has moved beyond the strip.</p>
+                    <pre class="code-block"><code>self.counts[current_color] += 1
+await runloop.sleep_ms(LINE_CLEAR_DELAY_MS)</code></pre>
+                    <p><strong>Question:</strong> Why does one line crossing need to count as one event?</p>
+                </div>
+                <div class="phase-card">
+                    <span class="phase-number">2</span>
+                    <h3>Calculate Distance per Second</h3>
+                    <p>The wheel travels 17.5 cm in one 360-degree rotation. At a velocity of 200 degrees per second, calculate how far the robot travels in one second.</p>
+                    <pre class="code-block"><code>distance_per_second_cm = (
+    WHEEL_CIRCUMFERENCE_CM * DRIVE_VELOCITY / 360
+)</code></pre>
+                    <p>At 200 degrees per second, the robot travels about <strong>9.72 cm per second</strong>.</p>
+                </div>
+                <div class="phase-card">
+                    <span class="phase-number">3</span>
+                    <h3>Calculate Seconds to Clear the Strip</h3>
+                    <p>Each color strip is 2.5 cm wide. Divide that distance by the robot's centimeters-per-second speed.</p>
+                    <pre class="code-block"><code>line_clear_delay_seconds = (
+    COLOR_STRIP_WIDTH_CM / distance_per_second_cm
+)</code></pre>
+                    <p>The result is about <strong>0.257 seconds</strong> to travel across one strip.</p>
+                </div>
+                <div class="phase-card">
+                    <span class="phase-number">4</span>
+                    <h3>Convert to Milliseconds and Test</h3>
+                    <p>MicroPython's <code>sleep_ms()</code> uses milliseconds. Multiply seconds by 1000 and round up so the robot moves completely beyond the current strip.</p>
+                    <pre class="code-block"><code>LINE_CLEAR_DELAY_MS = int(
+    line_clear_delay_seconds * 1000
+) + 1</code></pre>
+                    <p>At this velocity, use <strong>258 ms</strong>. Test the result: if the same strip is counted more than once, increase the safety margin; if the next strip is missed, decrease the delay or speed.</p>
+                </div>
+            </div>
+
+            <div class="teacher-tips">
+                <h2>👨‍🏫 Teacher Tips &amp; Vocabulary</h2>
+                <p><strong>Variable:</strong> A named value, such as <code>blue_count</code>, that stores information while the program runs.</p>
+                <p><strong>Counter:</strong> A variable that increases by one each time an event occurs.</p>
+                <p><strong>Debounce:</strong> Waiting until the robot clears the current strip prevents that single strip from being counted many times.</p>
+                <p><strong>Threshold:</strong> The 150 mm Distance Sensor limit that starts the stop and display sequence.</p>
+                <p><strong>Calibration:</strong> Test the steering and velocity on the complete circle. Small speed changes can require a different steering value.</p>
+            </div>
+
+            <div class="code-download">
+                <h2>💾 Complete Python Code</h2>
+                <p>Copy the scaffolded Line Counter example. Complete TODOs 1–4 to calculate the Line Clear Delay Time.</p>
+                <button type="button" class="download-button" data-copy-file="./Robotics/Line%20Counter/line_counter_3.py">📋 Copy line_counter_3.py</button>
+                <p role="status" aria-live="polite"></p>
+                <button type="button" class="download-button" id="toggle-line-counter-requirements" data-markdown-file="./Robotics/Line%20Counter/requirements.md" data-view-label="View line counter requirements" data-hide-label="Hide line counter requirements" aria-controls="line-counter-requirements" aria-expanded="false">View line counter requirements</button>
+                <div id="line-counter-requirements" class="requirements-panel" role="region" aria-label="Line Counter requirements" hidden></div>
+            </div>
+        </div>
     </section>
     <section class="project-content" id="project-5" data-project-panel="project-5" hidden>
         <div class="project-placeholder"><h2>Project 5</h2><p>This robotics project is a placeholder and will be added later.</p></div>

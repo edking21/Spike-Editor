@@ -70,7 +70,7 @@ try {
     $output = Get-Content -LiteralPath $roboticsOutput -Raw -Encoding UTF8
     $clipboardContent = Get-Content -LiteralPath (Join-Path $testDirectory 'clipboard.html') -Raw -Encoding UTF8
     foreach ($content in @($output, $clipboardContent)) {
-        foreach ($label in @('Sensors', 'Maze', 'Line Follower', 'Project 4', 'Project 5')) {
+        foreach ($label in @('Sensors', 'Maze', 'Line Follower', 'Line Counter', 'Project 5')) {
             Assert-Contains $content ">$label</button>"
         }
         Assert-Contains $content 'id="sensors-project"'
