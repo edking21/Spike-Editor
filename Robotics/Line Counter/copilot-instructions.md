@@ -9,4 +9,6 @@ Include the same sections used for other robotics activities, such as sensors an
       Find the LINE CLEAR DELAY time for the color strip
       Stop at the hand wave and display the count
     Teacher tips and vocabulary
+      Explanation of the use of tuple for color and name pairs
+      Explanation of the use of dictionary for counts by color
     Complete python code

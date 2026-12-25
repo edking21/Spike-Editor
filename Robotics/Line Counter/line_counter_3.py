@@ -86,7 +86,7 @@ async def watch_for_hand_wave():
 
 async def main():
     motor_pair.pair(DRIVE_PAIR, port.C, port.D)
-    motor_pair.move(DRIVE_PAIR, 0, velocity=DRIVE_VELOCITY)
+    motor_pair.move(DRIVE_PAIR, -11, velocity=DRIVE_VELOCITY)
 
     run(line_counter.count_color_lines(), watch_for_hand_wave())
 

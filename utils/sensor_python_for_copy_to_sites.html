@@ -930,6 +930,49 @@ await runloop.sleep_ms(LINE_CLEAR_DELAY_MS)</code></pre>
                 <p><strong>Debounce:</strong> Waiting until the robot clears the current strip prevents that single strip from being counted many times.</p>
                 <p><strong>Threshold:</strong> The 150 mm Distance Sensor limit that starts the stop and display sequence.</p>
                 <p><strong>Calibration:</strong> Test the steering and velocity on the complete circle. Small speed changes can require a different steering value.</p>
+                <div class="phases-container">
+                    <div class="phase-card">
+                        <span class="phase-number">T1</span>
+                        <h3>Tuple: Keep a Pair Together</h3>
+                        <p>A <strong>tuple</strong> is an ordered container. In this challenge, each inner tuple keeps a robot color code and its matching display name together.</p>
+                        <pre class="code-block"><code>colors = (
+    (color.BLUE, "BLUE"),
+    (color.GREEN, "GREEN"),
+    (color.YELLOW, "YELLOW"),
+)</code></pre>
+                        <p><strong>Whiteboard:</strong> Draw a row of three labeled boxes:</p>
+                        <pre class="code-block"><code>colors
+├── (color.BLUE,   "BLUE")
+├── (color.GREEN,  "GREEN")
+└── (color.YELLOW, "YELLOW")</code></pre>
+                        <p>Point to one pair and ask: “Which item does the robot use, and which item will people read?”</p>
+                        <p>The loop unpacks each pair into two variables:</p>
+                        <pre class="code-block"><code>for display_color, name in colors:
+    light.color(light.POWER, display_color)
+    light_matrix.write(name)</code></pre>
+                        <p><strong>Student rule:</strong> A tuple is useful when values belong together and should remain in a known order.</p>
+                    </div>
+                    <div class="phase-card">
+                        <span class="phase-number">D1</span>
+                        <h3>Dictionary: Find a Value by Its Key</h3>
+                        <p>A <strong>dictionary</strong> stores key/value pairs. Here, each sensor color is a key, and the number of times that color was detected is its value.</p>
+                        <pre class="code-block"><code>self.counts = {
+    color.BLUE: 0,
+    color.GREEN: 0,
+    color.YELLOW: 0,
+}</code></pre>
+                        <p><strong>Whiteboard:</strong> Draw three labeled containers with a number inside:</p>
+                        <pre class="code-block"><code>color.BLUE   →  0
+color.GREEN  →  0
+color.YELLOW →  0</code></pre>
+                        <p>When the sensor detects blue, show the blue value changing:</p>
+                        <pre class="code-block"><code>self.counts[current_color] += 1
+
+color.BLUE   →  1</code></pre>
+                        <p><code>current_color</code> acts like a dictionary key. Python finds the matching labeled container and increases the count stored inside.</p>
+                        <p><strong>Student rule:</strong> A dictionary is useful when a key should immediately find or update its matching value.</p>
+                    </div>
+                </div>
             </div>
 
             <div class="code-download">

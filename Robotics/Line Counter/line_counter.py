@@ -79,7 +79,7 @@ async def main():
 
     # Adjust steering and velocity until the 
     #   Driving Base follows the 75 cm circle.
-    motor_pair.move(DRIVE_PAIR, 35, velocity=300)
+    motor_pair.move(DRIVE_PAIR, -11, velocity=300)
 
     run(count_color_lines(), watch_for_hand_wave())
 
