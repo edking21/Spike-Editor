@@ -6,9 +6,9 @@ from time import sleep, sleep_ms
 from runloop import run
 
 # Ports on the robot hub
-color_port = port.A
-distance_port = port.B
-force_port = port.E
+COLOR_PORT = port.A
+DISTANCE_PORT = port.B
+FORCE_PORT = port.E
 
 # Conversion constants
 DEGREES_PER_CM = 21
@@ -44,7 +44,7 @@ def is_color_red():
         Using with wait until:    await runloop.until(is_color_red)
         Using with repeat until:    while not (is_color_red())
     """
-    return color_sensor.color(color_port) == color.RED
+    return color_sensor.color(COLOR_PORT) == color.RED
 
 ########################################################################
 # 🎯 is_pressed - Function to check if force sensor is pressed
@@ -56,7 +56,7 @@ def is_pressed():
         Using with wait until:    await runloop.until(is_pressed)
         Using with repeat until:    while not (is_pressed())
     """
-    return force_sensor.pressed(force_port)
+    return force_sensor.pressed(FORCE_PORT)
 
 ########################################################################
 # ☀️ is_near - Function to check if something is near
@@ -83,7 +83,7 @@ def is_near (distance_threshold=200):# 200mm (7.874 inches)
     if distance_threshold <= 0:
         raise ValueError("distance_threshold must be greater than 0")
 
-    distance = distance_sensor.distance(distance_port)
+    distance = distance_sensor.distance(DISTANCE_PORT)
     if distance == -1:
         print("Warning : distance sensor returned -1")
         return False

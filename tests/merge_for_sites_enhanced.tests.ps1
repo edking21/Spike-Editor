@@ -40,6 +40,8 @@ try {
     $garageOutput = Join-Path $testDirectory 'garage.html'
     $hayBaleOutput = Join-Path $testDirectory 'hay-bale.html'
     $sensorsOutput = Join-Path $testDirectory 'sensors.html'
+    $mazeOutput = Join-Path $testDirectory 'maze.html'
+    $lineFollowerOutput = Join-Path $testDirectory 'line-follower.html'
     $challengesOutput = Join-Path $testDirectory 'challenges.html'
     $roboticsOutput = Join-Path $testDirectory 'robotics.html'
     $pythonDestination = Join-Path $testDirectory 'python'
@@ -56,6 +58,8 @@ try {
         -GarageOutputFile $garageOutput `
         -HayBaleOutputFile $hayBaleOutput `
         -SensorsOutputFile $sensorsOutput `
+        -MazeOutputFile $mazeOutput `
+        -LineFollowerOutputFile $lineFollowerOutput `
         -ChallengesLibraryOutputFile $challengesOutput `
         -SensorsPythonOutputFile $roboticsOutput `
         -RoboticsPythonDestination $pythonDestination `
@@ -116,7 +120,9 @@ try {
         @{ Path = $robotShuffleOutput; Camp = 'camp1'; Name = 'Training Camp Robot Shuffle' },
         @{ Path = $garageOutput; Camp = 'camp2'; Name = 'Training Camp Garage' },
         @{ Path = $hayBaleOutput; Camp = 'camp3'; Name = 'Training Camp Hay Bale' },
-        @{ Path = $sensorsOutput; Camp = 'camp4'; Name = 'Training Camp Sensors' }
+        @{ Path = $sensorsOutput; Camp = 'camp4'; Name = 'Training Camp Sensors' },
+        @{ Path = $mazeOutput; Camp = 'camp5'; Name = 'Training Camp Maze' },
+        @{ Path = $lineFollowerOutput; Camp = 'camp6'; Name = 'Training Camp LineFollower' }
     )) {
         $lessonContent = Get-Content -LiteralPath $lesson.Path -Raw -Encoding UTF8
         Assert-Contains $lessonContent "<title>$($lesson.Name)</title>"
@@ -135,6 +141,8 @@ try {
         -GarageOutputFile $garageOutput `
         -HayBaleOutputFile $hayBaleOutput `
         -SensorsOutputFile $sensorsOutput `
+        -MazeOutputFile $mazeOutput `
+        -LineFollowerOutputFile $lineFollowerOutput `
         -ChallengesLibraryOutputFile $challengesOutput `
         -SensorsPythonOutputFile $roboticsOutput `
         -RoboticsPythonDestination $skippedDriveDestination `
@@ -153,6 +161,8 @@ try {
         -GarageOutputFile $garageOutput `
         -HayBaleOutputFile $hayBaleOutput `
         -SensorsOutputFile $sensorsOutput `
+        -MazeOutputFile $mazeOutput `
+        -LineFollowerOutputFile $lineFollowerOutput `
         -ChallengesLibraryOutputFile $challengesOutput `
         -SensorsPythonOutputFile $roboticsOutput `
         -RoboticsPythonDestination $pythonDestination `

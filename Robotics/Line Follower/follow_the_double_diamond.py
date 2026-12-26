@@ -29,10 +29,10 @@ from time import sleep, sleep_ms
 
 # Ports
 motor_pair.pair(motor_pair.PAIR_1, port.C, port.D)
-force_port = port.A
-distance_port = port.B
-color_port = port.F
-arm_motor_port = port.E
+FORCE_PORT = port.A
+DISTANCE_PORT = port.B
+COLOR_PORT = port.F
+ARM_MOTOR_PORT = port.E
 
 # Constants
 CM_TO_DEGREES = int(360/17.5)# degrees_wheel_diameter:360 cm_wheel_circumference:17.5
@@ -134,7 +134,7 @@ class LineFollow:
                 await sleep_ms(100)
         """
 
-        light_intensity = color_sensor.reflection(color_port) 
+        light_intensity = color_sensor.reflection(COLOR_PORT)
         steering_correction = self.kp * (self.target_light - light_intensity)
 
         left_speed = self.speed + steering_correction
@@ -148,7 +148,7 @@ class LineFollow:
 
         self.debug_print(
             self.speed,
-            distance_sensor.distance(distance_port) / 10.0,
+            distance_sensor.distance(DISTANCE_PORT) / 10.0,
             distance_traveled_cm
         )
 

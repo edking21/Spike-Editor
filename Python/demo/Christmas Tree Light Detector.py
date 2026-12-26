@@ -4,8 +4,8 @@ import color_sensor, distance_sensor # pyright: ignore[reportMissingImports]
 from hub import light,port # pyright: ignore[reportMissingImports]
 
 # Ports on the robot hub
-distance_port = port.B
-color_port = port.F
+DISTANCE_PORT = port.B
+COLOR_PORT = port.F
 
 # Connect two motors together so they work as a team
 motor_pair.pair(motor_pair.PAIR_1, port.C, port.D)
@@ -106,7 +106,7 @@ async def monitor_christmas_light():
     while True:
         try:
             # Read current color
-            current_color = color_sensor.color(color_port)
+            current_color = color_sensor.color(COLOR_PORT)
 
             # Add to buffer and maintain size
             reading_buffer.append(current_color)
@@ -156,13 +156,13 @@ async def rotate_right_medium_motor():
             await motor.run_for_degrees(port.D, 180, velocity)
 
             # turn off 4 pixels lights
-            distance_sensor.show(distance_port, [0,0,0,0])
+            distance_sensor.show(DISTANCE_PORT, [0,0,0,0])
 
             # rotate cw
             await motor.run_for_degrees(port.D, 180, velocity)
 
             # turn on the lower 2 pixels lights (blinks)
-            distance_sensor.show(distance_port, [0,0,50,50])
+            distance_sensor.show(DISTANCE_PORT, [0,0,50,50])
         else:
             await runloop.sleep_ms(100)# Check again in 100ms
 

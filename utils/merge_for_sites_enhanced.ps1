@@ -12,6 +12,8 @@ param(
     [string]$GarageOutputFile = "training_camp_garage_for_copy_to_sites.html",
     [string]$HayBaleOutputFile = "training_camp_hay_bale_for_copy_to_sites.html",
     [string]$SensorsOutputFile = "training_camp_sensors_for_copy_to_sites.html",
+    [string]$MazeOutputFile = "training_camp_maze_for_copy_to_sites.html",
+    [string]$LineFollowerOutputFile = "training_camp_line_follower_for_copy_to_sites.html",
     [string]$ChallengesLibraryOutputFile = "challenges_library_for_copy_to_sites.html",
     [string]$SensorsPythonOutputFile = "sensor_python_for_copy_to_sites.html",
     [string]$RoboticsPythonDestination = "H:\My Drive\Robotics\2026-27\Spike Editor Python",
@@ -71,6 +73,8 @@ $RobotShuffleOutputFile = Resolve-PathWithBase -PathValue $RobotShuffleOutputFil
 $GarageOutputFile = Resolve-PathWithBase -PathValue $GarageOutputFile -BasePath $PSScriptRoot
 $HayBaleOutputFile = Resolve-PathWithBase -PathValue $HayBaleOutputFile -BasePath $PSScriptRoot
 $SensorsOutputFile = Resolve-PathWithBase -PathValue $SensorsOutputFile -BasePath $PSScriptRoot
+$MazeOutputFile = Resolve-PathWithBase -PathValue $MazeOutputFile -BasePath $PSScriptRoot
+$LineFollowerOutputFile = Resolve-PathWithBase -PathValue $LineFollowerOutputFile -BasePath $PSScriptRoot
 $ChallengesLibraryOutputFile = Resolve-PathWithBase -PathValue $ChallengesLibraryOutputFile -BasePath $PSScriptRoot
 $SensorsPythonOutputFile = Resolve-PathWithBase -PathValue $SensorsPythonOutputFile -BasePath $PSScriptRoot
 
@@ -403,7 +407,7 @@ foreach ($file in $filesToCheck) {
 }
 
 # Ensure output directories exist
-$outputFiles = @($IndexOutputFile, $TrainingCampOutputFile, $RobotShuffleOutputFile, $GarageOutputFile, $HayBaleOutputFile, $SensorsOutputFile, $ChallengesLibraryOutputFile)
+$outputFiles = @($IndexOutputFile, $TrainingCampOutputFile, $RobotShuffleOutputFile, $GarageOutputFile, $HayBaleOutputFile, $SensorsOutputFile, $MazeOutputFile, $LineFollowerOutputFile, $ChallengesLibraryOutputFile)
 if (-not $SkipSensorsPython) {
     $outputFiles += $SensorsPythonOutputFile
 }
@@ -444,6 +448,14 @@ try {
     Write-Host "  → Training Camp Sensors" -ForegroundColor Cyan
     New-TrainingCampLessonOutput -InputFile $TrainingCampFile -OutputFile $SensorsOutputFile -CampKey 'camp4' -Title 'Training Camp Sensors' -UtilsReplacement $utilsReplacement
     Write-Host "    ✓ Created $(Split-Path $SensorsOutputFile -Leaf)" -ForegroundColor Green
+
+    Write-Host "  → Training Camp Maze" -ForegroundColor Cyan
+    New-TrainingCampLessonOutput -InputFile $TrainingCampFile -OutputFile $MazeOutputFile -CampKey 'camp5' -Title 'Training Camp Maze' -UtilsReplacement $utilsReplacement
+    Write-Host "    ✓ Created $(Split-Path $MazeOutputFile -Leaf)" -ForegroundColor Green
+
+    Write-Host "  → Training Camp LineFollower" -ForegroundColor Cyan
+    New-TrainingCampLessonOutput -InputFile $TrainingCampFile -OutputFile $LineFollowerOutputFile -CampKey 'camp6' -Title 'Training Camp LineFollower' -UtilsReplacement $utilsReplacement
+    Write-Host "    ✓ Created $(Split-Path $LineFollowerOutputFile -Leaf)" -ForegroundColor Green
     
     # Process challenges_library.html
     Write-Host "  → challenges_library.html" -ForegroundColor Cyan
@@ -472,6 +484,10 @@ try {
     Write-Host "    Size: $([math]::Round((Get-Item $HayBaleOutputFile).Length / 1KB, 2)) KB" -ForegroundColor Gray
     Write-Host "  • $SensorsOutputFile" -ForegroundColor Cyan
     Write-Host "    Size: $([math]::Round((Get-Item $SensorsOutputFile).Length / 1KB, 2)) KB" -ForegroundColor Gray
+    Write-Host "  • $MazeOutputFile" -ForegroundColor Cyan
+    Write-Host "    Size: $([math]::Round((Get-Item $MazeOutputFile).Length / 1KB, 2)) KB" -ForegroundColor Gray
+    Write-Host "  • $LineFollowerOutputFile" -ForegroundColor Cyan
+    Write-Host "    Size: $([math]::Round((Get-Item $LineFollowerOutputFile).Length / 1KB, 2)) KB" -ForegroundColor Gray
     Write-Host "  • $ChallengesLibraryOutputFile" -ForegroundColor Cyan
     Write-Host "    Size: $([math]::Round((Get-Item $ChallengesLibraryOutputFile).Length / 1KB, 2)) KB" -ForegroundColor Gray
     if (-not $SkipSensorsPython) {
@@ -489,7 +505,7 @@ try {
     $cssContent = $cssContent -replace '(?is)(\.left-column\s*\{[^}]*?\btop:\s*)50px(\s*;)', '${1}0px${2}'
     $jsContent = Get-Content $ScriptsFile -Raw -Encoding UTF8
     
-    $allOutputFiles = @($IndexOutputFile, $TrainingCampOutputFile, $RobotShuffleOutputFile, $GarageOutputFile, $HayBaleOutputFile, $SensorsOutputFile, $ChallengesLibraryOutputFile)
+    $allOutputFiles = @($IndexOutputFile, $TrainingCampOutputFile, $RobotShuffleOutputFile, $GarageOutputFile, $HayBaleOutputFile, $SensorsOutputFile, $MazeOutputFile, $LineFollowerOutputFile, $ChallengesLibraryOutputFile)
     if (-not $SkipSensorsPython) {
         $allOutputFiles += $SensorsPythonOutputFile
     }
@@ -539,15 +555,19 @@ try {
             Write-Host "  6. Training Camp Garage" -ForegroundColor Cyan
             Write-Host "  7. Training Camp Hay Bale" -ForegroundColor Cyan
             Write-Host "  8. Training Camp Sensors" -ForegroundColor Cyan
-            Write-Host "  9. Skip" -ForegroundColor Cyan
-            $maxChoice = '9'
+            Write-Host "  9. Training Camp Maze" -ForegroundColor Cyan
+            Write-Host "  10. Training Camp LineFollower" -ForegroundColor Cyan
+            Write-Host "  11. Skip" -ForegroundColor Cyan
+            $maxChoice = '11'
         } else {
             Write-Host "  4. Training Camp Robot Shuffle" -ForegroundColor Cyan
             Write-Host "  5. Training Camp Garage" -ForegroundColor Cyan
             Write-Host "  6. Training Camp Hay Bale" -ForegroundColor Cyan
             Write-Host "  7. Training Camp Sensors" -ForegroundColor Cyan
-            Write-Host "  8. Skip" -ForegroundColor Cyan
-            $maxChoice = '8'
+            Write-Host "  8. Training Camp Maze" -ForegroundColor Cyan
+            Write-Host "  9. Training Camp LineFollower" -ForegroundColor Cyan
+            Write-Host "  10. Skip" -ForegroundColor Cyan
+            $maxChoice = '10'
         }
         
         $clipboardChoice = (Read-Host "  Enter choice (1-$maxChoice)").Trim()
@@ -615,6 +635,28 @@ try {
                 if (-not $SkipSensorsPython) {
                     Get-Content $SensorsOutputFile -Raw -Encoding UTF8 | Set-Clipboard
                     Write-Host "`n✓ $(Split-Path $SensorsOutputFile -Leaf) copied to clipboard!" -ForegroundColor Green
+                    Write-Host "  Ready to paste into Google Sites" -ForegroundColor Green
+                } else {
+                    Get-Content $MazeOutputFile -Raw -Encoding UTF8 | Set-Clipboard
+                    Write-Host "`n✓ $(Split-Path $MazeOutputFile -Leaf) copied to clipboard!" -ForegroundColor Green
+                    Write-Host "  Ready to paste into Google Sites" -ForegroundColor Green
+                }
+            }
+            '9' {
+                if (-not $SkipSensorsPython) {
+                    Get-Content $MazeOutputFile -Raw -Encoding UTF8 | Set-Clipboard
+                    Write-Host "`n✓ $(Split-Path $MazeOutputFile -Leaf) copied to clipboard!" -ForegroundColor Green
+                    Write-Host "  Ready to paste into Google Sites" -ForegroundColor Green
+                } else {
+                    Get-Content $LineFollowerOutputFile -Raw -Encoding UTF8 | Set-Clipboard
+                    Write-Host "`n✓ $(Split-Path $LineFollowerOutputFile -Leaf) copied to clipboard!" -ForegroundColor Green
+                    Write-Host "  Ready to paste into Google Sites" -ForegroundColor Green
+                }
+            }
+            '10' {
+                if (-not $SkipSensorsPython) {
+                    Get-Content $LineFollowerOutputFile -Raw -Encoding UTF8 | Set-Clipboard
+                    Write-Host "`n✓ $(Split-Path $LineFollowerOutputFile -Leaf) copied to clipboard!" -ForegroundColor Green
                     Write-Host "  Ready to paste into Google Sites" -ForegroundColor Green
                 } else {
                     Write-Host "`n✓ Skipped clipboard copy." -ForegroundColor Gray

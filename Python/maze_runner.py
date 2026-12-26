@@ -9,7 +9,7 @@ DEGREES_PER_INCH = 53
 MM_PER_INCH = 25.4
 
 # create a variable for the color sensor port 
-color_port = port.F 
+COLOR_PORT = port.F
 
 # Color codes - these numbers represent different colors to the robot
 blue = color.BLUE
@@ -34,7 +34,7 @@ async def when_yellow():
     global last_yellow, should_stop
 
     while not should_stop:
-        current_color = color_sensor.color(color_port)
+        current_color = color_sensor.color(COLOR_PORT)
         if current_color == yellow and last_yellow != yellow:
             light.color(light.POWER, current_color)
             last_yellow = yellow
@@ -69,7 +69,7 @@ async def when_blue():
     global last_blue, should_stop
 
     while not should_stop:
-        current_color = color_sensor.color(color_port)
+        current_color = color_sensor.color(COLOR_PORT)
         if current_color == blue and last_blue != blue:
             light.color(light.POWER, current_color)
             last_blue = blue
@@ -89,7 +89,7 @@ async def when_red():
     global last_red, should_stop
 
     while not should_stop:
-        current_color = color_sensor.color(color_port)
+        current_color = color_sensor.color(COLOR_PORT)
         if current_color == red and last_red != red:
             light.color(light.POWER, current_color)
             last_red = red

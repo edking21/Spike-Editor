@@ -33,10 +33,10 @@ from time import sleep, sleep_ms
 
 # Ports
 motor_pair.pair(motor_pair.PAIR_1, port.C, port.D)
-force_port = port.A
-distance_port = port.B
-color_port = port.F
-arm_motor_port = port.E
+FORCE_PORT = port.A
+DISTANCE_PORT = port.B
+COLOR_PORT = port.F
+ARM_MOTOR_PORT = port.E
 
 # Constants
 CM_TO_DEGREES = int(360/17.5)# degrees_wheel_diameter:360 cm_wheel_circumference:17.5
@@ -47,7 +47,7 @@ INCHES_TO_MILLIMETERS = int(25.4)# 1 inch = 25.4 millimeters
 # ☀️ is the distance sensor seeing something close
 ########################################################################
 def is_near(distance_threshold=200):# 200 milimeters (7.874 inches)
-    distance = distance_sensor.distance(distance_port)
+    distance = distance_sensor.distance(DISTANCE_PORT)
     if distance == -1:
         return False
     return distance <= distance_threshold

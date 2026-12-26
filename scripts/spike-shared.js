@@ -659,10 +659,10 @@ from time import sleep, sleep_ms
 
 # Ports
 motor_pair.pair(motor_pair.PAIR_1, port.C, port.D)
-force_port = port.A
-distance_port = port.B
-color_port = port.F
-arm_motor_port = port.E
+FORCE_PORT = port.A
+DISTANCE_PORT = port.B
+COLOR_PORT = port.F
+ARM_MOTOR_PORT = port.E
 
 # Constants
 CM_TO_DEGREES = int(360/17.5)   # degrees_wheel_diameter:360 cm_wheel_circumference:17.5
@@ -802,7 +802,7 @@ def is_near(distance_threshold=200):  # 200 milimeters (7.874 inches)
     if distance_threshold <= 0:
         raise ValueError("distance_threshold must be greater than 0")
 
-    distance = distance_sensor.distance(distance_port)
+    distance = distance_sensor.distance(DISTANCE_PORT)
     if distance == -1:
         print("Warning : distance sensor returned -1")
         return False
@@ -826,7 +826,7 @@ def is_color(expected_color=color.BLUE):
         - wait until needs a function
         - repeat until needs a True/False result
     """
-    return color_sensor.color(color_port) == expected_color
+    return color_sensor.color(COLOR_PORT) == expected_color
 
 
 ########################################################################
@@ -845,7 +845,7 @@ def is_blue():
         - wait until needs a function
         - repeat until needs a True/False result
     """
-    return color_sensor.color(color_port) == color.BLUE
+    return color_sensor.color(COLOR_PORT) == color.BLUE
 
 
 ########################################################################
@@ -864,7 +864,7 @@ def is_pressed():
         - wait until needs a function
         - repeat until needs a True/False result
     """
-    return force_sensor.pressed(force_port)
+    return force_sensor.pressed(FORCE_PORT)
 
 
 ########################################################################
@@ -909,7 +909,7 @@ sys.exit()
                     color: '#0066FF',
                     textPython: ` 
     # Go shortest path to absolute 0 degrees at 20% speed 
-    await motor.run_to_absolute_position(arm_motor_port, 0, int(20*1050),
+    await motor.run_to_absolute_position(ARM_MOTOR_PORT, 0, int(20*1050),
         direction=motor.SHORTEST_PATH)
 `
                 },
@@ -920,7 +920,7 @@ sys.exit()
                     color: '#0066FF',
                     textPython: ` 
     # Go shortest path to absolute -50 degrees at 20% speed 
-    await motor.run_to_absolute_position(arm_motor_port, -50, int(20*1050),
+    await motor.run_to_absolute_position(ARM_MOTOR_PORT, -50, int(20*1050),
         direction=motor.SHORTEST_PATH)
 `
                 }
@@ -1105,7 +1105,7 @@ async def main():
                     color: '#FFD700',
                     textPython: `async def when_color_is_blue():
     while True:
-        await runloop.until(lambda: color_sensor.color(color_port) == color.BLUE)
+        await runloop.until(lambda: color_sensor.color(COLOR_PORT) == color.BLUE)
 `
                 },
                 {
