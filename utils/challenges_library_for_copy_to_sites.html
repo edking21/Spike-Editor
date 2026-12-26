@@ -6,7 +6,6 @@
     <link rel="stylesheet" href="./styles/spike-shared.css">
 </head>
 <body>
-    
     <div class="left-column">
         <div class="emoji-block" id="emoji-block">
         </div>
@@ -45,7 +44,13 @@
     <script>
         const shared = window.SpikeShared || {};
         const { renderers = {}, snippetData = {}, colorUtils = {} } =
-            (typeof shared.bootstrapPage === 'function' ? shared.bootstrapPage() : shared);
+            (typeof shared.bootstrapPage === 'function'
+                ? shared.bootstrapPage({
+                    dropdownId: 'training-camp-dropdown',
+                    toggleDropdownFnName: 'toggleTrainingCampDropdown',
+                    closeDropdownFnName: 'closeTrainingCampDropdown'
+                })
+                : shared);
 
         if ((typeof shared.bootstrapPage !== 'function') && (!shared.renderers || !shared.snippetData)) {
             console.error('SpikeShared not loaded correctly. Check ./scripts/spike-shared.js');
@@ -172,200 +177,6 @@
     </script>
 </body>
 </html>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 

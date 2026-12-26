@@ -19,7 +19,17 @@
         <div class="menu-brand">Spike Editor</div>
         <div class="menu-links">
             <a href="/Spike-Editor/index.html">Home</a>
-            <a href="/Spike-Editor/training_camp.html">Training Camp</a>
+            <div class="menu-dropdown" id="training-camp-dropdown">
+                <button class="menu-dropdown-toggle" type="button" aria-haspopup="true" aria-expanded="false" onclick="toggleTrainingCampDropdown(event)">Training Camp ▾</button>
+                <div class="menu-dropdown-menu">
+                    <a href="/Spike-Editor/training_camp.html?camp=camp1">Training Camp Robot Shuffle</a>
+                    <a href="/Spike-Editor/training_camp.html?camp=camp2">Training Camp Round the Garage</a>
+                    <a href="/Spike-Editor/training_camp.html?camp=camp3">Training Camp Hay Bale</a>
+                    <a href="/Spike-Editor/training_camp.html?camp=camp4">Training Camp Sensors</a>
+                    <a href="/Spike-Editor/training_camp.html?camp=camp5">Training Camp Maze</a>
+                    <a href="/Spike-Editor/training_camp.html?camp=camp6">Training Camp LineFollower</a>
+                </div>
+            </div>
             <a href="/Spike-Editor/challenges_library.html">Challenges</a>
             <a href="/Spike-Editor/robotics.html">Robotics</a>
             <a class="active" href="/Spike-Editor/Videos.html">Videos</a>
@@ -34,7 +44,14 @@
 
     <div id="video-grid" class="video-grid"></div>
 
+    <script src="./scripts/spike-shared.js"></script>
     <script>
+        window.SpikeShared.bootstrapPage({
+            dropdownId: 'training-camp-dropdown',
+            toggleDropdownFnName: 'toggleTrainingCampDropdown',
+            closeDropdownFnName: 'closeTrainingCampDropdown'
+        });
+
         function toggleMobileMenu() {
             document.body.classList.toggle('mobile-menu-open');
         }

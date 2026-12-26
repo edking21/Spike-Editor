@@ -992,6 +992,12 @@ color.BLUE   →  1</code></pre>
 <script src="./scripts/spike-shared.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
     <script>
+        window.SpikeShared.bootstrapPage({
+            dropdownId: 'training-camp-dropdown',
+            toggleDropdownFnName: 'toggleTrainingCampDropdown',
+            closeDropdownFnName: 'closeTrainingCampDropdown'
+        });
+
         if (window.mermaid) {
             mermaid.initialize({ startOnLoad: false, securityLevel: 'strict' });
         } else {

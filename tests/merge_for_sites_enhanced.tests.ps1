@@ -36,6 +36,10 @@ try {
 
     $indexOutput = Join-Path $testDirectory 'index.html'
     $trainingOutput = Join-Path $testDirectory 'training.html'
+    $robotShuffleOutput = Join-Path $testDirectory 'robot-shuffle.html'
+    $garageOutput = Join-Path $testDirectory 'garage.html'
+    $hayBaleOutput = Join-Path $testDirectory 'hay-bale.html'
+    $sensorsOutput = Join-Path $testDirectory 'sensors.html'
     $challengesOutput = Join-Path $testDirectory 'challenges.html'
     $roboticsOutput = Join-Path $testDirectory 'robotics.html'
     $pythonDestination = Join-Path $testDirectory 'python'
@@ -48,6 +52,10 @@ try {
     & (Join-Path $projectRoot 'utils\merge_for_sites_enhanced.ps1') `
         -IndexOutputFile $indexOutput `
         -TrainingCampOutputFile $trainingOutput `
+        -RobotShuffleOutputFile $robotShuffleOutput `
+        -GarageOutputFile $garageOutput `
+        -HayBaleOutputFile $hayBaleOutput `
+        -SensorsOutputFile $sensorsOutput `
         -ChallengesLibraryOutputFile $challengesOutput `
         -SensorsPythonOutputFile $roboticsOutput `
         -RoboticsPythonDestination $pythonDestination `
@@ -99,13 +107,34 @@ try {
     Assert-Contains $clipboardContent 'href="https://drive.google.com/file/d/12mSsC4zQpRsy7pxYQf7TFzSWgGIr1Yl6/view"'
     Assert-Contains $clipboardContent '// Shared script (from scripts/spike-shared.js)'
     Assert-Contains $clipboardContent '// Utility functions (from utils.js)'
-    Assert-Contains (Get-Content -LiteralPath $trainingOutput -Raw -Encoding UTF8) 'class="left-column"'
+    $trainingContent = Get-Content -LiteralPath $trainingOutput -Raw -Encoding UTF8
+    Assert-Contains $trainingContent 'class="left-column"'
+    if ($trainingContent.Contains('class="top-menu"')) {
+        throw 'Generated Training Camp output retained the duplicate top navigation.'
+    }
+    foreach ($lesson in @(
+        @{ Path = $robotShuffleOutput; Camp = 'camp1'; Name = 'Training Camp Robot Shuffle' },
+        @{ Path = $garageOutput; Camp = 'camp2'; Name = 'Training Camp Garage' },
+        @{ Path = $hayBaleOutput; Camp = 'camp3'; Name = 'Training Camp Hay Bale' },
+        @{ Path = $sensorsOutput; Camp = 'camp4'; Name = 'Training Camp Sensors' }
+    )) {
+        $lessonContent = Get-Content -LiteralPath $lesson.Path -Raw -Encoding UTF8
+        Assert-Contains $lessonContent "<title>$($lesson.Name)</title>"
+        Assert-Contains $lessonContent "selectTrainingCamp('$($lesson.Camp)');"
+        if ($lessonContent.Contains('class="lesson-launcher"') -or $lessonContent.Contains('id="lesson-launcher-menu"')) {
+            throw "$($lesson.Name) retained the lesson switcher."
+        }
+    }
     Assert-Contains (Get-Content -LiteralPath $challengesOutput -Raw -Encoding UTF8) 'class="left-column"'
 
     $skippedDriveDestination = Join-Path $testDirectory 'skipped-drive-files'
     & (Join-Path $projectRoot 'utils\merge_for_sites_enhanced.ps1') `
         -IndexOutputFile $indexOutput `
         -TrainingCampOutputFile $trainingOutput `
+        -RobotShuffleOutputFile $robotShuffleOutput `
+        -GarageOutputFile $garageOutput `
+        -HayBaleOutputFile $hayBaleOutput `
+        -SensorsOutputFile $sensorsOutput `
         -ChallengesLibraryOutputFile $challengesOutput `
         -SensorsPythonOutputFile $roboticsOutput `
         -RoboticsPythonDestination $skippedDriveDestination `
@@ -120,6 +149,10 @@ try {
     & (Join-Path $projectRoot 'utils\merge_for_sites_enhanced.ps1') `
         -IndexOutputFile $indexOutput `
         -TrainingCampOutputFile $trainingOutput `
+        -RobotShuffleOutputFile $robotShuffleOutput `
+        -GarageOutputFile $garageOutput `
+        -HayBaleOutputFile $hayBaleOutput `
+        -SensorsOutputFile $sensorsOutput `
         -ChallengesLibraryOutputFile $challengesOutput `
         -SensorsPythonOutputFile $roboticsOutput `
         -RoboticsPythonDestination $pythonDestination `

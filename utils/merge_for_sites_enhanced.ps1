@@ -8,6 +8,10 @@ param(
     [string]$UtilsFile = "utils.js",
     [string]$IndexOutputFile = "index_for_copy_to_sites.html",
     [string]$TrainingCampOutputFile = "training_camp_for_copy_to_sites.html",
+    [string]$RobotShuffleOutputFile = "training_camp_robot_shuffle_for_copy_to_sites.html",
+    [string]$GarageOutputFile = "training_camp_garage_for_copy_to_sites.html",
+    [string]$HayBaleOutputFile = "training_camp_hay_bale_for_copy_to_sites.html",
+    [string]$SensorsOutputFile = "training_camp_sensors_for_copy_to_sites.html",
     [string]$ChallengesLibraryOutputFile = "challenges_library_for_copy_to_sites.html",
     [string]$SensorsPythonOutputFile = "sensor_python_for_copy_to_sites.html",
     [string]$RoboticsPythonDestination = "H:\My Drive\Robotics\2026-27\Spike Editor Python",
@@ -63,6 +67,10 @@ $ImagesDirectory = Join-Path $ProjectRoot 'images'
 $UtilsFile = Resolve-PathWithBase -PathValue $UtilsFile -BasePath $PSScriptRoot
 $IndexOutputFile = Resolve-PathWithBase -PathValue $IndexOutputFile -BasePath $PSScriptRoot
 $TrainingCampOutputFile = Resolve-PathWithBase -PathValue $TrainingCampOutputFile -BasePath $PSScriptRoot
+$RobotShuffleOutputFile = Resolve-PathWithBase -PathValue $RobotShuffleOutputFile -BasePath $PSScriptRoot
+$GarageOutputFile = Resolve-PathWithBase -PathValue $GarageOutputFile -BasePath $PSScriptRoot
+$HayBaleOutputFile = Resolve-PathWithBase -PathValue $HayBaleOutputFile -BasePath $PSScriptRoot
+$SensorsOutputFile = Resolve-PathWithBase -PathValue $SensorsOutputFile -BasePath $PSScriptRoot
 $ChallengesLibraryOutputFile = Resolve-PathWithBase -PathValue $ChallengesLibraryOutputFile -BasePath $PSScriptRoot
 $SensorsPythonOutputFile = Resolve-PathWithBase -PathValue $SensorsPythonOutputFile -BasePath $PSScriptRoot
 
@@ -118,17 +126,13 @@ function Update-PageWithUtils {
         $updated = $updated -replace '(?is)</body>', ('    <script src="./utils/utils.js"></script>' + "`n</body>")
     }
 
-    # Remove mobile/sidebar/top-menu/menu-links/menu-search markup for Google Sites output.
+    # Remove mobile/sidebar/top-menu markup for Google Sites output.
     $patternMobileSidebar = '(?is)<div\b(?=[^>]*\bclass\s*=\s*["''][^"'']*\bmobile-sidebar\b[^"'']*["''])[^>]*>.*?<\/div>\s*'
     $patternMobileOverlay = '(?is)<div\b(?=[^>]*\bclass\s*=\s*["''][^"'']*\bmobile-overlay\b[^"'']*["''])[^>]*>.*?<\/div>\s*'
     $patternTopMenu = '(?is)<div\b(?=[^>]*\bclass\s*=\s*["''][^"'']*\btop-menu\b[^"'']*["''])[^>]*>(?:(?>[^<]+)|<(?!/?div\b)|<div\b[^>]*>(?<depth>)|</div\s*>(?<-depth>))*(?(depth)(?!))</div\s*>\s*'
-    $patternMenuLinks = '(?is)<div\b(?=[^>]*\bclass\s*=\s*["''][^"'']*\bmenu-links\b[^"'']*["''])[^>]*>.*?<\/div>\s*'
-    $patternMenuSearchButton = '(?is)<button\b(?=[^>]*\bclass\s*=\s*["''][^"'']*\bmenu-search\b[^"'']*["''])[^>]*>.*?<\/button>\s*'
     $updated = $updated -replace $patternMobileSidebar, ''
     $updated = $updated -replace $patternMobileOverlay, ''
     $updated = $updated -replace $patternTopMenu, ''
-    $updated = $updated -replace $patternMenuLinks, ''
-    $updated = $updated -replace $patternMenuSearchButton, ''
 
     # Home-only vertical normalization for Google Sites copy.
     if ([System.IO.Path]::GetFileName($OutputFile) -ieq 'index_for_copy_to_sites.html') {
@@ -138,6 +142,24 @@ function Update-PageWithUtils {
     }
 
     $updated | Set-Content $OutputFile -Encoding UTF8
+}
+
+function New-TrainingCampLessonOutput {
+    param(
+        [string]$InputFile,
+        [string]$OutputFile,
+        [string]$CampKey,
+        [string]$Title,
+        [string]$UtilsReplacement
+    )
+
+    Update-PageWithUtils -InputFile $InputFile -OutputFile $OutputFile -UtilsReplacement $UtilsReplacement
+    $content = Get-Content $OutputFile -Raw -Encoding UTF8
+    $content = $content -replace '(?is)<button\b[^>]*\bclass\s*=\s*["''][^"'']*\blesson-launcher\b[^"'']*["''][^>]*>.*?</button>\s*', ''
+    $content = $content -replace '(?is)<div\b(?=[^>]*\bid\s*=\s*["'']lesson-launcher-menu["''])[^>]*>.*?</div>\s*', ''
+    $content = $content -replace '(?is)<title>.*?</title>', "<title>$Title</title>"
+    $content = $content -replace "const requestedCamp = new URLSearchParams\(window\.location\.search\)\.get\('camp'\);\s*selectTrainingCamp\(trainingCampEmojiButtons\[requestedCamp\] \? requestedCamp : 'camp1'\);", "selectTrainingCamp('$CampKey');"
+    $content | Set-Content $OutputFile -Encoding UTF8
 }
 
 function New-OutputDirectories {
@@ -381,7 +403,7 @@ foreach ($file in $filesToCheck) {
 }
 
 # Ensure output directories exist
-$outputFiles = @($IndexOutputFile, $TrainingCampOutputFile, $ChallengesLibraryOutputFile)
+$outputFiles = @($IndexOutputFile, $TrainingCampOutputFile, $RobotShuffleOutputFile, $GarageOutputFile, $HayBaleOutputFile, $SensorsOutputFile, $ChallengesLibraryOutputFile)
 if (-not $SkipSensorsPython) {
     $outputFiles += $SensorsPythonOutputFile
 }
@@ -406,6 +428,22 @@ try {
     $trainingCampInputFile = Get-PreferredInputFile -SourceFile $TrainingCampFile -OutputFile $TrainingCampOutputFile
     Update-PageWithUtils -InputFile $trainingCampInputFile -OutputFile $TrainingCampOutputFile -UtilsReplacement $utilsReplacement
     Write-Host "    ✓ Created $(Split-Path $TrainingCampOutputFile -Leaf)" -ForegroundColor Green
+
+    Write-Host "  → Training Camp Robot Shuffle" -ForegroundColor Cyan
+    New-TrainingCampLessonOutput -InputFile $TrainingCampFile -OutputFile $RobotShuffleOutputFile -CampKey 'camp1' -Title 'Training Camp Robot Shuffle' -UtilsReplacement $utilsReplacement
+    Write-Host "    ✓ Created $(Split-Path $RobotShuffleOutputFile -Leaf)" -ForegroundColor Green
+
+    Write-Host "  → Training Camp Garage" -ForegroundColor Cyan
+    New-TrainingCampLessonOutput -InputFile $TrainingCampFile -OutputFile $GarageOutputFile -CampKey 'camp2' -Title 'Training Camp Garage' -UtilsReplacement $utilsReplacement
+    Write-Host "    ✓ Created $(Split-Path $GarageOutputFile -Leaf)" -ForegroundColor Green
+
+    Write-Host "  → Training Camp Hay Bale" -ForegroundColor Cyan
+    New-TrainingCampLessonOutput -InputFile $TrainingCampFile -OutputFile $HayBaleOutputFile -CampKey 'camp3' -Title 'Training Camp Hay Bale' -UtilsReplacement $utilsReplacement
+    Write-Host "    ✓ Created $(Split-Path $HayBaleOutputFile -Leaf)" -ForegroundColor Green
+
+    Write-Host "  → Training Camp Sensors" -ForegroundColor Cyan
+    New-TrainingCampLessonOutput -InputFile $TrainingCampFile -OutputFile $SensorsOutputFile -CampKey 'camp4' -Title 'Training Camp Sensors' -UtilsReplacement $utilsReplacement
+    Write-Host "    ✓ Created $(Split-Path $SensorsOutputFile -Leaf)" -ForegroundColor Green
     
     # Process challenges_library.html
     Write-Host "  → challenges_library.html" -ForegroundColor Cyan
@@ -426,6 +464,14 @@ try {
     Write-Host "    Size: $([math]::Round((Get-Item $IndexOutputFile).Length / 1KB, 2)) KB" -ForegroundColor Gray
     Write-Host "  • $TrainingCampOutputFile" -ForegroundColor Cyan
     Write-Host "    Size: $([math]::Round((Get-Item $TrainingCampOutputFile).Length / 1KB, 2)) KB" -ForegroundColor Gray
+    Write-Host "  • $RobotShuffleOutputFile" -ForegroundColor Cyan
+    Write-Host "    Size: $([math]::Round((Get-Item $RobotShuffleOutputFile).Length / 1KB, 2)) KB" -ForegroundColor Gray
+    Write-Host "  • $GarageOutputFile" -ForegroundColor Cyan
+    Write-Host "    Size: $([math]::Round((Get-Item $GarageOutputFile).Length / 1KB, 2)) KB" -ForegroundColor Gray
+    Write-Host "  • $HayBaleOutputFile" -ForegroundColor Cyan
+    Write-Host "    Size: $([math]::Round((Get-Item $HayBaleOutputFile).Length / 1KB, 2)) KB" -ForegroundColor Gray
+    Write-Host "  • $SensorsOutputFile" -ForegroundColor Cyan
+    Write-Host "    Size: $([math]::Round((Get-Item $SensorsOutputFile).Length / 1KB, 2)) KB" -ForegroundColor Gray
     Write-Host "  • $ChallengesLibraryOutputFile" -ForegroundColor Cyan
     Write-Host "    Size: $([math]::Round((Get-Item $ChallengesLibraryOutputFile).Length / 1KB, 2)) KB" -ForegroundColor Gray
     if (-not $SkipSensorsPython) {
@@ -443,7 +489,7 @@ try {
     $cssContent = $cssContent -replace '(?is)(\.left-column\s*\{[^}]*?\btop:\s*)50px(\s*;)', '${1}0px${2}'
     $jsContent = Get-Content $ScriptsFile -Raw -Encoding UTF8
     
-    $allOutputFiles = @($IndexOutputFile, $TrainingCampOutputFile, $ChallengesLibraryOutputFile)
+    $allOutputFiles = @($IndexOutputFile, $TrainingCampOutputFile, $RobotShuffleOutputFile, $GarageOutputFile, $HayBaleOutputFile, $SensorsOutputFile, $ChallengesLibraryOutputFile)
     if (-not $SkipSensorsPython) {
         $allOutputFiles += $SensorsPythonOutputFile
     }
@@ -489,11 +535,19 @@ try {
         Write-Host "  3. Challenges Library" -ForegroundColor Cyan
         if (-not $SkipSensorsPython) {
             Write-Host "  4. Robotics projects (also copy Robotics Python files and voice recording video)" -ForegroundColor Cyan
-            Write-Host "  5. Skip" -ForegroundColor Cyan
-            $maxChoice = '5'
+            Write-Host "  5. Training Camp Robot Shuffle" -ForegroundColor Cyan
+            Write-Host "  6. Training Camp Garage" -ForegroundColor Cyan
+            Write-Host "  7. Training Camp Hay Bale" -ForegroundColor Cyan
+            Write-Host "  8. Training Camp Sensors" -ForegroundColor Cyan
+            Write-Host "  9. Skip" -ForegroundColor Cyan
+            $maxChoice = '9'
         } else {
-            Write-Host "  4. Skip" -ForegroundColor Cyan
-            $maxChoice = '4'
+            Write-Host "  4. Training Camp Robot Shuffle" -ForegroundColor Cyan
+            Write-Host "  5. Training Camp Garage" -ForegroundColor Cyan
+            Write-Host "  6. Training Camp Hay Bale" -ForegroundColor Cyan
+            Write-Host "  7. Training Camp Sensors" -ForegroundColor Cyan
+            Write-Host "  8. Skip" -ForegroundColor Cyan
+            $maxChoice = '8'
         }
         
         $clipboardChoice = (Read-Host "  Enter choice (1-$maxChoice)").Trim()
@@ -518,6 +572,49 @@ try {
                 if (-not $SkipSensorsPython) {
                     Get-Content $SensorsPythonOutputFile -Raw -Encoding UTF8 | Set-Clipboard
                     Write-Host "`n✓ $(Split-Path $SensorsPythonOutputFile -Leaf) copied to clipboard!" -ForegroundColor Green
+                    Write-Host "  Ready to paste into Google Sites" -ForegroundColor Green
+                } else {
+                    Get-Content $RobotShuffleOutputFile -Raw -Encoding UTF8 | Set-Clipboard
+                    Write-Host "`n✓ $(Split-Path $RobotShuffleOutputFile -Leaf) copied to clipboard!" -ForegroundColor Green
+                    Write-Host "  Ready to paste into Google Sites" -ForegroundColor Green
+                }
+            }
+            '5' {
+                if (-not $SkipSensorsPython) {
+                    Get-Content $RobotShuffleOutputFile -Raw -Encoding UTF8 | Set-Clipboard
+                    Write-Host "`n✓ $(Split-Path $RobotShuffleOutputFile -Leaf) copied to clipboard!" -ForegroundColor Green
+                } else {
+                    Get-Content $GarageOutputFile -Raw -Encoding UTF8 | Set-Clipboard
+                    Write-Host "`n✓ $(Split-Path $GarageOutputFile -Leaf) copied to clipboard!" -ForegroundColor Green
+                }
+                Write-Host "  Ready to paste into Google Sites" -ForegroundColor Green
+            }
+            '6' {
+                if (-not $SkipSensorsPython) {
+                    Get-Content $GarageOutputFile -Raw -Encoding UTF8 | Set-Clipboard
+                    Write-Host "`n✓ $(Split-Path $GarageOutputFile -Leaf) copied to clipboard!" -ForegroundColor Green
+                    Write-Host "  Ready to paste into Google Sites" -ForegroundColor Green
+                } else {
+                    Get-Content $HayBaleOutputFile -Raw -Encoding UTF8 | Set-Clipboard
+                    Write-Host "`n✓ $(Split-Path $HayBaleOutputFile -Leaf) copied to clipboard!" -ForegroundColor Green
+                    Write-Host "  Ready to paste into Google Sites" -ForegroundColor Green
+                }
+            }
+            '7' {
+                if (-not $SkipSensorsPython) {
+                    Get-Content $HayBaleOutputFile -Raw -Encoding UTF8 | Set-Clipboard
+                    Write-Host "`n✓ $(Split-Path $HayBaleOutputFile -Leaf) copied to clipboard!" -ForegroundColor Green
+                    Write-Host "  Ready to paste into Google Sites" -ForegroundColor Green
+                } else {
+                    Get-Content $SensorsOutputFile -Raw -Encoding UTF8 | Set-Clipboard
+                    Write-Host "`n✓ $(Split-Path $SensorsOutputFile -Leaf) copied to clipboard!" -ForegroundColor Green
+                    Write-Host "  Ready to paste into Google Sites" -ForegroundColor Green
+                }
+            }
+            '8' {
+                if (-not $SkipSensorsPython) {
+                    Get-Content $SensorsOutputFile -Raw -Encoding UTF8 | Set-Clipboard
+                    Write-Host "`n✓ $(Split-Path $SensorsOutputFile -Leaf) copied to clipboard!" -ForegroundColor Green
                     Write-Host "  Ready to paste into Google Sites" -ForegroundColor Green
                 } else {
                     Write-Host "`n✓ Skipped clipboard copy." -ForegroundColor Gray

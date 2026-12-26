@@ -171,6 +171,18 @@
             global[closeDropdownFnName] = () => ui.closeDropdown(dropdownId);
         }
 
+        if (dropdownId) {
+            document.addEventListener('click', (event) => {
+                const dropdown = document.getElementById(dropdownId);
+                if (dropdown && !dropdown.contains(event.target)) {
+                    ui.closeDropdown(dropdownId);
+                }
+            });
+            document.addEventListener('keydown', (event) => {
+                if (event.key === 'Escape') ui.closeDropdown(dropdownId);
+            });
+        }
+
         return { ui, renderers, snippetData, colorUtils };
     }
 

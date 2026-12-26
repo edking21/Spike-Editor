@@ -195,6 +195,7 @@ body {
     background-color: #f5f5f5;
     border-right: 1px solid #ccc;
     box-sizing: border-box;
+    overflow: hidden;
 }
 
 .emoji-block {
@@ -204,7 +205,7 @@ body {
     gap: 6px;
     padding-top: 12px;
     height: 100%;
-    overflow-y: auto;
+    overflow: hidden;
     width: 100%;
 }
 
@@ -213,14 +214,16 @@ body {
 }
 
 .training-camp-snippet-column .lesson-launcher {
-    --launcher-left: calc(80px + 12px);
+    --launcher-left: calc(80px + 24px);
     position: fixed;
     left: var(--launcher-left);
-    right: 12px;
+    right: auto;
     bottom: max(0px, env(safe-area-inset-bottom));
-    max-width: 460px;
-    min-height: 38px;
-    height: clamp(38px, 7vh, 56px);
+    width: 460px;
+    max-width: none;
+    box-sizing: border-box;
+    min-height: 44px;
+    height: 44px;
     border: none;
     border-radius: 0;
     background: #f5f7fb;
@@ -246,11 +249,13 @@ body {
     display: none;
     position: fixed;
     top: auto;
-    left: calc(80px + 12px);
-    right: 12px;
-    bottom: calc(max(0px, env(safe-area-inset-bottom)) + clamp(38px, 7vh, 56px) + 2px);
-    min-width: 260px;
-    max-width: 420px;
+    left: calc(80px + 24px);
+    right: auto;
+    width: 420px;
+    bottom: calc(max(0px, env(safe-area-inset-bottom)) + 44px + 2px);
+    min-width: 0;
+    max-width: none;
+    box-sizing: border-box;
     padding: 2px 0;
     max-height: calc(100vh - 120px);
     max-height: calc(100dvh - 120px);
@@ -260,32 +265,6 @@ body {
 
 .lesson-launcher-menu.open {
     display: block;
-}
-
-@media (max-width: 900px) {
-    .training-camp-snippet-column .lesson-launcher {
-        --launcher-left: 12px;
-        right: 12px;
-    }
-
-    .lesson-launcher-menu {
-        left: 12px;
-        right: 12px;
-        min-width: 0;
-        max-width: none;
-    }
-}
-
-@media (max-height: 520px) {
-    .training-camp-snippet-column .lesson-launcher {
-        min-height: 34px;
-        height: 34px;
-        padding: 0 10px;
-    }
-
-    .lesson-launcher-menu {
-        bottom: calc(max(0px, env(safe-area-inset-bottom)) + 36px + 2px);
-    }
 }
 
 .lesson-launcher-icon {
@@ -308,13 +287,16 @@ body {
 }
 
 #snippet-content {
-    padding-bottom: clamp(46px, 9vh, 72px);
+    padding-bottom: 58px;
 }
 
 .emoji-container {
     display: flex;
+    flex: 0 0 62px;
     flex-direction: column;
     align-items: center;
+    width: 80px;
+    height: 62px;
 }
 
 .emoji-container button {

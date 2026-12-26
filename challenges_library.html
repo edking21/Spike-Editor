@@ -19,7 +19,17 @@
         <div class="menu-brand">Spike Editor</div>
         <div class="menu-links">
             <a href="/Spike-Editor/index.html">Home</a>
-            <a href="/Spike-Editor/training_camp.html">Training Camp</a>
+            <div class="menu-dropdown" id="training-camp-dropdown">
+                <button class="menu-dropdown-toggle" type="button" aria-haspopup="true" aria-expanded="false" onclick="toggleTrainingCampDropdown(event)">Training Camp ▾</button>
+                <div class="menu-dropdown-menu">
+                    <a href="/Spike-Editor/training_camp.html?camp=camp1">Training Camp Robot Shuffle</a>
+                    <a href="/Spike-Editor/training_camp.html?camp=camp2">Training Camp Round the Garage</a>
+                    <a href="/Spike-Editor/training_camp.html?camp=camp3">Training Camp Hay Bale</a>
+                    <a href="/Spike-Editor/training_camp.html?camp=camp4">Training Camp Sensors</a>
+                    <a href="/Spike-Editor/training_camp.html?camp=camp5">Training Camp Maze</a>
+                    <a href="/Spike-Editor/training_camp.html?camp=camp6">Training Camp LineFollower</a>
+                </div>
+            </div>
             <a class="active" href="/Spike-Editor/challenges_library.html">Challenges</a>
             <a href="/Spike-Editor/robotics.html">Robotics</a>
             <a href="/Spike-Editor/Videos.html">Videos</a>
@@ -65,7 +75,13 @@
     <script>
         const shared = window.SpikeShared || {};
         const { renderers = {}, snippetData = {}, colorUtils = {} } =
-            (typeof shared.bootstrapPage === 'function' ? shared.bootstrapPage() : shared);
+            (typeof shared.bootstrapPage === 'function'
+                ? shared.bootstrapPage({
+                    dropdownId: 'training-camp-dropdown',
+                    toggleDropdownFnName: 'toggleTrainingCampDropdown',
+                    closeDropdownFnName: 'closeTrainingCampDropdown'
+                })
+                : shared);
 
         if ((typeof shared.bootstrapPage !== 'function') && (!shared.renderers || !shared.snippetData)) {
             console.error('SpikeShared not loaded correctly. Check ./scripts/spike-shared.js');
