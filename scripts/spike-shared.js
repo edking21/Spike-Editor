@@ -1046,60 +1046,7 @@ sys.exit()
             colorClass: 'events-color',
             snippets: [
                 {
-                    id: 'event2',
-                    buttonText: 'When program starts',
-                    emoji: '',
-                    color: '#FFD700',
-                    textPython: `
-
-########################################################################
-# 🤖 Main 
-########################################################################
-async def main():
-
-    # Connect two motors together so they work as a team
-    motor_pair.pair(motor_pair.PAIR_1, port.C, port.D)
-
-    # <Paste your code here>
-`
-                },
-                {
-                    id: 'event3',
-                    buttonText: 'When closer than 10 cm',
-                    emoji: ICON_DISTANCE_SENSOR,
-                    color: '#FFD700',
-                    textPython: `
-    # When closer than
-    while not is_near()`
-                },
-                {
-                    id: 'event5',
-                    buttonText: 'When left button pressed',
-                    emoji: ICON_FORCE_SENSOR,
-                    color: '#FFD700',
-                    textPython: `
-    while True:
-        if button.pressed(button.LEFT):
-            await when_left_button_pressed_lower_and_raise_the_arm()
-            break
-        sleep_ms(50)
-`
-                },
-                {
-                    id: 'event6',
-                    buttonText: 'When right button pressed',
-                    emoji: ICON_FORCE_SENSOR,
-                    color: '#FFD700',
-                    textPython: `
-    while True:
-        if button.pressed(button.RIGHT):
-            await when_right_button_pressed_detect_blue_line()
-            break
-        sleep_ms(50)
-`
-                },
-                {
-                    id: 'event8',
+                    id: 'event1',
                     buttonText: 'When color is blue',
                     emoji: ICON_COLOR_SENSOR,
                     color: '#FFD700',
@@ -1109,7 +1056,57 @@ async def main():
 `
                 },
                 {
-                    id: 'event9',
+                    id: 'event2',
+                    buttonText: 'When color is green',
+                    emoji: ICON_COLOR_SENSOR,
+                    color: '#FFD700',
+                    textPython: `async def when_color_is_green():
+    while True:
+        await runloop.until(lambda: color_sensor.color(COLOR_PORT) == color.GREEN)
+`
+                },
+                {
+                    id: 'event3',
+                    buttonText: 'When color is yellow',
+                    emoji: ICON_COLOR_SENSOR,
+                    color: '#FFD700',
+                    textPython: `async def when_color_is_yellow():
+    while True:
+        await runloop.until(lambda: color_sensor.color(COLOR_PORT) == color.YELLOW)
+`
+                },
+                {
+                    id: 'event4',
+                    buttonText: 'When color is black',
+                    emoji: ICON_COLOR_SENSOR,
+                    color: '#FFD700',
+                    textPython: `async def when_color_is_black():
+    while True:
+        await runloop.until(lambda: color_sensor.color(COLOR_PORT) == color.BLACK)
+`
+                },
+                {
+                    id: 'event5',
+                    buttonText: 'When pressed',
+                    emoji: ICON_FORCE_SENSOR,
+                    color: '#FFD700',
+                    textPython: `
+    while True:
+        if force_sensor.pressed(FORCE_PORT):
+            pass # <delete this line and add your code here>
+`
+                },
+                {
+                    id: 'event6',
+                    buttonText: 'When closer than',
+                    emoji: ICON_DISTANCE_SENSOR,
+                    color: '#FFD700',
+                    textPython: `
+    # When closer than
+    while not is_near()`
+                },
+                {
+                    id: 'event7',
                     buttonText: 'Runloop.run',
                     emoji: ICON_COLOR_SENSOR,
                     color: '#FFD700',
