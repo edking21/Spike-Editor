@@ -350,17 +350,23 @@ function Restore-OriginalOutputFiles {
 function Inline-RoboticsCopyFiles {
     param(
         [string]$OutputFile,
-        [string]$RoboticsDirectory
+        [string]$RoboticsDirectory,
+        [string]$PythonDirectory
     )
 
     $content = Get-Content -LiteralPath $OutputFile -Raw -Encoding UTF8
-    foreach ($file in Get-ChildItem -LiteralPath $RoboticsDirectory -File -Recurse -Filter '*.py') {
-        $relativePath = './Robotics/' + $file.FullName.Substring($RoboticsDirectory.Length).TrimStart('\', '/').Replace('\', '/')
-        $encodedPath = $relativePath.Replace(' ', '%20')
-        $base64 = [Convert]::ToBase64String([System.IO.File]::ReadAllBytes($file.FullName))
-        foreach ($path in @($relativePath, $encodedPath) | Select-Object -Unique) {
-            $attribute = 'data-copy-file="' + $path + '"'
-            $content = $content.Replace($attribute, $attribute + ' data-copy-source="' + $base64 + '"')
+    foreach ($source in @(
+        @{ Directory = $RoboticsDirectory; UrlPrefix = './Robotics/' },
+        @{ Directory = $PythonDirectory; UrlPrefix = './Python/' }
+    )) {
+        foreach ($file in Get-ChildItem -LiteralPath $source.Directory -File -Recurse -Filter '*.py') {
+            $relativePath = $source.UrlPrefix + $file.FullName.Substring($source.Directory.Length).TrimStart('\', '/').Replace('\', '/')
+            $encodedPath = $relativePath.Replace(' ', '%20')
+            $base64 = [Convert]::ToBase64String([System.IO.File]::ReadAllBytes($file.FullName))
+            foreach ($path in @($relativePath, $encodedPath) | Select-Object -Unique) {
+                $attribute = 'data-copy-file="' + $path + '"'
+                $content = $content.Replace($attribute, $attribute + ' data-copy-source="' + $base64 + '"')
+            }
         }
     }
 
@@ -525,7 +531,7 @@ try {
     if (-not $SkipSensorsPython) {
         Inline-FigureImagesInOutput -OutputFile $SensorsPythonOutputFile -ImagesDirectory (Join-Path $ProjectRoot 'Robotics\Line Follower') -UrlPrefix './Robotics/Line Follower/'
         try {
-            Inline-RoboticsCopyFiles -OutputFile $SensorsPythonOutputFile -RoboticsDirectory (Join-Path $ProjectRoot 'Robotics')
+            Inline-RoboticsCopyFiles -OutputFile $SensorsPythonOutputFile -RoboticsDirectory (Join-Path $ProjectRoot 'Robotics') -PythonDirectory (Join-Path $ProjectRoot 'Python')
             Inline-RoboticsMarkdownFiles -OutputFile $SensorsPythonOutputFile -RoboticsDirectory (Join-Path $ProjectRoot 'Robotics')
         } catch {
             Restore-OriginalOutputFiles -OriginalFiles $originalOutputContent

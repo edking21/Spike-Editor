@@ -54,10 +54,11 @@ try {
             throw "Clipboard output does not include the embedded source for $name."
         }
     }
-    foreach ($id in @('16HE-nq8R79b2enuRpKlmqbJ9Yvk6-9nw',
-                       '12mSsC4zQpRsy7pxYQf7TFzSWgGIr1Yl6')) {
-        if (-not $clipboard.Contains("href=`"https://drive.google.com/file/d/$id/view`"")) {
-            throw "Clipboard output is missing Drive file $id."
+    foreach ($pythonFile in @('maze_runner_asyncronous.py', 'maze_runner_if_elif.py')) {
+        $copyButton = [regex]::Escape("data-copy-file=`"./Python/$pythonFile`"") +
+            '\s+data-copy-source="[^"]+"'
+        if (-not [regex]::IsMatch($clipboard, $copyButton)) {
+            throw "Clipboard output does not include the embedded source for $pythonFile."
         }
     }
     $requirementFiles = @(

@@ -893,7 +893,7 @@ async def line_follower_bang_bang():
     motor_pair.stop(motor_pair.PAIR_1)
 
 
-run(main())
+runloop.run(main())
 sys.exit()
 `;
     }
@@ -1200,7 +1200,7 @@ async def main():
                 {
                     id: 'sensor1',
                     section: 'Condition Sensors',
-                    buttonText: 'is blue (condition)',
+                    buttonText: 'is blue condition',
                     emoji: '🧿',
                     color: '#87CEEB',
                     textPython: `       is_blue)
@@ -1209,7 +1209,7 @@ async def main():
                 {
                     id: 'sensor2',
                     section: 'Condition Sensors',
-                    buttonText: 'is pressed (condition)',
+                    buttonText: 'is pressed condition',
                     emoji: '🧿',
                     color: '#87CEEB',
                     textPython: `       is_pressed)
@@ -1218,7 +1218,7 @@ async def main():
                 {
                     id: 'sensor3',
                     section: 'Condition Sensors',
-                    buttonText: 'is near (condition)',
+                    buttonText: 'is near condition',
                     emoji: '🧿',
                     color: '#87CEEB',
                     textPython: `       is_near) 
@@ -1227,7 +1227,7 @@ async def main():
                 {
                     id: 'sensor3a',
                     section: 'Condition Sensors',
-                    buttonText: 'is near (condition) lambda',
+                    buttonText: 'is near condition lambda',
                     emoji: '🧿',
                     color: '#87CEEB',
                     textPython: `       lambda: (is_near(10 * INCHES_TO_MILLIMETERS))) # is closer than 10 inches

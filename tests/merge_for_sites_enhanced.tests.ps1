@@ -23,7 +23,7 @@ function Assert-Contains {
 try {
     $projectRoot = Join-Path $testDirectory 'project'
     New-Item -ItemType Directory -Path $projectRoot | Out-Null
-    foreach ($path in @('index.html', 'training_camp.html', 'challenges_library.html', 'robotics.html', 'styles', 'scripts', 'images', 'Robotics')) {
+    foreach ($path in @('index.html', 'training_camp.html', 'challenges_library.html', 'robotics.html', 'styles', 'scripts', 'images', 'Robotics', 'Python')) {
         Copy-Item -LiteralPath (Join-Path $sourceRoot $path) -Destination $projectRoot -Recurse
     }
     $utilsDirectory = Join-Path $projectRoot 'utils'
@@ -99,6 +99,8 @@ try {
     $diamondImage = [Convert]::ToBase64String([System.IO.File]::ReadAllBytes((Join-Path $projectRoot 'Robotics\Line Follower\double_diamond.png')))
     Assert-Contains $clipboardContent "src=`"data:image/png;base64,$diamondImage`""
     Assert-Contains $output 'src="./Robotics/Line%20Follower/double_diamond.png"'
+    $mazeCode = [Convert]::ToBase64String([System.IO.File]::ReadAllBytes((Join-Path $projectRoot 'Python\maze_runner_asyncronous.py')))
+    Assert-Contains $clipboardContent "data-copy-file=`"./Python/maze_runner_asyncronous.py`" data-copy-source=`"$mazeCode`""
     $diamondCode = [Convert]::ToBase64String([System.IO.File]::ReadAllBytes((Join-Path $projectRoot 'Robotics\Line Follower\pid_double_diamond.py')))
     $copyButton = "data-copy-file=`"./Robotics/Line%20Follower/pid_double_diamond.py`" data-copy-source=`"$diamondCode`""
     if ([regex]::Matches($clipboardContent, [regex]::Escape($copyButton)).Count -ne 2) {
@@ -107,8 +109,11 @@ try {
     if ($output.Contains('data-copy-source=')) {
         throw 'Python source should only be inlined in the clipboard embed.'
     }
-    Assert-Contains $clipboardContent 'href="https://drive.google.com/file/d/16HE-nq8R79b2enuRpKlmqbJ9Yvk6-9nw/view"'
-    Assert-Contains $clipboardContent 'href="https://drive.google.com/file/d/12mSsC4zQpRsy7pxYQf7TFzSWgGIr1Yl6/view"'
+    Assert-Contains $clipboardContent 'data-copy-file="./Python/maze_runner_asyncronous.py"'
+    Assert-Contains $clipboardContent '📋 Copy maze_runner_asyncronous.py'
+    $mazeIfElifCode = [Convert]::ToBase64String([System.IO.File]::ReadAllBytes((Join-Path $projectRoot 'Python\maze_runner_if_elif.py')))
+    Assert-Contains $clipboardContent "data-copy-file=`"./Python/maze_runner_if_elif.py`" data-copy-source=`"$mazeIfElifCode`""
+    Assert-Contains $clipboardContent '📋 Copy maze_runner_if_elif.py'
     Assert-Contains $clipboardContent '// Shared script (from scripts/spike-shared.js)'
     Assert-Contains $clipboardContent '// Utility functions (from utils.js)'
     $trainingContent = Get-Content -LiteralPath $trainingOutput -Raw -Encoding UTF8
