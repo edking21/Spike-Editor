@@ -100,7 +100,7 @@
         ];
 
         const trainingCampSnippetSelections = {
-            camp1: {
+            camp1: {  // robot shuffle
                 combined: {
                     [CAMP1_COMBINED_ID]: {
                         colorClass: 'movement-color',
@@ -113,7 +113,7 @@
                     12: ['gettingstarted1']
                 }
             },
-            camp2: {
+            camp2: {  // round the garage
                 combined: {
                     [CAMP2_COMBINED_ID]: {
                         colorClass: 'movement-color',
@@ -128,7 +128,7 @@
                     12: ['gettingstarted2']
                 }
             },
-            camp3: {
+            camp3: {  // hay bale
                 combined: {
                     [CAMP3_COMBINED_ID]: {
                         colorClass: 'movement-color',
@@ -144,7 +144,7 @@
                     12: ['gettingstarted3']
                 }
             },
-            camp4: {    // sensors 
+            camp4: {  // sensors 
                 combined: {
                     [CAMP4_COMBINED_ID]: {
                         colorClass: 'movement-color',
@@ -164,7 +164,7 @@
                     12: ['gettingstarted4']
                 }
             },
-            camp5: {    // maze runner
+            camp5: {  // maze runner
                 combined: {
                     [CAMP5_COMBINED_ID]: {
                         colorClass: 'movement-color',
@@ -176,13 +176,13 @@
                 },
                 groups: {
                     3: ['light1', 'light2', 'light3', 'light4'],
-                    5: ['event9', 'event8'],
+                    5: ['event1', 'event2', 'event3', 'event4', 'event5', 'event6', 'event7'],
                     37: ['sensor1', 'sensor2', 'sensor3', 'sensor3a'],
                     7: ['sensor0', 'sensor4', 'sensor4a', 'sensor5', 'sensor6'],
                     12: ['gettingstarted5']
                 }
             },
-            camp6: {    // line follower
+            camp6: {  // line follower
                 combined: {
                     [CAMP6_COMBINED_ID]: {
                         colorClass: 'movement-color',
@@ -203,33 +203,33 @@
         };
 
         const trainingCampEmojiButtons = {
-            camp1: (typeof colorUtils.getEmojiButtons === 'function')
+            camp1: (typeof colorUtils.getEmojiButtons === 'function') // robot shuffle
                 ? colorUtils.getEmojiButtons([CAMP1_COMBINED_ID, 3, 6, 30, 12], {
                     [CAMP1_COMBINED_ID]: { label: 'Movement', bubbleLabel: 'Camp1 snippets', className: 'pink-circle' }
                 })
                 : [],
-            camp2: (typeof colorUtils.getEmojiButtons === 'function')
+            camp2: (typeof colorUtils.getEmojiButtons === 'function') // round the garage
                 ? colorUtils.getEmojiButtons([CAMP2_COMBINED_ID, 3, 31, 12], {
                     [CAMP2_COMBINED_ID]: { label: 'Movement', bubbleLabel: 'Camp2 snippets', className: 'pink-circle' }
                 })
                 : [],
-            camp3: (typeof colorUtils.getEmojiButtons === 'function')
+            camp3: (typeof colorUtils.getEmojiButtons === 'function')   // hay bale
                 ? colorUtils.getEmojiButtons([CAMP3_COMBINED_ID, 2, 3, 6, 32, 12], {
                     [CAMP3_COMBINED_ID]: { label: 'Motors', bubbleLabel: 'Camp3 snippets', className: 'blue-circle' }
                 })
                 : [],
-            camp4: (typeof colorUtils.getEmojiButtons === 'function')
+            camp4: (typeof colorUtils.getEmojiButtons === 'function') // sensors 
                 ? colorUtils.getEmojiButtons([CAMP4_COMBINED_ID, 3, 6, 37, 7, 33, 12], {
                     [CAMP4_COMBINED_ID]: { label: 'Movement', bubbleLabel: 'Camp4 snippets', className: 'pink-circle' }
                 })
                 : [],
-            camp5: (typeof colorUtils.getEmojiButtons === 'function')
+            camp5: (typeof colorUtils.getEmojiButtons === 'function') // maze runner
                 ? colorUtils.getEmojiButtons([CAMP5_COMBINED_ID, 3, 5, 6, 37, 7, 35, 12], {
                     [CAMP5_COMBINED_ID]: { label: 'Movement', bubbleLabel: 'Camp5 snippets', className: 'pink-circle' }
                 })
                 : [],
-            camp6: (typeof colorUtils.getEmojiButtons === 'function')
-                ? colorUtils.getEmojiButtons([CAMP6_COMBINED_ID, 3, 5, 6, 37, 7, 36, 12], {
+            camp6: (typeof colorUtils.getEmojiButtons === 'function') // line follower
+                ? colorUtils.getEmojiButtons([CAMP6_COMBINED_ID, 3, 6, 37, 7, 36, 12], {
                     [CAMP6_COMBINED_ID]: { label: 'Movement', bubbleLabel: 'Camp6 snippets', className: 'pink-circle' }
                 })
                 : [],

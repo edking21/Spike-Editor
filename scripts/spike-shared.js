@@ -1090,7 +1090,7 @@ sys.exit()
                     buttonText: 'When pressed',
                     emoji: ICON_FORCE_SENSOR,
                     color: '#FFD700',
-                    textPython: `
+                    textPython: `async def when_pressed():
     while True:
         if force_sensor.pressed(FORCE_PORT):
             pass # <delete this line and add your code here>
@@ -1101,16 +1101,17 @@ sys.exit()
                     buttonText: 'When closer than',
                     emoji: ICON_DISTANCE_SENSOR,
                     color: '#FFD700',
-                    textPython: `
-    # When closer than
-    while not is_near()`
+                    textPython: `async def when_closer_than():
+    while not is_near():
+        pass # <delete this line and add your code here>
+`
                 },
                 {
                     id: 'event7',
                     buttonText: 'Runloop.run',
                     emoji: ICON_COLOR_SENSOR,
                     color: '#FFD700',
-                    textPython: `    runloop.run(when_color_is_black(), when_color_is_blue(), when_color_is_green())
+                    textPython: `    runloop.run(when_closer_than(), when_color_is_blue(), when_color_is_green())
 `
                 },
             ]
