@@ -1137,7 +1137,7 @@ sys.exit()
                     textPython: `
     # Repeat 10 times
     for i in range(10):
-         # <your code here>
+         pass
 `
                 },
                 {
@@ -1148,6 +1148,7 @@ sys.exit()
                     textPython: `
     # Forever
     while True:
+        pass
 `
                 },
                 {
@@ -1156,20 +1157,54 @@ sys.exit()
                     emoji: '',
                     color: '#DAA520',
                     textPython: `
-        if # <your condition or function here>
-`
-                },
-                {
-                    id: 'control4a',
-                    buttonText: `elif    ${ICON_HEX} then`,
-                    emoji: '',
-                    color: '#DAA520',
-                    textPython: `
-    elif # <your condition or function here>
+    if is_near():
+        pass 
 `
                 },
                 {
                     id: 'control5',
+                    buttonText: `if    ${ICON_HEX} then else`,
+                    emoji: '',
+                    color: '#DAA520',
+                    textPython: `
+    if is_near():
+        pass 
+    else:
+        pass
+`
+                },
+                {
+                    id: 'control6',
+                    buttonText: `if    ${ICON_HEX} then elif else`,
+                    emoji: '',
+                    color: '#DAA520',
+                    textPython: `
+    if is_near():
+        pass 
+    elif is_near():
+        pass
+    else:
+        pass
+`
+                },
+                {
+                    id: 'control7',
+                    buttonText: `if    ${ICON_HEX} complex`,
+                    emoji: '',
+                    color: '#DAA520',
+                    textPython: `
+    if is_near():
+        pass 
+    elif is_near():
+        if is_near():
+            pass
+        pass
+    else:
+        pass
+`
+                },
+                {
+                    id: 'control8',
                     buttonText: `wait until    ${ICON_HEX} `,
                     emoji: '',
                     color: '#DAA520',
@@ -1180,7 +1215,7 @@ sys.exit()
 `
                 },
                 {
-                    id: 'control6',
+                    id: 'control9',
                     buttonText: `repeat until    ${ICON_HEX} `,
                     emoji: '',
                     color: '#DAA520',
