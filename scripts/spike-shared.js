@@ -1803,7 +1803,7 @@ except SystemExit:
                 },
             ]
         },
-        36: {   // linefollower
+        36: {   // line follower
             colorClass: 'challenge-color',
             snippets: [
                 {
@@ -1870,6 +1870,18 @@ except SystemExit:
                 },
             ]
         },
+        37: {   // line counter
+            snippets: [
+                {
+                    id: 'linecounter1',
+                    buttonText: 'Line Counter Description',
+                    emoji: `🧿`,
+                    textPython: `
+    # Line counter snippet code goes here
+`
+                }
+            ]
+        }
     };
 
     global.SpikeShared = { ui, renderers, snippetData, bootstrapPage, colorUtils };
