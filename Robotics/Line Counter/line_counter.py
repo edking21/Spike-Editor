@@ -77,7 +77,7 @@ async def show_counts():
 async def main():
     motor_pair.pair(DRIVE_PAIR, port.C, port.D)
 
-    # Adjust steering and velocity until the 
+    # TODO: Adjust steering and velocity until the 
     #   Driving Base follows the 75 cm circle.
     motor_pair.move(DRIVE_PAIR, -11, velocity=300)
 
