@@ -207,7 +207,8 @@
             34: { label: 'Figures ', className: 'purple-circle', bubbleLabel: 'Purple Figures bubble' },
             35: { label: 'More Maze', className: 'orange-circle', bubbleLabel: 'Orange Maze bubble' },
             36: { label: 'More Follower', className: 'orange-circle', bubbleLabel: 'Orange Follower bubble' },
-            37: { label: 'Condition Sensors', className: 'light-blue-circle', bubbleLabel: 'Light Blue Condition Sensors bubble' }
+            37: { label: 'Condition Sensors', className: 'light-blue-circle', bubbleLabel: 'Light Blue Condition Sensors bubble' },
+            38: { label: 'More Counter', className: 'orange-circle', bubbleLabel: 'Orange Line Counter bubble' }
         },
         getEmojiButton(groupId, overrides = {}) {
             const base = this.emojiByGroupId[groupId] || {};
@@ -435,7 +436,8 @@
                 { key: 'round', label: 'Round the Garage', match: ['round', 'round the'] },
                 { key: 'robot', label: 'Robot Shuffle', match: ['robot', 'robot shuffle'] },
                 { key: 'figure', label: 'Figures', match: ['figure', 'figures'] },
-                { key: 'follower', label: 'Follower', match: ['follower', 'line follower'] }
+                { key: 'follower', label: 'Follower', match: ['follower', 'line follower'] },
+                { key: 'morecounter', label: 'More Counter', match: ['more counter', 'morecounter'] }
             ];
 
             function resolveSection(snippet) {
@@ -471,6 +473,7 @@
                 if (idCompact.startsWith('moresensors')) return sectionRules.find(r => r.key === 'moresensors');
                 if (idCompact.startsWith('gettingstarted')) return sectionRules.find(r => r.key === 'gettingstarted');
                 if (idCompact.startsWith('morefollower')) return sectionRules.find(r => r.key === 'morefollower');
+                if (idCompact.startsWith('morecounter')) return sectionRules.find(r => r.key === 'morecounter');
 
                 // fallback text match
                 return sectionRules.find(rule =>
@@ -1462,7 +1465,14 @@ await motor_pair.move_for_degrees(motor_pair.PAIR_1, 10 * 360, 180)`
                     emoji: '🧿',
                     color: '#CC0000',
                     textPython: buildGettingStartedPython('LineFollower')
-                }
+                },
+                {
+                    id: 'gettingstarted7',
+                    buttonText: 'Training Camp LineCounter Getting Started',
+                    emoji: '🧿',
+                    color: '#CC0000',
+                    textPython: buildGettingStartedPython('LineCounter')
+                },
             ]
         },
         30: {   // robot shuffle
@@ -1870,7 +1880,7 @@ except SystemExit:
                 },
             ]
         },
-        37: {   // line counter
+        38: {   // line counter
             snippets: [
                 {
                     id: 'linecounter1',

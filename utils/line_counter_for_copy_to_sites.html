@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Training Camp Line Counter</title>
+    <link rel="stylesheet" href="./styles/spike-shared.css">
+    <style>
+        .sensor-blocks-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .lesson-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px;
+            background: linear-gradient(135deg, #87CEEB 0%, #4169E1 100%);
+            border-radius: 10px;
+            color: white;
+        }
+        
+        .lesson-header h1 {
+            margin: 0;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .lesson-header p {
+            margin: 5px 0;
+            font-size: 1.1em;
+        }
+        
+        .learning-objectives {
+            background: #f0f8ff;
+            border-left: 4px solid #4169E1;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .learning-objectives h2 {
+            color: #4169E1;
+            margin-top: 0;
+        }
+        
+        .learning-objectives ul {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+        
+        .learning-objectives li {
+            margin: 8px 0;
+            font-size: 1.05em;
+        }
+        
+        .phases-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .phase-card {
+            background: white;
+            border: 2px solid #87CEEB;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(65, 105, 225, 0.2);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .phase-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 12px rgba(65, 105, 225, 0.3);
+        }
+        
+        .phase-number {
+            display: inline-block;
+            background: #4169E1;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .phase-card h3 {
+            color: #4169E1;
+            margin: 10px 0;
+            font-size: 1.3em;
+        }
+        
+        .sensor-icon {
+            font-size: 2.5em;
+            margin: 10px 0;
+        }
+        
+        .phase-card p {
+            margin: 10px 0;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .flowchart-card {
+            grid-column: 1 / -1;
+            justify-self: center;
+            width: 100%;
+            max-width: 900px;
+            min-width: 0;
+            box-sizing: border-box;
+        }
+
+        .flowchart-card .mermaid {
+            max-width: 100%;
+            overflow-x: auto;
+        }
+        
+        .code-block {
+            background: #f5f5f5;
+            border-left: 3px solid #4169E1;
+            padding: 12px;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            overflow-x: auto;
+            border-radius: 3px;
+        }
+        
+        .assembly-guide {
+            background: #fff8dc;
+            border-left: 4px solid #FFD700;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .assembly-guide h2 {
+            color: #CC8800;
+            margin-top: 0;
+        }
+        
+        .assembly-guide ol {
+            padding-left: 20px;
+        }
+        
+        .assembly-guide li {
+            margin: 10px 0;
+            font-size: 1.05em;
+        }
+        
+        .teacher-tips {
+            background: #f0fff0;
+            border-left: 4px solid #32CD32;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .teacher-tips h2 {
+            color: #228B22;
+            margin-top: 0;
+        }
+        
+        .teacher-tips p {
+            margin: 10px 0;
+            line-height: 1.6;
+        }
+        
+        .code-download {
+            text-align: center;
+            margin: 30px 0;
+        }
+        
+        .download-button {
+            background: #4169E1;
+            color: white;
+            padding: 15px 30px;
+            font-size: 1.1em;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 10px;
+            transition: background 0.2s;
+        }
+
+        .code-download .download-button {
+            display: inline-block;
+        }
+        
+        .voice-help {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .voice-help-button {
+            position: relative;
+            display: inline-block;
+            max-width: 320px;
+            width: 100%;
+            padding: 0;
+            border: 3px solid #4169E1;
+            border-radius: 10px;
+            overflow: hidden;
+            background: #4169E1;
+            color: white;
+            text-decoration: none;
+            font-size: 1.1em;
+            font-weight: bold;
+        }
+
+        .requirements-panel {
+            margin-top: 16px;
+            padding: 18px 20px;
+            border: 2px solid #87CEEB;
+            border-radius: 8px;
+            background: #f0f8ff;
+            text-align: left;
+        }
+
+        .requirements-panel ol {
+            padding-left: 24px;
+            list-style: decimal;
+        }
+
+        .requirements-panel li {
+            margin-bottom: 12px;
+        }
+
+        .requirements-panel li::marker {
+            color: #DAA520;
+            font-weight: bold;
+        }
+
+        .voice-help-button img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        .voice-help-play {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 80px;
+            height: 80px;
+            margin: -52px 0 0 -40px;
+            border-radius: 50%;
+            background: rgba(220, 20, 60, 0.9);
+        }
+
+        .voice-help-play::after {
+            content: "";
+            position: absolute;
+            top: 22px;
+            left: 31px;
+            border-style: solid;
+            border-width: 18px 0 18px 30px;
+            border-color: transparent transparent transparent white;
+        }
+
+        .voice-help-label {
+            display: block;
+            padding: 12px;
+        }
+
+        .voice-help-button:hover,
+        .voice-help-button:focus-visible {
+            background: #2f54c4;
+            border-color: #2f54c4;
+        }
+
+        .code-comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 20px 0;
+            align-items: start;
+        }
+        
+        .comparison-section {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .comparison-title {
+            font-size: 1.1em;
+            font-weight: bold;
+            color: #4169E1;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        
+        .code-block-wrapper {
+            flex: 1;
+        }
+        
+        .word-blocks-image {
+            max-width: 100%;
+            height: auto;
+            border: 2px solid #87CEEB;
+            border-radius: 5px;
+            object-fit: contain;
+            display: block;
+        }
+        
+        @media (max-width: 1024px) {
+            .phases-container {
+                grid-template-columns: minmax(0, 1fr);
+            }
+        }
+        
+        @media (max-width: 800px) {
+            .code-comparison {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+        }
+        
+        .download-button:hover {
+            background: #1e3a8a;
+        }
+        
+        .sensor-legend {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .legend-item {
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #4169E1;
+        }
+        
+        .legend-item .icon {
+            font-size: 1.5em;
+            margin-right: 10px;
+        }
+        
+        .legend-item h4 {
+            margin: 5px 0;
+            color: #4169E1;
+        }
+        
+        .legend-item p {
+            margin: 5px 0;
+            font-size: 0.95em;
+            color: #666;
+        }
+        
+        .success-example {
+            background: #f0fff0;
+            border: 2px dashed #32CD32;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+        }
+        
+        .success-example strong {
+            color: #228B22;
+        }
+
+        .project-picker {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 12px;
+            max-width: 1200px;
+            margin: 24px auto;
+            padding: 0 20px;
+        }
+
+        .project-button {
+            min-height: 52px;
+            padding: 12px 16px;
+            border: 2px solid #4169E1;
+            border-radius: 8px;
+            background: white;
+            color: #2447a8;
+            font: inherit;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .project-button:hover,
+        .project-button[aria-pressed="true"] {
+            background: #4169E1;
+            color: white;
+        }
+
+        .project-content[hidden] {
+            display: none;
+        }
+
+        .maze-content,
+        .project-placeholder {
+            max-width: 1200px;
+            margin: 24px auto;
+            padding: 20px;
+        }
+
+        .maze-content h2,
+        .maze-content h3,
+        .project-placeholder h2 {
+            color: #4169E1;
+        }
+
+        .maze-reference-images {
+            margin: 20px 0;
+        }
+
+        .maze-reference-images img {
+            display: block;
+            box-sizing: border-box;
+            width: 100%;
+            height: auto;
+            border: 2px solid #87CEEB;
+            border-radius: 8px;
+        }
+
+        @media (max-width: 700px) {
+            .project-picker {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <section class="project-content" id="line-counter-project" data-project-panel="line-counter">
+        <div class="maze-content">
+            <div class="lesson-header">
+                <h1>Line Counter Challenge</h1>
+                <p>Follow a circular course, count colored lines, and display the results.</p>
+            </div>
+
+            <div class="learning-objectives">
+                <h2>📚 Learning Objectives</h2>
+                <p>By the end of this lesson, students will be able to:</p>
+                <ul>
+                    <li>Calibrate motor steering and speed to drive a circular path without the Color Sensor.</li>
+                    <li>Use the Color Sensor to distinguish blue, green, and yellow lines.</li>
+                    <li>Store and update three counters in variables while the robot is moving.</li>
+                    <li>Use the Distance Sensor to stop the Driving Base when a hand is waved within 15 cm.</li>
+                    <li>Display the color name and count on the Hub light matrix.</li>
+                </ul>
+            </div>
+
+            <div class="assembly-guide">
+                <h2>🔧 Hardware Requirements</h2>
+                <ul>
+                    <li>SPIKE Driving Base with drive motors connected to ports C and D.</li>
+                    <li>Distance Sensor connected to port B and Color Sensor connected to port F.</li>
+                    <li>A circular course with a 75 cm diameter.</li>
+                    <li>Blue, green, and yellow lines that are 20 cm wide, with at least 10 cm between neighboring lines.</li>
+                    <li>Position each colored line 5 cm inside and 15 cm outside the circular path.</li>
+                </ul>
+            </div>
+
+            <h2>Line Counter Challenge: Four Scaffold Rounds</h2>
+            <div class="phases-container">
+                <div class="phase-card">
+                    <span class="phase-number">1</span>
+                    <h3>Observe the Counting Problem</h3>
+                    <p>Run the program with <code>LINE_CLEAR_DELAY_MS = 0</code>. Keep the robot over one color strip and watch the count.</p>
+                    <p>Because the sensor repeatedly detects the same strip, the counter can increase many times. The program needs to wait until the robot has moved beyond the strip.</p>
+                    <pre class="code-block"><code>self.counts[current_color] += 1
+await runloop.sleep_ms(LINE_CLEAR_DELAY_MS)</code></pre>
+                    <p><strong>Question:</strong> Why does one line crossing need to count as one event?</p>
+                </div>
+                <div class="phase-card">
+                    <span class="phase-number">2</span>
+                    <h3>Calculate Distance per Second</h3>
+                    <p>The wheel travels 17.5 cm in one 360-degree rotation. At a velocity of 200 degrees per second, calculate how far the robot travels in one second.</p>
+                    <pre class="code-block"><code>distance_per_second_cm = (
+    WHEEL_CIRCUMFERENCE_CM * DRIVE_VELOCITY / 360
+)</code></pre>
+                    <p>At 200 degrees per second, the robot travels about <strong>9.72 cm per second</strong>.</p>
+                </div>
+                <div class="phase-card">
+                    <span class="phase-number">3</span>
+                    <h3>Calculate Seconds to Clear the Strip</h3>
+                    <p>Each color strip is 2.5 cm wide. Divide that distance by the robot's centimeters-per-second speed.</p>
+                    <pre class="code-block"><code>line_clear_delay_seconds = (
+    COLOR_STRIP_WIDTH_CM / distance_per_second_cm
+)</code></pre>
+                    <p>The result is about <strong>0.257 seconds</strong> to travel across one strip.</p>
+                </div>
+                <div class="phase-card">
+                    <span class="phase-number">4</span>
+                    <h3>Convert to Milliseconds and Test</h3>
+                    <p>MicroPython's <code>sleep_ms()</code> uses milliseconds. Multiply seconds by 1000 and round up so the robot moves completely beyond the current strip.</p>
+                    <pre class="code-block"><code>LINE_CLEAR_DELAY_MS = int(
+    line_clear_delay_seconds * 1000
+) + 1</code></pre>
+                    <p>At this velocity, use <strong>258 ms</strong>. Test the result: if the same strip is counted more than once, increase the safety margin; if the next strip is missed, decrease the delay or speed.</p>
+                </div>
+            </div>
+
+            <div class="teacher-tips">
+                <h2>👨‍🏫 Teacher Tips &amp; Vocabulary</h2>
+                <p><strong>Variable:</strong> A named value, such as <code>blue_count</code>, that stores information while the program runs.</p>
+                <p><strong>Counter:</strong> A variable that increases by one each time an event occurs.</p>
+                <p><strong>Debounce:</strong> Waiting until the robot clears the current strip prevents that single strip from being counted many times.</p>
+                <p><strong>Threshold:</strong> The 150 mm Distance Sensor limit that starts the stop and display sequence.</p>
+                <p><strong>Calibration:</strong> Test the steering and velocity on the complete circle. Small speed changes can require a different steering value.</p>
+                <div class="phases-container">
+                    <div class="phase-card">
+                        <span class="phase-number">T1</span>
+                        <h3>Tuple: Keep a Pair Together</h3>
+                        <p>A <strong>tuple</strong> is an ordered container. In this challenge, each inner tuple keeps a robot color code and its matching display name together.</p>
+                        <pre class="code-block"><code>colors = (
+    (color.BLUE, "BLUE"),
+    (color.GREEN, "GREEN"),
+    (color.YELLOW, "YELLOW"),
+)</code></pre>
+                        <p><strong>Whiteboard:</strong> Draw a row of three labeled boxes:</p>
+                        <pre class="code-block"><code>colors
+├── (color.BLUE,   "BLUE")
+├── (color.GREEN,  "GREEN")
+└── (color.YELLOW, "YELLOW")</code></pre>
+                        <p>Point to one pair and ask: “Which item does the robot use, and which item will people read?”</p>
+                        <p>The loop unpacks each pair into two variables:</p>
+                        <pre class="code-block"><code>for display_color, name in colors:
+    light.color(light.POWER, display_color)
+    light_matrix.write(name)</code></pre>
+                        <p><strong>Student rule:</strong> A tuple is useful when values belong together and should remain in a known order.</p>
+                    </div>
+                    <div class="phase-card">
+                        <span class="phase-number">D1</span>
+                        <h3>Dictionary: Find a Value by Its Key</h3>
+                        <p>A <strong>dictionary</strong> stores key/value pairs. Here, each sensor color is a key, and the number of times that color was detected is its value.</p>
+                        <pre class="code-block"><code>self.counts = {
+    color.BLUE: 0,
+    color.GREEN: 0,
+    color.YELLOW: 0,
+}</code></pre>
+                        <p><strong>Whiteboard:</strong> Draw three labeled containers with a number inside:</p>
+                        <pre class="code-block"><code>color.BLUE   →  0
+color.GREEN  →  0
+color.YELLOW →  0</code></pre>
+                        <p>When the sensor detects blue, show the blue value changing:</p>
+                        <pre class="code-block"><code>self.counts[current_color] += 1
+
+color.BLUE   →  1</code></pre>
+                        <p><code>current_color</code> acts like a dictionary key. Python finds the matching labeled container and increases the count stored inside.</p>
+                        <p><strong>Student rule:</strong> A dictionary is useful when a key should immediately find or update its matching value.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="code-download">
+                <h2>💾 Complete Python Code</h2>
+                <p>Copy the scaffolded Line Counter example. Complete TODOs 1–4 to calculate the Line Clear Delay Time.</p>
+                <button type="button" class="download-button" data-copy-file="./Robotics/Line%20Counter/line_counter_3.py">📋 Copy line_counter_3.py</button>
+                <p role="status" aria-live="polite"></p>
+                <button type="button" class="download-button" id="toggle-line-counter-requirements" data-markdown-file="./Robotics/Line%20Counter/requirements.md" data-view-label="View line counter requirements" data-hide-label="Hide line counter requirements" aria-controls="line-counter-requirements" aria-expanded="false">View line counter requirements</button>
+                <div id="line-counter-requirements" class="requirements-panel" role="region" aria-label="Line Counter requirements" hidden></div>
+            </div>
+        </div>
+    </section>
+    <script src="./utils/utils.js"></script>
+<script src="./scripts/spike-shared.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+    <script>
+        window.SpikeShared.bootstrapPage({
+            dropdownId: 'training-camp-dropdown',
+            toggleDropdownFnName: 'toggleTrainingCampDropdown',
+            closeDropdownFnName: 'closeTrainingCampDropdown'
+        });
+
+        if (window.mermaid) {
+            mermaid.initialize({ startOnLoad: false, securityLevel: 'strict' });
+        } else {
+            console.error('Mermaid did not load. The flowchart source remains available in the card.');
+        }
+
+        function closeMobileMenu() {
+            const sidebar = document.querySelector('.mobile-sidebar');
+            const overlay = document.querySelector('.mobile-overlay');
+            if (sidebar) sidebar.style.display = 'none';
+            if (overlay) overlay.style.display = 'none';
+        }
+        
+        function toggleMobileMenu() {
+            const sidebar = document.querySelector('.mobile-sidebar');
+            const overlay = document.querySelector('.mobile-overlay');
+            if (sidebar.style.display === 'none' || !sidebar.style.display) {
+                sidebar.style.display = 'block';
+                overlay.style.display = 'block';
+            } else {
+                closeMobileMenu();
+            }
+        }
+
+        function searchCurrentPage() {
+            alert('Search: Search functionality would be implemented here to search within the robotics projects.');
+        }
+
+        document.querySelectorAll('.project-button').forEach(button => {
+            button.addEventListener('click', () => {
+                const selectedProject = button.dataset.project;
+                document.querySelectorAll('.project-button').forEach(projectButton => {
+                    projectButton.setAttribute('aria-pressed', String(projectButton === button));
+                });
+                document.querySelectorAll('[data-project-panel]').forEach(panel => {
+                    panel.hidden = panel.dataset.projectPanel !== selectedProject;
+                });
+                if (selectedProject === 'line-follower' && window.mermaid) {
+                    mermaid.run({
+                        nodes: document.querySelectorAll('#line-follower-project .mermaid')
+                    }).catch(error => console.error('Unable to render the stop-and-go flowchart:', error));
+                }
+            });
+        });
+
+        document.getElementById('toggle-double-diamond').addEventListener('click', event => {
+            const image = document.getElementById('double-diamond-image');
+            image.hidden = !image.hidden;
+            event.currentTarget.setAttribute('aria-expanded', String(!image.hidden));
+            event.currentTarget.textContent = `${image.hidden ? 'Show' : 'Hide'} double_diamond.png`;
+        });
+
+        function appendMarkdownInline(parent, text) {
+            text.split('**').forEach((part, index) => {
+                if (index % 2 === 1) {
+                    const strong = document.createElement('strong');
+                    strong.textContent = part;
+                    parent.appendChild(strong);
+                } else {
+                    parent.appendChild(document.createTextNode(part));
+                }
+            });
+        }
+
+        function renderSimpleMarkdown(markdown, markdownFile) {
+            const fragment = document.createDocumentFragment();
+            let list = null;
+
+            markdown.split(/\r?\n/).forEach(line => {
+                const trimmed = line.trim();
+                const listItem = trimmed.match(/^(\d+)\.\s+(.*)$/);
+                const image = trimmed.match(/^!\[([^\]]*)\]\(([^)]+)\)$/);
+
+                if (listItem) {
+                    if (!list) {
+                        list = document.createElement('ol');
+                        fragment.appendChild(list);
+                    }
+                    const item = document.createElement('li');
+                    item.value = Number(listItem[1]);
+                    appendMarkdownInline(item, listItem[2]);
+                    list.appendChild(item);
+                } else if (image) {
+                    list = null;
+                    const picture = document.createElement('img');
+                    picture.src = new URL(image[2], new URL(
+                        markdownFile.replace('./', ''),
+                        'https://edking21.github.io/Spike-Editor/'
+                    )).href;
+                    picture.alt = image[1];
+                    picture.loading = 'lazy';
+                    picture.style.maxWidth = '100%';
+                    picture.style.height = 'auto';
+                    fragment.appendChild(picture);
+                } else if (trimmed) {
+                    list = null;
+                    const paragraph = document.createElement('p');
+                    appendMarkdownInline(paragraph, trimmed);
+                    fragment.appendChild(paragraph);
+                }
+            });
+
+            return fragment;
+        }
+
+        async function loadMarkdown(button) {
+            if (button.dataset.markdownSource) {
+                const bytes = Uint8Array.from(atob(button.dataset.markdownSource), character => character.charCodeAt(0));
+                return new TextDecoder().decode(bytes);
+            }
+
+            const markdownUrl = new URL(
+                button.dataset.markdownFile.replace('./', ''),
+                'https://edking21.github.io/Spike-Editor/'
+            );
+            const response = await fetch(markdownUrl);
+            if (!response.ok) {
+                throw new Error(`Could not load challenge requirements: HTTP ${response.status}`);
+            }
+            return response.text();
+        }
+
+        document.querySelectorAll('[data-markdown-file]').forEach(button => {
+            button.addEventListener('click', async () => {
+                const panel = document.getElementById(button.getAttribute('aria-controls'));
+
+                if (!panel.hidden) {
+                    panel.hidden = true;
+                    button.setAttribute('aria-expanded', 'false');
+                    button.textContent = button.dataset.viewLabel;
+                    return;
+                }
+
+                try {
+                    if (!panel.dataset.loaded) {
+                        const markdown = await loadMarkdown(button);
+                        panel.replaceChildren(renderSimpleMarkdown(markdown, button.dataset.markdownFile));
+                        panel.dataset.loaded = 'true';
+                    }
+                    panel.hidden = false;
+                    button.setAttribute('aria-expanded', 'true');
+                    button.textContent = button.dataset.hideLabel;
+                } catch (error) {
+                    console.error('Unable to show challenge requirements:', error);
+                    panel.textContent = 'Could not load the challenge requirements. Please try again.';
+                    delete panel.dataset.loaded;
+                    panel.hidden = false;
+                }
+            });
+        });
+
+        function fallbackCopyText(text) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.setAttribute('readonly', '');
+            textarea.style.position = 'fixed';
+            textarea.style.left = '0';
+            textarea.style.top = '0';
+            textarea.style.width = '2em';
+            textarea.style.height = '2em';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.focus({ preventScroll: true });
+            textarea.select();
+            textarea.setSelectionRange(0, textarea.value.length);
+
+            try {
+                return document.execCommand('copy');
+            } catch {
+                return false;
+            } finally {
+                textarea.remove();
+            }
+        }
+
+        async function copySourceFile(button) {
+            const status = button.closest('.code-download, .phase-card').querySelector('[role="status"]');
+            const fileName = button.dataset.copyFile.split('/').pop();
+
+            try {
+                let source;
+                if (button.dataset.copySource) {
+                    const bytes = Uint8Array.from(atob(button.dataset.copySource), character => character.charCodeAt(0));
+                    source = new TextDecoder().decode(bytes);
+                } else {
+                    const sourceUrl = new URL(
+                        button.dataset.copyFile.replace('./', ''),
+                        'https://edking21.github.io/Spike-Editor/'
+                    );
+                    const response = await fetch(sourceUrl);
+                    if (!response.ok) {
+                        throw new Error(`Could not load ${fileName}: HTTP ${response.status}`);
+                    }
+                    source = await response.text();
+                }
+
+                const copiedWithFallback = window.self !== window.top && fallbackCopyText(source);
+                if (copiedWithFallback) {
+                    status.textContent = `Copied ${fileName} to the clipboard.`;
+                    return;
+                }
+
+                if (navigator.clipboard?.writeText) {
+                    try {
+                        await navigator.clipboard.writeText(source);
+                    } catch {
+                        if (!fallbackCopyText(source)) {
+                            throw new Error('Clipboard access was denied.');
+                        }
+                    }
+                } else if (!fallbackCopyText(source)) {
+                    throw new Error('Clipboard access is unavailable.');
+                }
+
+                status.textContent = `Copied ${fileName} to the clipboard.`;
+            } catch (error) {
+                console.error('Unable to copy source file:', error);
+                status.textContent = `Could not copy ${fileName}. Please try again or check clipboard permissions.`;
+            }
+        }
+
+        document.querySelectorAll('[data-copy-file]').forEach(button => {
+            button.addEventListener('click', () => copySourceFile(button));
+        });
+    </script>
+</body>
+</html>
+
+
+

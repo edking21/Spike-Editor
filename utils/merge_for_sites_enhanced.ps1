@@ -16,6 +16,7 @@ param(
     [string]$LineFollowerOutputFile = "training_camp_line_follower_for_copy_to_sites.html",
     [string]$ChallengesLibraryOutputFile = "challenges_library_for_copy_to_sites.html",
     [string]$SensorsPythonOutputFile = "sensor_python_for_copy_to_sites.html",
+    [string]$TrainingCampLineCounterOutputFile = "training_camp_line_counter_for_copy_to_sites.html",
     [string]$RoboticsPythonDestination = "H:\My Drive\Robotics\2026-27\Spike Editor Python",
     [string]$StudentVideoDestination = "H:\My Drive\Robotics\2026-27\Videos",
     [string]$StudentAudioDestination = "H:\My Drive\Robot Assets",
@@ -77,6 +78,7 @@ $MazeOutputFile = Resolve-PathWithBase -PathValue $MazeOutputFile -BasePath $PSS
 $LineFollowerOutputFile = Resolve-PathWithBase -PathValue $LineFollowerOutputFile -BasePath $PSScriptRoot
 $ChallengesLibraryOutputFile = Resolve-PathWithBase -PathValue $ChallengesLibraryOutputFile -BasePath $PSScriptRoot
 $SensorsPythonOutputFile = Resolve-PathWithBase -PathValue $SensorsPythonOutputFile -BasePath $PSScriptRoot
+$TrainingCampLineCounterOutputFile = Resolve-PathWithBase -PathValue $TrainingCampLineCounterOutputFile -BasePath $PSScriptRoot
 
 Write-Host "╔═══════════════════════════════════════════════════════════╗" -ForegroundColor Cyan
 Write-Host "║  Spike Editor - Enhanced Google Sites Deployment Tool     ║" -ForegroundColor Cyan
@@ -413,7 +415,7 @@ foreach ($file in $filesToCheck) {
 }
 
 # Ensure output directories exist
-$outputFiles = @($IndexOutputFile, $TrainingCampOutputFile, $RobotShuffleOutputFile, $GarageOutputFile, $HayBaleOutputFile, $SensorsOutputFile, $MazeOutputFile, $LineFollowerOutputFile, $ChallengesLibraryOutputFile)
+$outputFiles = @($IndexOutputFile, $TrainingCampOutputFile, $RobotShuffleOutputFile, $GarageOutputFile, $HayBaleOutputFile, $SensorsOutputFile, $MazeOutputFile, $LineFollowerOutputFile, $TrainingCampLineCounterOutputFile, $ChallengesLibraryOutputFile)
 if (-not $SkipSensorsPython) {
     $outputFiles += $SensorsPythonOutputFile
 }
@@ -462,6 +464,10 @@ try {
     Write-Host "  → Training Camp LineFollower" -ForegroundColor Cyan
     New-TrainingCampLessonOutput -InputFile $TrainingCampFile -OutputFile $LineFollowerOutputFile -CampKey 'camp6' -Title 'Training Camp LineFollower' -UtilsReplacement $utilsReplacement
     Write-Host "    ✓ Created $(Split-Path $LineFollowerOutputFile -Leaf)" -ForegroundColor Green
+
+    Write-Host "  → Training Camp Line Counter" -ForegroundColor Cyan
+    New-TrainingCampLessonOutput -InputFile $TrainingCampFile -OutputFile $TrainingCampLineCounterOutputFile -CampKey 'camp7' -Title 'Training Camp Line Counter' -UtilsReplacement $utilsReplacement
+    Write-Host "    ✓ Created $(Split-Path $TrainingCampLineCounterOutputFile -Leaf)" -ForegroundColor Green
     
     # Process challenges_library.html
     Write-Host "  → challenges_library.html" -ForegroundColor Cyan
@@ -474,6 +480,7 @@ try {
         Write-Host "  → robotics.html" -ForegroundColor Cyan
         Update-PageWithUtils -InputFile $SensorsPythonFile -OutputFile $SensorsPythonOutputFile -UtilsReplacement $utilsReplacement
         Write-Host "    ✓ Created $(Split-Path $SensorsPythonOutputFile -Leaf)" -ForegroundColor Green
+
     }
     
     # Display file information
@@ -494,6 +501,8 @@ try {
     Write-Host "    Size: $([math]::Round((Get-Item $MazeOutputFile).Length / 1KB, 2)) KB" -ForegroundColor Gray
     Write-Host "  • $LineFollowerOutputFile" -ForegroundColor Cyan
     Write-Host "    Size: $([math]::Round((Get-Item $LineFollowerOutputFile).Length / 1KB, 2)) KB" -ForegroundColor Gray
+    Write-Host "  • $TrainingCampLineCounterOutputFile" -ForegroundColor Cyan
+    Write-Host "    Size: $([math]::Round((Get-Item $TrainingCampLineCounterOutputFile).Length / 1KB, 2)) KB" -ForegroundColor Gray
     Write-Host "  • $ChallengesLibraryOutputFile" -ForegroundColor Cyan
     Write-Host "    Size: $([math]::Round((Get-Item $ChallengesLibraryOutputFile).Length / 1KB, 2)) KB" -ForegroundColor Gray
     if (-not $SkipSensorsPython) {
@@ -511,7 +520,7 @@ try {
     $cssContent = $cssContent -replace '(?is)(\.left-column\s*\{[^}]*?\btop:\s*)50px(\s*;)', '${1}0px${2}'
     $jsContent = Get-Content $ScriptsFile -Raw -Encoding UTF8
     
-    $allOutputFiles = @($IndexOutputFile, $TrainingCampOutputFile, $RobotShuffleOutputFile, $GarageOutputFile, $HayBaleOutputFile, $SensorsOutputFile, $MazeOutputFile, $LineFollowerOutputFile, $ChallengesLibraryOutputFile)
+    $allOutputFiles = @($IndexOutputFile, $TrainingCampOutputFile, $RobotShuffleOutputFile, $GarageOutputFile, $HayBaleOutputFile, $SensorsOutputFile, $MazeOutputFile, $LineFollowerOutputFile, $TrainingCampLineCounterOutputFile, $ChallengesLibraryOutputFile)
     if (-not $SkipSensorsPython) {
         $allOutputFiles += $SensorsPythonOutputFile
     }
@@ -529,18 +538,20 @@ try {
     }
 
     if (-not $SkipSensorsPython) {
-        Inline-FigureImagesInOutput -OutputFile $SensorsPythonOutputFile -ImagesDirectory (Join-Path $ProjectRoot 'Robotics\Line Follower') -UrlPrefix './Robotics/Line Follower/'
-        try {
-            Inline-RoboticsCopyFiles -OutputFile $SensorsPythonOutputFile -RoboticsDirectory (Join-Path $ProjectRoot 'Robotics') -PythonDirectory (Join-Path $ProjectRoot 'Python')
-            Inline-RoboticsMarkdownFiles -OutputFile $SensorsPythonOutputFile -RoboticsDirectory (Join-Path $ProjectRoot 'Robotics')
-        } catch {
-            Restore-OriginalOutputFiles -OriginalFiles $originalOutputContent
-            throw
+        foreach ($roboticsOutput in @($SensorsPythonOutputFile)) {
+            Inline-FigureImagesInOutput -OutputFile $roboticsOutput -ImagesDirectory (Join-Path $ProjectRoot 'Robotics\Line Follower') -UrlPrefix './Robotics/Line Follower/'
+            try {
+                Inline-RoboticsCopyFiles -OutputFile $roboticsOutput -RoboticsDirectory (Join-Path $ProjectRoot 'Robotics') -PythonDirectory (Join-Path $ProjectRoot 'Python')
+                Inline-RoboticsMarkdownFiles -OutputFile $roboticsOutput -RoboticsDirectory (Join-Path $ProjectRoot 'Robotics')
+            } catch {
+                Restore-OriginalOutputFiles -OriginalFiles $originalOutputContent
+                throw
+            }
+            $roboticsContent = Get-Content $roboticsOutput -Raw -Encoding UTF8
+            $roboticsContent = $roboticsContent.Replace('href="./Python/', 'href="https://edking21.github.io/Spike-Editor/Python/')
+            $roboticsContent = $roboticsContent.Replace('href="./Robotics/', 'href="https://edking21.github.io/Spike-Editor/Robotics/')
+            $roboticsContent | Set-Content $roboticsOutput -Encoding UTF8
         }
-        $roboticsContent = Get-Content $SensorsPythonOutputFile -Raw -Encoding UTF8
-        $roboticsContent = $roboticsContent.Replace('href="./Python/', 'href="https://edking21.github.io/Spike-Editor/Python/')
-        $roboticsContent = $roboticsContent.Replace('href="./Robotics/', 'href="https://edking21.github.io/Spike-Editor/Robotics/')
-        $roboticsContent | Set-Content $SensorsPythonOutputFile -Encoding UTF8
     }
     
     if (-not $SkipDriveCopies) {
@@ -562,9 +573,10 @@ try {
             Write-Host "  7. Training Camp Hay Bale" -ForegroundColor Cyan
             Write-Host "  8. Training Camp Sensors" -ForegroundColor Cyan
             Write-Host "  9. Training Camp Maze" -ForegroundColor Cyan
-            Write-Host "  10. Training Camp LineFollower" -ForegroundColor Cyan
-            Write-Host "  11. Skip" -ForegroundColor Cyan
-            $maxChoice = '11'
+            Write-Host "  10. Training Camp Line Follower" -ForegroundColor Cyan
+            Write-Host "  11. Training Camp Line Counter" -ForegroundColor Cyan
+            Write-Host "  12. Skip" -ForegroundColor Cyan
+            $maxChoice = '12'
         } else {
             Write-Host "  4. Training Camp Robot Shuffle" -ForegroundColor Cyan
             Write-Host "  5. Training Camp Garage" -ForegroundColor Cyan
@@ -667,6 +679,11 @@ try {
                 } else {
                     Write-Host "`n✓ Skipped clipboard copy." -ForegroundColor Gray
                 }
+            }
+            '11' {
+                Get-Content $TrainingCampLineCounterOutputFile -Raw -Encoding UTF8 | Set-Clipboard
+                Write-Host "`n✓ $(Split-Path $TrainingCampLineCounterOutputFile -Leaf) copied to clipboard!" -ForegroundColor Green
+                Write-Host "  Ready to paste into Google Sites" -ForegroundColor Green
             }
             default {
                 Write-Host "`n✓ Skipped clipboard copy." -ForegroundColor Gray

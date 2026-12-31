@@ -146,7 +146,7 @@
             { key: 'camp4', label: 'Training Camp Sensors' },
             { key: 'camp5', label: 'Training Camp Maze' },
             { key: 'camp6', label: 'Training Camp LineFollower' },
-            { key: 'camp7', label: 'Training Camp Line Counter' }
+            { key: 'camp7', label: 'Training Camp LineCounter' }
         ];
 
         const trainingCampSnippetSelections = {
@@ -264,7 +264,7 @@
                 groups: {
                     3: ['light1', 'light2', 'light3', 'light4'],
                     5: ['event9', 'event8'],
-                    37: ['sensor1', 'sensor2', 'sensor3', 'sensor3a'],
+                    38: ['linecounter1'],
                     7: ['sensor0', 'sensor4', 'sensor4a', 'sensor5', 'sensor6'],
                     12: ['gettingstarted7']
                 }
@@ -303,7 +303,7 @@
                 })
                 : [],
             camp7: (typeof colorUtils.getEmojiButtons === 'function') // line counter
-                ? colorUtils.getEmojiButtons([CAMP7_COMBINED_ID, 3, 6, 37, 7, 12], {
+                ? colorUtils.getEmojiButtons([CAMP7_COMBINED_ID, 3, 6, 38, 7, 12], {
                     [CAMP7_COMBINED_ID]: { label: 'Movement', bubbleLabel: 'Camp7 snippets', className: 'pink-circle' }
                 })
                 : [],   

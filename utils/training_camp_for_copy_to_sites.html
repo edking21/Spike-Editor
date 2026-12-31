@@ -102,6 +102,7 @@
         const CAMP4_COMBINED_ID = 4001;
         const CAMP5_COMBINED_ID = 5001;
         const CAMP6_COMBINED_ID = 6001;
+        const CAMP7_COMBINED_ID = 7001;
 
 
         const trainingCampOptions = [
@@ -110,7 +111,8 @@
             { key: 'camp3', label: 'Training Camp Hay Bale' },
             { key: 'camp4', label: 'Training Camp Sensors' },
             { key: 'camp5', label: 'Training Camp Maze' },
-            { key: 'camp6', label: 'Training Camp LineFollower' }
+            { key: 'camp6', label: 'Training Camp LineFollower' },
+            { key: 'camp7', label: 'Training Camp LineCounter' }
         ];
 
         const trainingCampSnippetSelections = {
@@ -215,6 +217,24 @@
                     12: ['gettingstarted6']
                 }
             },
+            camp7: {  // line counter
+                combined: {
+                    [CAMP7_COMBINED_ID]: {
+                        colorClass: 'movement-color',
+                        groups: [2],
+                        snippetIdsByGroup: {
+                            12: ['gettingstarted7'],
+                        }
+                    }
+                },
+                groups: {
+                    3: ['light1', 'light2', 'light3', 'light4'],
+                    5: ['event9', 'event8'],
+                    38: ['linecounter1'],
+                    7: ['sensor0', 'sensor4', 'sensor4a', 'sensor5', 'sensor6'],
+                    12: ['gettingstarted7']
+                }
+            },
         };
 
         const trainingCampEmojiButtons = {
@@ -246,6 +266,11 @@
             camp6: (typeof colorUtils.getEmojiButtons === 'function') // line follower
                 ? colorUtils.getEmojiButtons([CAMP6_COMBINED_ID, 3, 6, 37, 7, 36, 12], {
                     [CAMP6_COMBINED_ID]: { label: 'Movement', bubbleLabel: 'Camp6 snippets', className: 'pink-circle' }
+                })
+                : [],
+            camp7: (typeof colorUtils.getEmojiButtons === 'function') // line counter
+                ? colorUtils.getEmojiButtons([CAMP7_COMBINED_ID, 3, 6, 38, 7, 12], {
+                    [CAMP7_COMBINED_ID]: { label: 'Movement', bubbleLabel: 'Camp7 snippets', className: 'pink-circle' }
                 })
                 : [],
         };
@@ -381,6 +406,28 @@
     </script>
 </body>
 </html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

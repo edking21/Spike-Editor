@@ -44,6 +44,7 @@ try {
     $lineFollowerOutput = Join-Path $testDirectory 'line-follower.html'
     $challengesOutput = Join-Path $testDirectory 'challenges.html'
     $roboticsOutput = Join-Path $testDirectory 'robotics.html'
+    $trainingCampLineCounterOutput = Join-Path $testDirectory 'training-camp-line-counter.html'
     $pythonDestination = Join-Path $testDirectory 'python'
     $studentVideoDestination = Join-Path $testDirectory 'student-video'
     $studentAudioDestination = Join-Path $testDirectory 'student-audio'
@@ -62,6 +63,7 @@ try {
         -LineFollowerOutputFile $lineFollowerOutput `
         -ChallengesLibraryOutputFile $challengesOutput `
         -SensorsPythonOutputFile $roboticsOutput `
+        -TrainingCampLineCounterOutputFile $trainingCampLineCounterOutput `
         -RoboticsPythonDestination $pythonDestination `
         -StudentVideoDestination $studentVideoDestination `
         -StudentAudioDestination $studentAudioDestination
@@ -127,7 +129,8 @@ try {
         @{ Path = $hayBaleOutput; Camp = 'camp3'; Name = 'Training Camp Hay Bale' },
         @{ Path = $sensorsOutput; Camp = 'camp4'; Name = 'Training Camp Sensors' },
         @{ Path = $mazeOutput; Camp = 'camp5'; Name = 'Training Camp Maze' },
-        @{ Path = $lineFollowerOutput; Camp = 'camp6'; Name = 'Training Camp LineFollower' }
+        @{ Path = $lineFollowerOutput; Camp = 'camp6'; Name = 'Training Camp LineFollower' },
+        @{ Path = $trainingCampLineCounterOutput; Camp = 'camp7'; Name = 'Training Camp Line Counter' }
     )) {
         $lessonContent = Get-Content -LiteralPath $lesson.Path -Raw -Encoding UTF8
         Assert-Contains $lessonContent "<title>$($lesson.Name)</title>"
@@ -150,6 +153,7 @@ try {
         -LineFollowerOutputFile $lineFollowerOutput `
         -ChallengesLibraryOutputFile $challengesOutput `
         -SensorsPythonOutputFile $roboticsOutput `
+        -TrainingCampLineCounterOutputFile $trainingCampLineCounterOutput `
         -RoboticsPythonDestination $skippedDriveDestination `
         -StudentVideoDestination $skippedDriveDestination `
         -StudentAudioDestination $skippedDriveDestination `
@@ -170,6 +174,7 @@ try {
         -LineFollowerOutputFile $lineFollowerOutput `
         -ChallengesLibraryOutputFile $challengesOutput `
         -SensorsPythonOutputFile $roboticsOutput `
+        -TrainingCampLineCounterOutputFile $trainingCampLineCounterOutput `
         -RoboticsPythonDestination $pythonDestination `
         -StudentVideoDestination $studentVideoDestination `
         -StudentAudioDestination $studentAudioDestination

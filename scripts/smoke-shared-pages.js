@@ -94,9 +94,19 @@ function main() {
 
     assert(bootstrapResult.renderers, 'renderers missing from bootstrap result');
     assert(bootstrapResult.snippetData, 'snippetData missing from bootstrap result');
+    const expectedGettingStartedLabels = [
+        'Training Camp Robot Shuffle Getting Started',
+        'Training Camp Round the Garage Getting Started',
+        'Training Camp Hay Bale Getting Started',
+        'Training Camp Sensors Getting Started',
+        'Training Camp Maze Runner Getting Started',
+        'Training Camp LineFollower Getting Started',
+        'Training Camp LineCounter Getting Started'
+    ];
     assert(
-        bootstrapResult.snippetData[12]?.snippets?.length === 5,
-        'Getting Started must contain five snippets'
+        bootstrapResult.snippetData[12]?.snippets?.map(snippet => snippet.buttonText).join('|') ===
+            expectedGettingStartedLabels.join('|'),
+        'Getting Started must contain all seven Training Camp snippets'
     );
     assert(
         bootstrapResult.colorUtils.getEmojiButton(37).label === 'Condition Sensors',
@@ -108,7 +118,7 @@ function main() {
     );
     assert(
         bootstrapResult.snippetData[37]?.snippets?.map(snippet => snippet.buttonText).join('|') ===
-            'is blue (condition)|is pressed (condition)|is near (condition)|is near (condition) lambda',
+            'is blue condition|is pressed condition|is near condition|is near condition lambda',
         'Condition Sensors must contain the condition snippets'
     );
     assert(
@@ -131,11 +141,8 @@ function main() {
         ['Training Camp', trainingHtml],
         ['Training Camp copy-to-sites', trainingCopyToSitesHtml]
     ]) {
-        const camp4Start = html.indexOf('camp4: {    // sensors');
-        const camp5Start = html.indexOf('camp5: {    // maze runner', camp4Start);
-        const camp4Config = camp4Start >= 0 && camp5Start >= 0
-            ? html.slice(camp4Start, camp5Start)
-            : '';
+        const camp4Match = html.match(/camp4:\s*\{[\s\S]*?(?=\n\s*camp5:\s*\{)/);
+        const camp4Config = camp4Match?.[0] || '';
         assert(
             camp4Config.includes("37: ['sensor1', 'sensor2', 'sensor3', 'sensor3a']"),
             `${label} must show condition snippets in Condition Sensors`
@@ -159,13 +166,18 @@ function main() {
     runScript(trainingInlineScript, windowObj, 'training inline script');
     runScript(classLibraryInlineScript, windowObj, 'class library inline script');
 
+    assert(
+        /<script\s+src="\.\/scripts\/spike-shared\.js"><\/script>/i.test(copyToSitesHtml),
+        'Copy-to-sites page must load spike-shared.js'
+    );
     const copyWindow = createMockWindow();
-    runScript(copyToSitesInlineScripts[0], copyWindow, 'copy-to-sites shared script');
+    runScript(sharedJs, copyWindow, 'copy-to-sites shared script');
+    runScript(copyToSitesInlineScripts.at(-1), copyWindow, 'copy-to-sites page script');
     const copyToSitesSnippets = copyWindow.SpikeShared?.snippetData?.[12]?.snippets || [];
     const canonicalGettingStartedSnippets = bootstrapResult.snippetData[12].snippets;
     assert(
         copyToSitesSnippets.length === canonicalGettingStartedSnippets.length,
-        'Copy-to-sites Getting Started must contain the same five snippets'
+        'Copy-to-sites Getting Started must contain the same seven snippets'
     );
     canonicalGettingStartedSnippets.forEach((snippet, index) => {
         assert(
@@ -195,15 +207,15 @@ function main() {
     indexApi.refreshSnippets(37);
     assert(
         displayedSnippets.map(snippet => snippet.buttonText).join('|') ===
-            'is blue (condition)|is pressed (condition)|is near (condition)|is near (condition) lambda',
+            'is blue condition|is pressed condition|is near condition|is near condition lambda',
         'Selecting Condition Sensors must render its condition buttons'
     );
     displayedSnippets.length = 0;
     indexApi.refreshSnippets(12);
-    assert(displayedSnippets.length === 5, 'Selecting Getting Started must render five buttons');
     assert(
-        displayedSnippets[4]?.buttonText === 'Getting Started Home',
-        'The fifth Getting Started button must be Getting Started Home'
+        displayedSnippets.map(snippet => snippet.buttonText).join('|') ===
+            expectedGettingStartedLabels.join('|'),
+        'Selecting Getting Started must render all seven Training Camp buttons'
     );
 
     console.log('Smoke test passed: shared bootstrap + index/training/class scripts are valid.');
