@@ -9,7 +9,7 @@ async def main():
 
     # TODO: Set the target light, speed, and kp for the robot
     # Each robot is different, so these values may need to be adjusted accordingly.
-    # target_light: color sensor reading when over the line between dark and light.
+    # target_light: color sensor reflected-light reading when over the line between dark and light.
     # speed:        how fast the robot moves.
     #               affects how quickly the robot responds to deviations from the line.
     # kp:           proportional gain for steering correction.
