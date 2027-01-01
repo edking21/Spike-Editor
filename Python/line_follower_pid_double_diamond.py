@@ -6,7 +6,7 @@ async def main():
 
     normal_speed = int(0.3 * 1100)
     slow_speed = int(0.2 * 1100)
-    robot = LineFollow(target_light=70, speed=normal_speed, kp=6.5)
+    robot = LineFollow(target_light=49, speed=normal_speed, kp=4.6)
 
     for i in range(300): # number of times to repeat the loop
         if is_near(100): # is the stanchion within 10 cm

@@ -4,14 +4,17 @@
 #########################################################################
 async def main():
 
-    # TODO: Set the target light, speed, and PID gain for the robot
-    #       Each robot is different, so these values may need to be adjusted accordingly.
-    #       target_light is the desired light intensity for line following.
-    #       speed is how fast the robot moves.
-    #       kp is the proportional gain for steering correction.
+    # TODO: Set the target light, speed, and kp for the robot
+    # Each robot is different, so these values may need to be adjusted accordingly.
+    # target_light: color sensor reading when over the line between dark and light.
+    # speed:        how fast the robot moves.
+    #               affects how quickly the robot responds to deviations from the line.
+    # kp:           proportional gain for steering correction.
+    #               increase kp to respond faster to deviations from the line.
     robot = LineFollow(target_light=49, speed=int(0.3 * 1100), kp=4.2)
 
-    # TODO: Repeat the following loop until the robot returns to its starting position or completes its task.
+    # TODO: Repeat the following loop until the robot returns to its withing 5 cm 
+    #       of the starting position 
     for ctr in range(300): # number of times to repeat the loop
 
         # TODO: Set this millimeter threshold so the robot stops when the
@@ -19,20 +22,21 @@ async def main():
         if is_near(0):
             await robot.stop_motors()
             while True:
-                # TODO: Fix this condition so the button is checked only after
-                #       the stanchion is no longer within 10 cm.
+
+                # TODO: Fix this wait condition so the button is checked only
+                #       after the stanchion is no longer within 10 cm.
                 await runloop.until(lambda: is_near(0))
                 await runloop.until(lambda: bool(button.pressed(button.LEFT)))
                 runloop.sleep_ms(1000)
-                # TODO: Fix this loop control so a left-button press exits
-                #       this wait loop and lets the robot resume line following.
-                # hint: continue will not stop the loop
-                continue
-            continue
 
-        # TODO: Set this millimeter threshold so the robot changes speed when
-        # the stanchion is within 20 cm, then choose a speed lower than its
-        # starting speed. hint: 0 is wrong.
+                # TODO: Fix this loop control so a left-button press exits the loop
+                continue # continue will not stop the loop
+            continue # dimmed means we never reach this line until the above is fixed
+
+        # TODO: Set this threshold so the robot changes speed 
+        #       when the stanchion is within 20 cm
+        #       then choose a lower speed
+        # NOTE: 0 is wrong.
         if is_near(0):
             robot.speed = int(0.2 * 1100)
 

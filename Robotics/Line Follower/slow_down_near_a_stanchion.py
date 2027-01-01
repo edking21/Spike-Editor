@@ -1,4 +1,4 @@
-# slow_down_near_a_stanchion.py 
+# slow_down_near_a_stanchion
 #########################################################################
 # 🛻 main
 #########################################################################
@@ -7,22 +7,29 @@ async def main():
     normal_speed = int(0.3 * 1100)
     slow_speed = int(0.2 * 1100)
 
-    # TODO: Set the target light, speed, and PID gain for the robot
-    #       Each robot is different, so these values may need to be adjusted accordingly.
-    #       target_light is the desired light intensity for line following.
-    #       speed is how fast the robot moves.
-    #       kp is the proportional gain for steering correction.
-
-    robot = LineFollow(target_light=49, speed=normal_speed, kp=4.2)
+    # TODO: Set the target light, speed, and kp for the robot
+    # Each robot is different, so these values may need to be adjusted accordingly.
+    # target_light: color sensor reading when over the line between dark and light.
+    # speed:        how fast the robot moves.
+    #               affects how quickly the robot responds to deviations from the line.
+    # kp:           proportional gain for steering correction.
+    #               increase kp to respond faster to deviations from the line.
+    robot = LineFollow(target_light=49, speed=int(0.3 * 1100), kp=4.2)
 
     # TODO: Repeat the following loop until the robot returns to its withing 5 cm 
     #       of the starting position 
     for ctr in range(300): # number of times to repeat the loop
 
-        # TODO: Fix is_near to slow down when 20 cm from the stanchion
-        # TODO: is_near takes a distance threshold in millimeters
-        robot.speed = slow_speed if is_near(0) else normal_speed
+        # TODO: Set this threshold so the robot changes speed 
+        #       when the stanchion is within 20 cm
+        #       then choose a speed lower 
+        # NOTE: 0 is wrong.
+        if is_near(0):
+            robot.speed = int(0.2 * 1100)
+
+        # Follow the line using the current speed and proportional gain.
         await robot.follow_line()
+        await runloop.sleep_ms(10) # pause 10 milliseconds before checking the sensors 
         sleep_ms(100)
         
 ##############################################################################

@@ -119,6 +119,7 @@ try {
     Assert-Contains $clipboardContent 'preformatted.className = ''requirements-source'';'
     Assert-Contains $clipboardContent 'preformatted.textContent = markdown;'
     Assert-Contains $clipboardContent 'appendPythonHighlightedCode'
+    Assert-Contains $clipboardContent 'fencedLines.some(line => /^\s*```python\s*$/.test(line))'
     Assert-Contains $clipboardContent 'python-builtin'
     Assert-Contains $clipboardContent 'replace(/^\s*```python\s*$/gm, '''')'
     Assert-Contains $clipboardContent 'filter(line => line.trim().length > 0)'

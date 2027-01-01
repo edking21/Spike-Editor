@@ -35,7 +35,7 @@ class LineFollow:
         - kp is the gain in a PID controller.
         """
 
-def __init__(self, target_light=70, speed=140, kp=6.5):
+def __init__(self, target_light=49, speed=330, kp=4.6):
         self.target_light = target_light
         self.speed = speed
         self.kp = kp

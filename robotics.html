@@ -222,6 +222,11 @@
             text-align: left;
         }
 
+        .requirements-control {
+            margin: 30px 0;
+            text-align: center;
+        }
+
         .requirements-panel ol {
             padding-left: 24px;
             list-style: decimal;
@@ -712,15 +717,18 @@ await runloop.until(is_pressed)</pre>
             </ul>
         </div>
 
+        <div class="requirements-control">
+            <button type="button" class="download-button" id="toggle-sensor-requirements" data-markdown-file="./Robotics/Sensors/requirements.md" data-view-label="View sensors requirements" data-hide-label="Hide sensors requirements" aria-controls="sensor-requirements" aria-expanded="false">View sensors requirements</button>
+            <div id="sensor-requirements" class="requirements-panel" role="region" aria-label="Sensors requirements" hidden></div>
+        </div>
+
         <div class="code-download">
-            <h2>💾 Complete Python Code</h2>
+            <h2>💾 Complete Sensor Python Code</h2>
             <p>Copy an example program to your clipboard:</p>
             <button type="button" class="download-button" data-copy-file="./Robotics/Sensors/sensor_three_touch_near.py">📋 Copy sensor_three_touch_near.py</button>
             <button type="button" class="download-button" data-copy-file="./Robotics/Sensors/getting_started_sensors.py">📋 Copy getting_started_sensors.py</button>
             <button type="button" class="download-button" data-copy-file="./Robotics/Sensors/sensor_four_square.py">📋 Copy sensor_four_square.py</button>
             <p id="code-copy-status" role="status" aria-live="polite"></p>
-            <button type="button" class="download-button" id="toggle-sensor-requirements" data-markdown-file="./Robotics/Sensors/requirements.md" data-view-label="View sensors requirements" data-hide-label="Hide sensors requirements" aria-controls="sensor-requirements" aria-expanded="false">View sensors requirements</button>
-            <div id="sensor-requirements" class="requirements-panel" role="region" aria-label="Sensors requirements" hidden></div>
         </div>
 
     </div>
@@ -812,7 +820,7 @@ await runloop.until(is_pressed)</pre>
                     <span class="phase-number">1</span>
                     <h3>Follow the Double Diamond</h3>
                     <p>This example creates a <code>LineFollow</code> object and follows the line in a loop:</p>
-                    <pre class="code-block"><code>robot = LineFollow(target_light=70, speed=330, kp=6.5)
+                    <pre class="code-block"><code>robot = LineFollow(target_light=49, speed=330, kp=4.2)
 for i in range(300):
     await robot.follow_line()
     sleep_ms(100)</code></pre>
@@ -907,13 +915,16 @@ flowchart TD
                 <p><strong>Safety:</strong> Supervise tests and be ready to stop the robot manually, especially while developing the finish behavior.</p>
             </div>
 
+            <div class="requirements-control">
+                <button type="button" class="download-button" id="toggle-challenge-requirements" data-markdown-file="./Robotics/Line%20Follower/requirements.md" data-view-label="View the challenge requirements" data-hide-label="Hide challenge requirements" aria-controls="challenge-requirements" aria-expanded="false">View the challenge requirements</button>
+                <div id="challenge-requirements" class="requirements-panel" role="region" aria-label="Challenge requirements" hidden></div>
+            </div>
+
             <div class="code-download">
                 <h2>💾 Complete Python Code</h2>
                 <p>Copy the supplied starting program. It needs the changes described above to meet the challenge requirements.</p>
                 <button type="button" class="download-button" data-copy-file="./Robotics/Line%20Follower/pid_double_diamond.py">📋 Copy pid_double_diamond.py</button>
                 <p role="status" aria-live="polite"></p>
-                <button type="button" class="download-button" id="toggle-challenge-requirements" data-markdown-file="./Robotics/Line%20Follower/requirements.md" data-view-label="View the challenge requirements" data-hide-label="Hide challenge requirements" aria-controls="challenge-requirements" aria-expanded="false">View the challenge requirements</button>
-                <div id="challenge-requirements" class="requirements-panel" role="region" aria-label="Challenge requirements" hidden></div>
             </div>
         </div>
     </section>
@@ -1039,13 +1050,16 @@ color.BLUE   →  1</code></pre>
                 </div>
             </div>
 
+            <div class="requirements-control">
+                <button type="button" class="download-button" id="toggle-line-counter-requirements" data-markdown-file="./Robotics/Line%20Counter/requirements.md" data-view-label="View line counter requirements" data-hide-label="Hide line counter requirements" aria-controls="line-counter-requirements" aria-expanded="false">View line counter requirements</button>
+                <div id="line-counter-requirements" class="requirements-panel" role="region" aria-label="Line Counter requirements" hidden></div>
+            </div>
+
             <div class="code-download">
-                <h2>💾 Complete Python Code</h2>
+                <h2>💾 Complete Sensor Python Code</h2>
                 <p>Copy the scaffolded Line Counter example. Complete TODOs 1–4 to calculate the Line Clear Delay Time.</p>
                 <button type="button" class="download-button" data-copy-file="./Robotics/Line%20Counter/line_counter_3.py">📋 Copy line_counter_3.py</button>
                 <p role="status" aria-live="polite"></p>
-                <button type="button" class="download-button" id="toggle-line-counter-requirements" data-markdown-file="./Robotics/Line%20Counter/requirements.md" data-view-label="View line counter requirements" data-hide-label="Hide line counter requirements" aria-controls="line-counter-requirements" aria-expanded="false">View line counter requirements</button>
-                <div id="line-counter-requirements" class="requirements-panel" role="region" aria-label="Line Counter requirements" hidden></div>
             </div>
         </div>
     </section>
@@ -1187,29 +1201,31 @@ color.BLUE   →  1</code></pre>
                 proseLines = [];
             }
 
-            fencedLines.forEach(line => {
-                if (/^\s*```python\s*$/.test(line)) {
-                    appendProseLines();
-                    inPythonFence = true;
-                    hasPythonFence = true;
-                    return;
-                }
-                if (inPythonFence && /^\s*```\s*$/.test(line)) {
-                    const code = document.createElement('pre');
-                    code.className = 'requirements-source requirements-code';
-                    appendPythonHighlightedCode(code, codeLines.join('\n'));
-                    fragment.appendChild(code);
-                    codeLines = [];
-                    inPythonFence = false;
-                    return;
-                }
-                if (inPythonFence) {
-                    codeLines.push(line);
-                } else {
-                    proseLines.push(line);
-                }
-            });
-            appendProseLines();
+            if (fencedLines.some(line => /^\s*```python\s*$/.test(line))) {
+                fencedLines.forEach(line => {
+                    if (/^\s*```python\s*$/.test(line)) {
+                        appendProseLines();
+                        inPythonFence = true;
+                        hasPythonFence = true;
+                        return;
+                    }
+                    if (inPythonFence && /^\s*```\s*$/.test(line)) {
+                        const code = document.createElement('pre');
+                        code.className = 'requirements-source requirements-code';
+                        appendPythonHighlightedCode(code, codeLines.join('\n'));
+                        fragment.appendChild(code);
+                        codeLines = [];
+                        inPythonFence = false;
+                        return;
+                    }
+                    if (inPythonFence) {
+                        codeLines.push(line);
+                    } else {
+                        proseLines.push(line);
+                    }
+                });
+                appendProseLines();
+            }
             if (hasPythonFence) return fragment;
 
             fencedLines.forEach(line => {
