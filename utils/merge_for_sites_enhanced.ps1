@@ -392,6 +392,11 @@ function Inline-RoboticsMarkdownFiles {
         foreach ($path in @($relativePath, $encodedPath) | Select-Object -Unique) {
             $attribute = 'data-markdown-file="' + $path + '"'
             $content = $content.Replace($attribute, $attribute + ' data-markdown-source="' + $base64 + '"')
+            $snippetAttribute = "textFile: '$path'"
+            $content = $content.Replace(
+                $snippetAttribute,
+                $snippetAttribute + ",`n                    textSource: '$base64'"
+            )
         }
     }
 
@@ -535,6 +540,7 @@ try {
     
     foreach ($outputFile in $allOutputFiles) {
         Inline-FigureImagesInOutput -OutputFile $outputFile -ImagesDirectory $ImagesDirectory
+        Inline-RoboticsMarkdownFiles -OutputFile $outputFile -RoboticsDirectory (Join-Path $ProjectRoot 'Robotics')
     }
 
     if (-not $SkipSensorsPython) {
@@ -542,7 +548,6 @@ try {
             Inline-FigureImagesInOutput -OutputFile $roboticsOutput -ImagesDirectory (Join-Path $ProjectRoot 'Robotics\Line Follower') -UrlPrefix './Robotics/Line Follower/'
             try {
                 Inline-RoboticsCopyFiles -OutputFile $roboticsOutput -RoboticsDirectory (Join-Path $ProjectRoot 'Robotics') -PythonDirectory (Join-Path $ProjectRoot 'Python')
-                Inline-RoboticsMarkdownFiles -OutputFile $roboticsOutput -RoboticsDirectory (Join-Path $ProjectRoot 'Robotics')
             } catch {
                 Restore-OriginalOutputFiles -OriginalFiles $originalOutputContent
                 throw

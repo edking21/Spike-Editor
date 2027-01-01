@@ -109,6 +109,16 @@ function main() {
         'Getting Started must contain all seven Training Camp snippets'
     );
     assert(
+        bootstrapResult.snippetData[36]?.snippets?.find(snippet => snippet.id === 'linefollower1')?.textFile ===
+            './Robotics/Line%20Follower/requirements.md',
+        'Line Follower description must reference requirements.md'
+    );
+    assert(
+        bootstrapResult.snippetData[38]?.snippets?.find(snippet => snippet.id === 'linecounter1')?.textFile ===
+            './Robotics/Line%20Counter/requirements.md',
+        'Line Counter description must reference requirements.md'
+    );
+    assert(
         bootstrapResult.colorUtils.getEmojiButton(37).label === 'Condition Sensors',
         'The new Condition Sensors category must be available'
     );

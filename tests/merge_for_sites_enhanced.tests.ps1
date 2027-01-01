@@ -116,6 +116,20 @@ try {
     $mazeIfElifCode = [Convert]::ToBase64String([System.IO.File]::ReadAllBytes((Join-Path $projectRoot 'Python\maze_runner_if_elif.py')))
     Assert-Contains $clipboardContent "data-copy-file=`"./Python/maze_runner_if_elif.py`" data-copy-source=`"$mazeIfElifCode`""
     Assert-Contains $clipboardContent '📋 Copy maze_runner_if_elif.py'
+    Assert-Contains $clipboardContent 'preformatted.className = ''requirements-source'';'
+    Assert-Contains $clipboardContent 'preformatted.textContent = markdown;'
+    Assert-Contains $clipboardContent 'appendPythonHighlightedCode'
+    Assert-Contains $clipboardContent 'python-builtin'
+    Assert-Contains $clipboardContent 'replace(/^\s*```python\s*$/gm, '''')'
+    Assert-Contains $clipboardContent 'filter(line => line.trim().length > 0)'
+    $lineFollowerRequirements = [Convert]::ToBase64String(
+        [System.IO.File]::ReadAllBytes((Join-Path $projectRoot 'Robotics\Line Follower\requirements.md'))
+    )
+    $lineCounterRequirements = [Convert]::ToBase64String(
+        [System.IO.File]::ReadAllBytes((Join-Path $projectRoot 'Robotics\Line Counter\requirements.md'))
+    )
+    Assert-Contains $clipboardContent "textFile: './Robotics/Line%20Follower/requirements.md',`n                    textSource: '$lineFollowerRequirements'"
+    Assert-Contains $clipboardContent "textFile: './Robotics/Line%20Counter/requirements.md',`n                    textSource: '$lineCounterRequirements'"
     Assert-Contains $clipboardContent '// Shared script (from scripts/spike-shared.js)'
     Assert-Contains $clipboardContent '// Utility functions (from utils.js)'
     $trainingContent = Get-Content -LiteralPath $trainingOutput -Raw -Encoding UTF8

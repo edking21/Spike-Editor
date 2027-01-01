@@ -6,11 +6,6 @@
     # sides of the 30 cm sided double diamond layout and finishes where it
     # starts. The robot may start anywhere on the layout. Note: blue
     # painters tape will be used for the course layout.
-    #
-    # Coding Hint: 
-    #   normal_speed = int(0.3 * 1100)
-    #   slow_speed = int(0.2 * 1100)
-    #   robot = LineFollow(target_light=70, speed=normal_speed, kp=6.5)
     
     # 2. Two "distance sensor stanchions" will be placed at the end of one
     # of the 30 cm sides on the layout by the judge. When the robot turns
@@ -20,34 +15,45 @@
     # the stanchion, the robot will stop. The judge will then remove the
     # stanchion and the student can then restart the robot to continue on
     # its path.
-        # TODO: Repeat the following loop until the robot returns to its starting position.
-        # for ctr in range(300): # number of times to repeat the loop
 
-        # TODO: Set this millimeter threshold so the robot stops when the
-        #       stanchion is within 10 cm of the wheels.
-        # if is_near(0):
-        #    await robot.stop_motors()
-        #    while True:
-                # TODO: Fix this condition so the button is checked only after
-                #       the stanchion is no longer within 10 cm.
-                # await runloop.until(lambda: is_near(0))
-                # await runloop.until(lambda: bool(button.pressed(button.LEFT)))
-                # runloop.sleep_ms(1000)
-                # TODO: Fix this loop control so a left-button press exits
-                #       this wait loop and lets the robot resume line following.
-                # hint: continue will not stop the loop
-                # continue
-            #continue
+    # Coding Hint:
+```python
+        normal_speed = int(0.3 * 1100)
+        slow_speed = int(0.2 * 1100)
+        robot = LineFollow(target_light=70, speed=normal_speed, kp=6.5)
+
+        # TODO: Repeat the following loop until the robot returns to its sarting position.
+        for ctr in range(300): # number of times to repeat the loop
+
+        # TODO: Set this millimeter threshold so the robot stops when the stanchion is
+        #       within 10 cm of the wheels.
+        if is_near(0):
+            await robot.stop_motors()
+            while True:
+
+                # TODO: Fix this condition so the button is checked only after the
+                #       stanchion is no longer within 10 cm.
+                await runloop.until(lambda: is_near(0))
+                await runloop.until(lambda: bool(button.pressed(button.LEFT)))
+                runloop.sleep_ms(1000)
+
+                # TODO: Fix this loop control so a left-button press exits this wait loop
+                #       and lets the robot resume line following.
+                # HINT: continue will not stop the loop
+                continue
+            continue
 
         # TODO: Set this millimeter threshold so the robot changes speed when
         #       the stanchion is within 20 cm, then choose a speed lower than its
-        # starting speed. hint: 0 is wrong.
-        # if is_near(0):
-        #   robot.speed = int(0.2 * 1100)
+        #       starting speed.
+        # HINT: 0 is wrong.
+        if is_near(0):
+            robot.speed = int(0.2 * 1100)
 
         # Follow the line using the current speed and proportional gain.
-        # await robot.follow_line()
-        # await runloop.sleep_ms(10) # pause briefly before checking the sensors again
+        await robot.follow_line()
+        await runloop.sleep_ms(10) # pause 10 milliseconds before checking the sensors again
+```
 
     # 3. The robot can start at any point on the layout, but must stop
     # within 5 cm of its starting point after following the entire layout.

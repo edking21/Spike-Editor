@@ -236,6 +236,31 @@
             font-weight: bold;
         }
 
+        .requirements-source {
+            margin: 0;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            font-family: Consolas, "Courier New", monospace;
+            font-size: 13px;
+            tab-size: 4;
+        }
+
+        .requirements-code {
+            margin: 12px 0;
+            padding: 14px 16px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            overflow: auto;
+            background: #f8fafc;
+            color: #1f2937;
+        }
+
+        .python-comment { color: #3f7d20; }
+        .python-keyword { color: #7a3e9d; }
+        .python-builtin { color: #007a78; }
+        .python-string { color: #a33a16; }
+        .python-number { color: #397300; }
+
         .voice-help-button img {
             display: block;
             width: 100%;
@@ -1102,11 +1127,92 @@ color.BLUE   →  1</code></pre>
             });
         }
 
+        function appendPythonHighlightedCode(container, source) {
+            const tokenPattern =
+                /(#.*$|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\b(?:False|None|True|and|as|async|await|break|class|continue|def|del|elif|else|except|finally|for|from|global|if|import|in|is|lambda|not|or|pass|raise|return|try|while|with|yield)\b|\b(?:abs|bool|dict|float|int|len|list|print|range|set|str|tuple|type)\b|\b\d+(?:\.\d+)?\b)/gm;
+            let position = 0;
+
+            for (const match of source.matchAll(tokenPattern)) {
+                if (match.index > position) {
+                    container.appendChild(document.createTextNode(source.slice(position, match.index)));
+                }
+
+                const token = match[0];
+                const span = document.createElement('span');
+                span.className = token.startsWith('#')
+                    ? 'python-comment'
+                    : token.startsWith('"') || token.startsWith("'")
+                        ? 'python-string'
+                        : /^\d/.test(token)
+                            ? 'python-number'
+                            : /^(abs|bool|dict|float|int|len|list|print|range|set|str|tuple|type)$/.test(token)
+                                ? 'python-builtin'
+                                : 'python-keyword';
+                span.textContent = token;
+                container.appendChild(span);
+                position = match.index + token.length;
+            }
+
+            if (position < source.length) {
+                container.appendChild(document.createTextNode(source.slice(position)));
+            }
+        }
+
         function renderSimpleMarkdown(markdown, markdownFile) {
             const fragment = document.createDocumentFragment();
             let list = null;
+            const requirementLines = markdown.split(/\r?\n/).filter(line => line.trim().length > 0);
 
-            markdown.split(/\r?\n/).forEach(line => {
+            if (requirementLines.length > 0 &&
+                requirementLines.every(line => /^\s*#(?: |$)/.test(line))) {
+                const preformatted = document.createElement('pre');
+                preformatted.className = 'requirements-source';
+                preformatted.textContent = markdown;
+                fragment.appendChild(preformatted);
+                return fragment;
+            }
+
+            const fencedLines = markdown.split(/\r?\n/);
+            let hasPythonFence = false;
+            let inPythonFence = false;
+            let proseLines = [];
+            let codeLines = [];
+
+            function appendProseLines() {
+                if (proseLines.length === 0) return;
+                const prose = document.createElement('pre');
+                prose.className = 'requirements-source';
+                prose.textContent = proseLines.join('\n');
+                fragment.appendChild(prose);
+                proseLines = [];
+            }
+
+            fencedLines.forEach(line => {
+                if (/^\s*```python\s*$/.test(line)) {
+                    appendProseLines();
+                    inPythonFence = true;
+                    hasPythonFence = true;
+                    return;
+                }
+                if (inPythonFence && /^\s*```\s*$/.test(line)) {
+                    const code = document.createElement('pre');
+                    code.className = 'requirements-source requirements-code';
+                    appendPythonHighlightedCode(code, codeLines.join('\n'));
+                    fragment.appendChild(code);
+                    codeLines = [];
+                    inPythonFence = false;
+                    return;
+                }
+                if (inPythonFence) {
+                    codeLines.push(line);
+                } else {
+                    proseLines.push(line);
+                }
+            });
+            appendProseLines();
+            if (hasPythonFence) return fragment;
+
+            fencedLines.forEach(line => {
                 const trimmed = line.trim();
                 const listItem = trimmed.match(/^(\d+)\.\s+(.*)$/);
                 const image = trimmed.match(/^!\[([^\]]*)\]\(([^)]+)\)$/);

@@ -15,6 +15,28 @@
         return Promise.resolve(fallbackCopyTextToClipboard(content));
     }
 
+    async function copySnippetFile(snippet) {
+        let content = '';
+        if (snippet?.textSource) {
+            const bytes = Uint8Array.from(atob(snippet.textSource), character => character.charCodeAt(0));
+            content = new TextDecoder().decode(bytes);
+        } else {
+            const sourceUrl = new URL(
+                String(snippet?.textFile || '').replace('./', ''),
+                'https://edking21.github.io/Spike-Editor/'
+            );
+            const response = await fetch(sourceUrl);
+            if (!response.ok) {
+                throw new Error(`Could not load ${snippet?.buttonText || 'snippet'}: HTTP ${response.status}`);
+            }
+            content = await response.text();
+        }
+        content = content
+            .replace(/^\s*```python\s*$/gm, '')
+            .replace(/^\s*```\s*$/gm, '');
+        await copyTextToClipboard(content);
+    }
+
     function fallbackCopyTextToClipboard(text) {
         const field = document.createElement('textarea');
         field.value = String(text ?? '');
@@ -516,7 +538,16 @@
                     label.textContent = buttonText;
                 }
 
-                button.addEventListener('click', () => {
+                button.addEventListener('click', async () => {
+                    if (snippet?.textFile) {
+                        try {
+                            await copySnippetFile(snippet);
+                        } catch (error) {
+                            console.error('Unable to copy snippet file:', error);
+                            alert('Could not load this snippet. Please try again.');
+                        }
+                        return;
+                    }
                     if (snippet?.id === 'challenge1') {
                         copyTextToClipboard(snippet?.textPython || '');
                         return;
@@ -1287,7 +1318,7 @@ sys.exit()
                 },
                 {
                     id: 'sensor4',
-                    section: 'ensors',
+                    section: 'Function Sensors',
                     buttonText: 'is blue (function)',
                     emoji: '🧿',
                     color: '#87CEEB',
@@ -1821,62 +1852,7 @@ except SystemExit:
                     buttonText: 'Line Follower Description',
                     emoji: '🧿',
                     color: '#FF8C00',
-                    textPython: `
-    # This challenge requires students to apply a basic line-follower program
-    # to maneuver around a 30 cm sided double diamond layout, with two planned
-    # speed adjustments and stops. To complete this challenge:
-
-    # 1. Starting at a minimum of 30% speed, the robot follows all eight
-    # sides of the 30 cm sided double diamond layout and finishes where it
-    # starts. The robot may start anywhere on the layout. Note: blue
-    # painters tape will be used for the course layout.
-    #
-    # Coding Hint: 
-    #   normal_speed = int(0.3 * 1100)
-    #   slow_speed = int(0.2 * 1100)
-    #   robot = LineFollow(target_light=70, speed=normal_speed, kp=6.5)
-    
-    # 2. Two "distance sensor stanchions" will be placed at the end of one
-    # of the 30 cm sides on the layout by the judge. When the robot turns
-    # the corner, entering a 30 cm side, and comes within 20 cm of a
-    # stanchion, the robot must reduce its speed to 20% but continue
-    # traveling towards the stanchion. When the robot comes within 10 cm of
-    # the stanchion, the robot will stop. The judge will then remove the
-    # stanchion and the student can then restart the robot to continue on
-    # its path.
-        # TODO: Repeat the following loop until the robot returns to its starting position.
-        # for ctr in range(300): # number of times to repeat the loop
-
-        # TODO: Set this millimeter threshold so the robot stops when the
-        #       stanchion is within 10 cm of the wheels.
-        # if is_near(0):
-        #    await robot.stop_motors()
-        #    while True:
-                # TODO: Fix this condition so the button is checked only after
-                #       the stanchion is no longer within 10 cm.
-                # await runloop.until(lambda: is_near(0))
-                # await runloop.until(lambda: bool(button.pressed(button.LEFT)))
-                # runloop.sleep_ms(1000)
-                # TODO: Fix this loop control so a left-button press exits
-                #       this wait loop and lets the robot resume line following.
-                # hint: continue will not stop the loop
-                # continue
-            #continue
-
-        # TODO: Set this millimeter threshold so the robot changes speed when
-        #       the stanchion is within 20 cm, then choose a speed lower than its
-        # starting speed. hint: 0 is wrong.
-        # if is_near(0):
-        #   robot.speed = int(0.2 * 1100)
-
-        # Follow the line using the current speed and proportional gain.
-        # await robot.follow_line()
-        # await runloop.sleep_ms(10) # pause briefly before checking the sensors again
-
-    # 3. The robot can start at any point on the layout, but must stop
-    # within 5 cm of its starting point after following the entire layout.
-
-`
+                    textFile: './Robotics/Line%20Follower/requirements.md'
                 },
             ]
         },
@@ -1887,43 +1863,7 @@ except SystemExit:
                     buttonText: 'Line Counter Description',
                     emoji: `🧿`,
                     color: '#FF8C00',
-                    textPython: `
-    # This challenge requires students to take input from the Color Sensor,
-    # store data in variables, and use it to illuminate the light matrix. To
-    # complete this challenge, the Driving Base must move around the course in
-    # the following manner:
-    #
-    # 1. The Driving Base moves along a 75 cm diameter, circular path without
-    # using the Color Sensor.
-    #
-    # 2. At varying intervals, a random number of 20 cm wide blue, green, and
-    # yellow lines are positioned perpendicular to the Driving Base’s direction
-    # of motion. They extend 5 cm inward from the path and 15 cm outward from
-    # the path.
-    #
-    # 3. There is a minimum of 10 cm between each colored line. When the Color
-    # Sensor detects a colored line, the Center Button changes to the line’s
-    # color, and the program keeps track of how many blue, green, and yellow
-    # lines are detected.
-    #
-    # 4. The judge waves their hand within 15 cm of the Distance Sensor, and the
-    # Driving Base stops.
-    #
-    # 5. The Center Button turns blue, and the light matrix displays “BLUE.”
-    #
-    # 6. The light matrix displays the number of blue lines detected for
-    # 2 seconds.
-    #
-    # 7. The Center Button turns green, and the light matrix displays “GREEN.”
-    #
-    # 8. The light matrix displays the number of green lines detected for
-    # 2 seconds.
-    #
-    # 9. The Center Button turns yellow, and the light matrix displays “YELLOW.”
-    #
-    # 10. The light matrix displays the number of yellow lines detected for
-    # 2 seconds.
-`
+                    textFile: './Robotics/Line%20Counter/requirements.md'
                 }
             ]
         }
