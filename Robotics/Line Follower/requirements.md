@@ -21,12 +21,9 @@
 
     # TODO: Set the target light, speed, and kp for the robot
     # Each robot is different, so these values may need to be adjusted accordingly.
-    # target_light: color sensor reflected-light reading when the light from the color sensor is
-    #               over the line between dark and light.
-    # speed: how fast the robot moves.
-    #        affects how quickly the robot responds to deviations from the line.
-    # kp: proportional gain for steering correction.
-    #     increase kp to respond faster to deviations from the line.
+    # target_light: color sensor reflected-light reading when over the line between dark and light.
+    # speed: how fast the robot moves, affects how the robot responds to deviations from the line.
+    # kp: steering correction proportional gain, increase kp to respond faster to deviations from the line.
     robot = LineFollow(target_light=49, speed=int(0.3 * 1100), kp=4.6)
 
     # TODO: Repeat the following loop until the robot returns to its withing 5 cm 

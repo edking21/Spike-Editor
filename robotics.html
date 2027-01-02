@@ -825,9 +825,9 @@ for i in range(300):
     await robot.follow_line()
     sleep_ms(100)</code></pre>
                     <ul>
-                        <li><code>target_light</code>: The <strong>color sensor reflected-light reading</strong> the robot tries to maintain at the edge of the line.</li>
-                        <li><code>speed</code>: The base motor speed used while following the line.</li>
-                        <li><code>kp</code>: The <strong>proportional gain</strong> for steering correction, increase kp to respond faster to deviations from the line.</li>
+                        <li><code>target_light</code>: The <strong>color sensors reflected-light reading</strong> when over the line between dark and light.</li>
+                        <li><code>speed</code>: how fast the robot moves, affects how the robot responds to deviations from the line.</li>
+                        <li><code>kp</code>: <strong>steering correction proportional gain</strong>, increase kp to respond faster to deviations from the line.</li>
                     </ul>
                     <button type="button" class="download-button" data-copy-file="./Robotics/Line%20Follower/follow_the_double_diamond.py">📋 Copy follow_the_double_diamond.py</button>
                     <p role="status" aria-live="polite"></p>

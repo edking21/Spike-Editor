@@ -10,10 +10,8 @@ async def main():
     # TODO: Set the target light, speed, and kp for the robot
     # Each robot is different, so these values may need to be adjusted accordingly.
     # target_light: color sensor reflected-light reading when over the line between dark and light.
-    # speed:        how fast the robot moves.
-    #               affects how quickly the robot responds to deviations from the line.
-    # kp:           proportional gain for steering correction.
-    #               increase kp to respond faster to deviations from the line.
+    # speed: how fast the robot moves, affects how the robot responds to deviations from the line.
+    # kp: steering correction proportional gain, increase kp to respond faster to deviations from the line.
     robot = LineFollow(target_light=49, speed=int(0.3 * 1100), kp=4.2)
 
     # TODO: Repeat the following loop until the robot returns to its withing 5 cm 
@@ -21,8 +19,8 @@ async def main():
     for ctr in range(300): # number of times to repeat the loop
 
         # TODO: Set this threshold so the robot changes speed 
-        #       when the stanchion is within 20 cm
-        #       then choose a speed lower 
+        #       when the stanchion is within 20 cm 
+        #       then choose a lower speed 
         # NOTE: 0 is wrong.
         if is_near(0):
             robot.speed = int(0.2 * 1100)
